@@ -72,7 +72,7 @@ h1{font:400 clamp(30px,4vw,44px)/1.05 Gloock,"Noto Serif SC",Georgia,serif;margi
     <button data-open="scene"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg><span data-t="tScene">场景</span></button>
     <button data-open="carve"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg><span data-t="tCarve">雕刻</span></button>
     <button data-open="note"><svg viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></svg><span data-t="tNote">纸条</span></button>
-    <button data-open="box"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg><span data-t="boxS">木格子</span></button>
+    
     <button data-open="stickers"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-5a4 4 0 0 1-4-4z"/><path d="M12 3v5a4 4 0 0 0 4 4h5"/></svg><span data-t="tStk">贴纸</span></button>
   </div>
   <div class="stackbar" id="stackbar" hidden><span data-t="order">顺序</span><div id="sbItems"></div></div>
@@ -157,7 +157,7 @@ dialog::backdrop{background:rgba(20,10,5,.5)}
 .gnote p{margin:0;font-size:15px;line-height:1.5}
 .grab{display:none}
 [hidden].fab{display:none!important}.fab{display:none}
-@media(max-width:760px){
+@media(max-width:760px),(orientation:portrait) and (max-width:1100px){
  body{overflow:hidden;height:100dvh}
  .app{display:block;height:100dvh}
  .stage{position:fixed;left:0;right:0;top:0;height:calc(100dvh - var(--sheet,46dvh));z-index:11}
@@ -179,6 +179,10 @@ dialog::backdrop{background:rgba(20,10,5,.5)}
  .lang{right:10px;top:12px}.lang button{min-width:34px;min-height:32px;font-size:13px}
  .sheet,#adj{position:fixed!important;left:8px!important;right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;top:auto!important;transform:none!important;width:auto!important;max-height:45dvh;z-index:20}
  .stackbar{left:8px;padding:8px 4px}.sbi{width:38px;height:38px}}
+@media(min-width:761px) and (max-width:1100px) and (orientation:landscape){.app{grid-template-columns:minmax(0,1fr) 330px}.dock{gap:6px}.dock .btn{padding:0 13px}}
+@media(orientation:portrait) and (min-width:761px) and (max-width:1100px){h1{font-size:34px}#hint{font-size:14px}.head{right:200px}.lang{right:16px;top:16px}.lang button{min-width:40px;min-height:36px;font-size:14px}
+ .sheet,#adj{left:50%!important;right:auto!important;width:min(560px,calc(100vw - 32px))!important;transform:translateX(-50%)!important;bottom:calc(16px + env(safe-area-inset-bottom))!important}
+ .tray .pane{max-width:720px;margin-left:auto;margin-right:auto}.tabs{justify-content:center}.fab{right:16px}.fab button{width:60px;font-size:12px}.stackbar{left:16px}.sbi{width:44px;height:44px}.dock{bottom:16px}}
 </style>
 <aside class="tray" id="tray"><div class="grab" id="grab" role="button" aria-label="Tools"><i></i><span data-t="grabHint">上下拖动调整 · 点一下收起或展开</span></div>
   <nav class="tabs" role="tablist">
@@ -883,7 +887,7 @@ new MutationObserver(shapeGrid).observe(document.documentElement,{attributes:tru
 /* ---------- start: a clean apple ---------- */
 fontGrids();applyLang();
 try{if(!localStorage.getItem('ae-seen')){localStorage.setItem('ae-seen','1');setTimeout(()=>$('.tabs [data-tab=idea]').click(),0)}}catch(e){}
-{const mq=matchMedia('(max-width:760px)'),root=document.documentElement,MIN=34,half=()=>Math.round(innerHeight*.46),full=()=>Math.round(innerHeight*.84);let sh=0;
+{const mq=matchMedia('(max-width:760px),(orientation:portrait) and (max-width:1100px)'),root=document.documentElement,MIN=34,half=()=>Math.round(innerHeight*.46),full=()=>Math.round(innerHeight*.84);let sh=0;
   const setSheet=(h,anim)=>{sh=h;root.classList.toggle('anim',!!anim);root.style.setProperty('--sheet',h+'px');$('#fab').hidden=!(mq.matches&&h<=MIN+10)};
   const init=()=>{if(mq.matches)setSheet(half(),false);else{root.style.removeProperty('--sheet');$('#fab').hidden=true}};init();mq.addEventListener('change',init);
   let g=null;const grab=$('#grab');
