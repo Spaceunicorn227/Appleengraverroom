@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apple Carving Studio 苹果雕刻工作室</title>
+<meta name="claude:search" content="A trilingual (Simplified Chinese, Traditional Chinese and English) 3D apple engraving studio. Turn a glossy apple in 3D, carve multi-line words in Latin or Chinese fonts in flesh, gold or silver foil, shapes, freehand lines or lace and swirl peel borders into its skin, stack up to three apples, add paper notes in any colour, die-cut and fruit-label stickers with a live preview, or turn your own picture into a cut-out custom sticker, send it to a friend as a gift link they unwrap and keep in a wooden curio box, save a picture with a coloured, transparent or green-screen background, or record a spinning video with pause and resume. It looks like a fruit-carving bench on a table whose colour, pattern (polka dot, leopard, cowhide photo) or uploaded picture you can change, with sale and price stickers, with one-tap samples to start from.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="苹果雕刻工作室 Apple Carving Studio">
+<meta property="og:title" content="有人送你一颗亲手雕刻的苹果"><meta property="og:description" content="点开就能拆礼物，看看这颗 3D 雕刻苹果，还能收进你的小苹果宝格。An apple carved just for you — tap to unwrap.">
+<meta property="og:image" content="https://spaceunicorn227.github.io/Appleengraverroom/icons/og.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://spaceunicorn227.github.io/Appleengraverroom/icons/og.jpg?v=3"><meta name="description" content="苹果雕刻工作室：在 3D 苹果上雕刻文字、形状和花边，贴上贴纸和照片，送给朋友。">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="icon" href="icons/logo-512.png" sizes="512x512"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Outfit:wght@400;500;600&family=Great+Vibes&family=Abril+Fatface&family=Archivo+Black&family=Special+Elite&family=Caveat:wght@600&family=Pacifico&family=Anton&family=ZCOOL+KuaiLe&family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@700&family=Noto+Sans+SC:wght@500;900&family=Ma+Shan+Zheng&family=Long+Cang&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful, handmade, a little tender
+   IDEA a fruit-carving bench: one apple under a warm lamp, the tools laid out beside it
+   PICTURE the live 3D apple (or stack) filling the stage, on a table colour you choose
+   COLOUR butter-yellow table by default, apple red accent, deep brown ink; at night a dark plum tray
+   TYPE Gloock / Noto Serif TC title, Outfit / Noto Sans TC controls. LAYOUT stage left, tool tray right; stage over tray below 760px */
+:root{color-scheme:light dark;--bg:light-dark(#f2e3a4,#1d1517);--tray:light-dark(#fffbea,#281d20);--ink:light-dark(#2b1a12,#f4e9da);--mute:light-dark(#7a6046,#bba693);--line:light-dark(#e7d494,#43333a);--red:light-dark(#c41e2e,#ff5d66);--chip:light-dark(#f6ebc2,#34282c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--tray);color:var(--ink);font:16px/1.5 Outfit,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.fab{display:none}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:100dvh}
+.stage{--sbg:var(--bg);position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 42%,rgba(255,255,255,.4),transparent 70%),var(--sbg);color:var(--sink,var(--ink))}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}
+.head{position:absolute;left:clamp(16px,3vw,32px);top:clamp(14px,2.5vw,26px);right:110px;z-index:2;pointer-events:none}
+h1 .logo{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.18em;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+h1{font:400 clamp(30px,4vw,44px)/1.05 Gloock,"Noto Serif SC",Georgia,serif;margin:0}
+#hint{margin:.45em 0 0;opacity:.75;font-size:15px;max-width:34ch}
+.byline{margin:.3em 0 0;font-size:12px;letter-spacing:.02em;opacity:.55}
+.stage.busy .head{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55),0 0 18px rgba(0,0,0,.45)}.stage.busy #hint{opacity:1}
+.stackbar{position:absolute;left:14px;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:24px;background:rgba(240,238,234,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.6);box-shadow:0 4px 16px rgba(0,0,0,.08);color:#5b5048;font-size:11px;font-weight:600}
+#sbItems{display:flex;flex-direction:column;gap:2px;position:relative}
+.sbi{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;cursor:grab;touch-action:none;user-select:none;transition:transform .15s}
+.sbi svg{width:34px;height:34px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15));pointer-events:none}
+.sbi.drag{transition:none;background:rgba(255,255,255,.7);z-index:2;cursor:grabbing}
+#recFrame{position:absolute;z-index:1;pointer-events:none;border:2px dashed rgba(255,255,255,.9);border-radius:4px;box-shadow:0 0 0 9999px rgba(20,10,0,.28)}#recFrame span{position:absolute;right:8px;bottom:6px;font-size:11px;font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.boxbtn{position:absolute;right:16px;top:66px;z-index:3;display:flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:linear-gradient(135deg,#c48d58,#9a6435);color:#fff8ea;font-weight:600;font-size:13px;box-shadow:0 3px 10px rgba(60,30,0,.2)}
+.diarybtn{top:112px}
+.boxbtn{z-index:5}
+#diaryDlg{width:min(780px,94vw);max-width:94vw}
+.calhead{display:flex;align-items:center;gap:8px}
+.calhead .btn.ico,.calyears .btn.ico{width:38px;min-height:38px;padding:0;font-size:20px;flex:none}
+.caltitle{flex:1;min-height:42px;border:0;background:transparent;color:inherit;font:600 22px/1.2 Outfit,"Noto Sans SC",sans-serif;letter-spacing:.02em;border-radius:12px;cursor:pointer}
+.caltitle:after{content:" ▾";font-size:13px;opacity:.5}
+.calpick{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.5)}
+.calyears{display:flex;align-items:center;justify-content:center;gap:14px;font:600 18px Outfit,sans-serif}
+.calmonths{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.calmonths button{min-height:36px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:500 13px Outfit,"Noto Sans SC",sans-serif}
+.calmonths button.on{background:var(--ink);color:var(--tray);border-color:var(--ink)}
+#calCv{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 4px 14px rgba(60,30,0,.08);cursor:pointer;touch-action:manipulation}
+.addtile svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:1.6;opacity:.7}
+.layerbtns{display:flex;gap:6px}.layerbtns .btn{flex:1;min-height:36px;padding:0 8px;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:5px}.layerbtns svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;flex:none}
+@font-face{font-family:"Judy Hand";src:url(fonts/judy-hand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Judy Hand";src:url(fonts/judy-hand-extra.woff2) format("woff2");unicode-range:U+23-26,U+28-2B,U+2D,U+2F-39,U+3C-3E,U+40,U+5B-60,U+7B-7E,U+A1-17F,U+2013-2014,U+2026,U+20AC;font-display:swap}
+[data-font="Judy Hand"],[data-nfont="Judy Hand"]{white-space:nowrap;font-size:15px!important;letter-spacing:-.01em}
+h1{white-space:nowrap}
+@media (max-width:760px){h1 [data-t="title"]{font-size:min(20px,5vw)}}
+h1 [data-t="title"]{font-family:"Judy Hand",Gloock,Georgia,serif;font-weight:400;-webkit-text-stroke:.045em currentColor;paint-order:stroke fill;letter-spacing:.01em;white-space:nowrap}
+.boxbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}.boxbtn b{min-width:18px;height:18px;border-radius:9px;background:#fff8ea;color:#7b4a24;font-size:11px;display:grid;place-items:center;padding:0 4px}.boxbtn b:empty{display:none}
+.lang{position:absolute;right:16px;top:16px;z-index:3;display:flex;background:var(--tray);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 2px 8px rgba(60,30,0,.08)}
+.lang button{min-width:40px;min-height:38px;border:0;border-radius:999px;background:none;color:var(--ink);font-weight:500;font-size:14px}.lang button.on{background:var(--ink);color:var(--tray)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;opacity:.7;z-index:1;text-align:center;padding:20px}
+.dock{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;z-index:2}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--tray);color:var(--ink);font-weight:500;font-size:15px;white-space:nowrap;box-shadow:0 2px 8px rgba(60,30,0,.08);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.on{background:var(--ink);color:var(--tray);border-color:transparent}
+.btn.ico{padding:0;width:44px}.btn.ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:520px){.dock{gap:4px}.dock .btn{padding:0 10px;font-size:13px}.dock .btn.ico{width:38px;padding:0}.recbtn{width:40px;height:40px}}
+#clear.warn{background:var(--red);color:#fff;border-color:transparent}
+.btn.red{background:var(--red);color:#fff;border-color:transparent}
+.recbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--tray);display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(60,30,0,.08)}
+.recbtn i,.rtime i,.rdot{width:18px;height:18px;border-radius:50%;background:#e0242f;display:block}.rdot{width:12px;height:12px;background:#fff}
+.rtime{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--tray);color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;border:1px solid var(--line)}
+.rtime i{width:12px;height:12px;animation:blink 1s infinite}.paused .rtime i{animation:none;opacity:.35}
+@keyframes blink{50%{opacity:.2}}
+.sheet{position:absolute;left:50%;bottom:76px;max-height:calc(100% - 96px);overflow-y:auto;transform:translateX(-50%);z-index:3;background:var(--tray);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px;width:min(92%,360px);display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(60,30,0,.18)}
+.tray{background:var(--tray);border-left:1px solid var(--line);overflow-y:auto;display:flex;flex-direction:column}
+</style>
+<main class="app">
+<section class="stage" id="stage">
+  <div class="head"><h1><img src="icons/logo-512.png" alt="" class="logo"><span data-t="title">Apple Carving Studio</span></h1><p id="hint"></p><p class="byline">@Judy7788</p></div>
+  <button class="boxbtn" id="boxBtn" aria-label="Apple chest"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg><span data-t="boxS">苹果宝格</span><b id="boxCnt"></b></button>
+  <button class="boxbtn diarybtn" id="diaryBtn" aria-label="Apple diary"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13.2c-1.6-1.5-3.6.1-2.6 2 .5 1 1.6 1.9 2.6 2.6 1-.7 2.1-1.6 2.6-2.6 1-1.9-1-3.5-2.6-2"/></svg><span data-t="dyS">苹果日记</span></button>
+  <div class="lang" id="lang"><button data-lang="zh">简</button><button data-lang="zht">繁</button><button data-lang="en">EN</button></div>
+  <div class="loading" id="loading" data-t="loading">正在把苹果擦亮…</div>
+  <div class="fab" id="fab" hidden>
+    <button data-open="idea"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-t="tIdea">灵感</span></button>
+    <button data-open="scene"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg><span data-t="tScene">场景</span></button>
+    <button data-open="carve"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg><span data-t="tCarve">雕刻</span></button>
+    <button data-open="note"><svg viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></svg><span data-t="tNote">纸条</span></button>
+    
+    <button data-open="stickers"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-5a4 4 0 0 1-4-4z"/><path d="M12 3v5a4 4 0 0 0 4 4h5"/></svg><span data-t="tStk">贴纸</span></button>
+  </div>
+  <div class="stackbar" id="stackbar" hidden><span data-t="order">顺序</span><div id="sbItems"></div></div>
+  <div class="gnote" id="giftNote" hidden><p id="gNoteTxt"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn red" id="gnSave" data-t="gBoxSave">收进我的苹果宝格</button><button class="btn" id="gnMake" data-t="gMine">我也刻一颗</button></div></div>
+  <div class="dock" id="dock"><button class="btn ico" id="undo" disabled aria-label="Undo" title="撤回"><svg viewBox="0 0 24 24"><path d="M9 7H4V2"/><path d="M4 7a8 8 0 1 1-1 6"/></svg></button><button class="btn ico" id="redo" disabled aria-label="Redo" title="取消撤回"><svg viewBox="0 0 24 24"><path d="M15 7h5V2"/><path d="M20 7a8 8 0 1 0 1 6"/></svg></button><button class="btn" id="editBtn" data-t="editMode">选取</button><button class="btn" id="spinBtn" data-t="spinB">自转</button><button class="btn" id="clear" data-t="clear">清空</button><button class="recbtn" id="rec" aria-label="Record"><i></i></button><button class="btn" id="shot" data-t="save">保存</button><button class="btn red" id="giftBtn" data-t="gift">赠送</button></div>
+  <div id="recFrame" hidden><span data-t="recArea">录制范围</span></div>
+  <div class="dock" id="recbar" hidden><button class="btn" id="rpause" data-t="pause">暂停</button><span class="rtime"><i></i><b id="rt">0:00</b></span><button class="btn red" id="rstop" data-t="rdone">完成</button></div>
+  <div class="sheet" id="adj" hidden style="left:auto;right:16px;top:162px;bottom:auto;transform:none;width:min(260px,70%)"><span class="lab" data-t="adjTitle">调整</span>
+    <label class="field" id="adjTextF" hidden><span data-t="adjText">文字</span><textarea id="adjText" rows="2"></textarea></label>
+    <label class="field"><span data-t="adjSize">大小</span><input type="range" id="adjK" min="0.3" max="2.5" step="0.01" value="1"></label>
+    <label class="field"><span data-t="rot">角度</span><input type="range" id="adjR" min="-180" max="180" step="1" value="0"></label>
+    <p class="note" data-t="adjNote">双指缩放、旋转；单指在苹果上拖动可以移动。</p><div class="field" id="adjLayerF" hidden><span data-t="layer">图层</span><div class="layerbtns"><button class="btn" id="adjUp"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5" opacity=".45"/><path d="M12 22v-6M9.5 18.5 12 16l2.5 2.5" /></svg><span data-t="layerUp">上移一层</span></button><button class="btn" id="adjDown"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z" opacity=".45"/><path d="m3 13 9 5 9-5"/><path d="M12 16v6M9.5 19.5 12 22l2.5-2.5"/></svg><span data-t="layerDown">下移一层</span></button></div></div>
+    <div style="display:flex;gap:8px"><button class="btn red" id="adjDone" data-t="rdone">完成</button><button class="btn" id="adjDel" data-t="del">删除</button></div></div>
+  <div class="sheet" id="spinSheet" hidden><label class="field"><span><span data-t="spd">自转速度</span> · <b id="spdV"></b></span><input type="range" id="spd" min="3" max="40" step="1" value="12" style="direction:rtl"></label><div class="field"><span data-t="sdirL">方向</span><div class="seg" data-key="sdir" data-num><button data-v="-1" data-t="sdL">← 向左转</button><button class="on" data-v="1" data-t="sdR">向右转 →</button></div></div><p class="note" data-t="spdNote">视频录制也会用这个速度。</p></div>
+  <div class="sheet" id="recSheet" hidden><div class="field"><span data-t="sizeL">尺寸</span><div class="seg" data-key="vsize"><button class="on" data-v="view" data-t="szView">当前画面</button><button data-v="sq">1:1</button><button data-v="p34">3:4</button><button data-v="p916">9:16</button><button data-v="l169">16:9</button></div><p class="note" data-t="szNote">1:1、3:4 适合小红书和 Instagram，9:16 适合抖音和 Stories，16:9 适合横屏视频。</p></div><span class="lab" data-t="vbg">视频背景</span><div class="seg" data-key="vbg"><button class="on" data-v="color" data-t="obColor">背景色</button><button data-v="green" data-t="obGreen">绿幕</button></div>
+    <label class="check"><input type="checkbox" data-key="vshadow" id="vshadow" checked> <span data-t="shadowL">保留苹果底下的投影</span></label>
+    <label class="check"><input type="checkbox" data-key="recspin" checked> <span data-t="recspin">录制时苹果自己转</span></label>
+    <p class="note" data-t="vNote">录制时苹果会自己转，可以随时暂停再继续。绿幕方便后期抠图。</p><div style="display:flex;gap:8px"><button class="btn red" id="rgo"><i class="rdot"></i><span data-t="rstart">开始录制</span></button><button class="btn" id="rcancel" data-t="cancel">取消</button></div></div>
+</section>
+<style>
+.howto{background:var(--chip);border-radius:14px;padding:14px 16px}.howto b{font:400 19px/1.2 Gloock,"Noto Serif SC",serif}.howto ul{margin:8px 0 0;padding-left:1.1em;color:var(--mute);font-size:14px;display:grid;gap:5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:40px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-size:14px;font-weight:500}
+.chips button:hover{border-color:var(--red)}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--tray);z-index:1}
+.tabs button{min-height:52px;border:0;background:none;font-weight:500;font-size:15px;color:var(--mute);border-bottom:2px solid transparent;padding:0 2px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--red)}
+.pane{padding:20px;display:none;flex-direction:column;gap:18px}.pane.on{display:flex}
+.sub{display:none;flex-direction:column;gap:18px}.sub.on{display:flex}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:4px;gap:4px}
+.seg.wrap{flex-wrap:wrap;justify-content:flex-start}.seg.wrap button{flex:0 0 calc((100% - 8px)/3)}
+.seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;font-weight:500;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px}
+.seg button.on{background:var(--tray);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.field{display:flex;flex-direction:column;gap:8px}
+.field>span,.lab{font-size:13px;color:var(--mute);font-weight:500}
+input[type=text],textarea{width:100%;font:16px Outfit,"Noto Sans SC",sans-serif;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+textarea{min-height:76px;resize:vertical;line-height:1.4}
+textarea.type{font-family:"Special Elite","Courier New",monospace;min-height:100px}
+input[type=range]{width:100%;accent-color:var(--red);min-height:30px}
+label.field{position:relative}.val{position:absolute;right:0;top:0;font-size:13px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fonts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.fonts button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);font-size:19px;line-height:1.1;padding:2px}
+.fonts button.on,.grid button.on{border-color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.grid button{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:var(--chip);display:grid;place-items:center;padding:0}
+.grid img{width:76%;height:76%;object-fit:contain;pointer-events:none}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--red)}
+.sw{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sw button,.sw label{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);padding:0}
+.sw button.on{box-shadow:0 0 0 2px var(--tray),0 0 0 4px var(--red)}
+.sw label{display:grid;place-items:center;overflow:hidden;background:conic-gradient(#f66,#fd6,#6d8,#6cf,#a7f,#f66);cursor:pointer}
+.sw input[type=color]{opacity:0;width:1px;height:1px}
+.sw label.up{background:var(--chip);font-size:22px;font-weight:500;color:var(--ink)}.sw button.pat{background-size:cover}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.vcp{flex:0 0 40px;display:grid;place-items:center;border-radius:9px;cursor:pointer;position:relative}.vcp .dot{width:18px;height:18px;box-shadow:0 0 0 1.5px var(--tray),0 0 0 2.5px var(--line)}.vcp.on{background:var(--tray);box-shadow:0 1px 3px rgba(0,0,0,.14)}.vcp input{position:absolute;opacity:0;width:1px;height:1px}
+.vrow{display:flex;flex-direction:column;gap:6px}
+.vrow .seg button{white-space:nowrap;font-size:13px;padding:0 4px;gap:5px}
+.pv{position:relative;aspect-ratio:16/9;border-radius:14px;border:1px dashed var(--line);overflow:hidden;background:repeating-conic-gradient(#e9e2cc 0 25%,#fbf8ee 0 50%) 0 0/20px 20px}
+.pv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.pv p{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#7a6046;font-size:14px;text-align:center;padding:16px}
+.foot{margin-top:auto;padding:16px 20px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mute);margin:0}
+dialog{border:0;border-radius:18px;padding:18px;background:var(--tray);color:var(--ink);max-width:min(92vw,560px)}
+dialog img{width:100%;border-radius:12px;display:block}
+dialog::backdrop{background:rgba(20,10,5,.5)}
+.dtitle{font:400 22px/1.2 Gloock,"Noto Serif SC",serif}
+.chipa{min-height:40px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-size:14px;font-weight:500;display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}
+#gLink{font-size:13px}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:min(100%,400px);margin:0 auto;padding:10px;background:linear-gradient(135deg,#b98250,#9a6435 60%,#b07745);border:10px solid #7b4a24;border-radius:6px;box-shadow:0 8px 20px rgba(60,30,0,.3),inset 0 0 0 2px rgba(255,220,170,.25)}
+.shelf button{aspect-ratio:1;border:0;border-radius:2px;background:linear-gradient(180deg,#a96f3e,#c48d58);box-shadow:inset 0 8px 10px rgba(40,15,0,.45),inset 0 -2px 0 rgba(255,220,170,.25);padding:6%;display:grid;place-items:center}
+.shelf button img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.shelf button.on{outline:3px solid #fff3c0;outline-offset:-3px}.shelf button:disabled{cursor:default}
+.gopen{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(40,20,10,.55);backdrop-filter:blur(4px)}
+.gcard{background:var(--tray);color:var(--ink);border-radius:22px;padding:26px 26px 22px;width:min(88vw,340px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.gcard p{margin:0;font-size:16px;line-height:1.5}
+.gbox{position:relative;width:150px;height:140px}.gbody{position:absolute;left:12px;right:12px;bottom:0;height:92px;background:#c41e2e;border-radius:6px;background-image:linear-gradient(90deg,transparent 44%,#f6d77a 44%,#f6d77a 56%,transparent 56%)}
+.glid{position:absolute;left:0;right:0;top:22px;height:30px;background:#d8303e;border-radius:6px;background-image:linear-gradient(90deg,transparent 44%,#f6d77a 44%,#f6d77a 56%,transparent 56%);transition:transform .6s cubic-bezier(.3,1.4,.6,1);z-index:1}
+.glid:before,.glid:after{content:"";position:absolute;top:-20px;width:34px;height:24px;border:6px solid #f6d77a;border-radius:50% 50% 0 50%;left:38px;transform:rotate(-20deg)}.glid:after{left:auto;right:38px;border-radius:50% 50% 50% 0;transform:rotate(20deg)}
+.gbox.open .glid{transform:translateY(-70px) rotate(-18deg)}
+.gbox{animation:wob 1.6s ease-in-out infinite}.gbox.open{animation:none}@keyframes wob{0%,100%{transform:rotate(0)}10%{transform:rotate(-4deg)}20%{transform:rotate(4deg)}30%{transform:rotate(0)}}
+.gnote{position:absolute;left:50%;top:84px;transform:translateX(-50%);z-index:6;background:var(--tray);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 14px;width:min(92%,420px);box-shadow:0 10px 30px rgba(60,30,0,.2);display:flex;flex-direction:column;gap:10px}
+.gnote p{margin:0;font-size:15px;line-height:1.5}
+.grab{display:none}
+[hidden].fab{display:none!important}.fab{display:none}
+@media(max-width:760px),(orientation:portrait) and (max-width:1100px){
+ body{overflow:hidden;height:100dvh}
+ .app{display:block;height:100dvh}
+ .stage{position:fixed;left:0;right:0;top:0;height:calc(100dvh - var(--sheet,46dvh));z-index:11}
+ .tray{position:fixed;left:0;right:0;bottom:0;height:var(--sheet,46dvh);z-index:10;border-left:0;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(40,20,0,.14);overflow-y:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
+ html.anim .tray,html.anim .stage{transition:height .25s ease}
+ .grab{display:flex;justify-content:center;align-items:center;position:sticky;top:0;z-index:3;height:24px;background:var(--tray);touch-action:none;cursor:grab}
+ .grab i{width:44px;height:5px;border-radius:3px;background:var(--line)}
+ .tabs{top:24px}.dock{bottom:10px}
+ .tray{display:flex;flex-direction:column}.grab{user-select:none;-webkit-user-select:none;flex:none}.tabs{flex:none;top:34px}
+ .grab{height:34px;flex-direction:column;gap:3px}.grab span{font-size:11px;color:var(--mute);line-height:1}
+ .grab.pulse i{animation:pulse 1.2s ease-in-out 4}@keyframes pulse{50%{transform:scaleX(1.6);background:var(--red)}}
+ .fab{position:absolute;right:10px;top:calc(var(--content-top,0px) + 166px);transform:none;z-index:3;display:flex;flex-direction:column;gap:6px}
+ .fab button{width:52px;padding:7px 0 5px;border-radius:14px;border:1px solid rgba(255,255,255,.7);background:rgba(255,251,236,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#2b1a12;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+ .fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .coach{position:fixed;left:50%;transform:translateX(-50%);z-index:30;background:#2b1a12;color:#fff8ea;font-size:14px;line-height:1.4;padding:10px 14px;border-radius:14px;width:max-content;max-width:86vw;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center}
+ .coach:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#2b1a12}
+ .coach button{background:none;border:0;color:inherit;font-size:18px;min-width:32px;min-height:32px}
+ .head{right:150px}h1{font-size:24px}#hint{font-size:12px;margin-top:.25em}
+ .lang{right:10px;top:12px}.lang button{min-width:34px;min-height:32px;font-size:13px}
+ .sheet,#adj{position:fixed!important;left:8px!important;right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;top:auto!important;transform:none!important;width:auto!important;max-height:45dvh;z-index:20}
+ .stackbar{left:8px;padding:8px 4px}.sbi{width:38px;height:38px}}
+@media(min-width:761px) and (max-width:1100px) and (orientation:landscape){.app{grid-template-columns:minmax(0,1fr) 330px}.dock{gap:6px}.dock .btn{padding:0 13px}}
+@media(orientation:portrait) and (min-width:761px) and (max-width:1100px){h1{font-size:34px}#hint{font-size:14px}.head{right:200px}.lang{right:16px;top:16px}.lang button{min-width:40px;min-height:36px;font-size:14px}
+ .sheet,#adj{left:50%!important;right:auto!important;width:min(560px,calc(100vw - 32px))!important;transform:translateX(-50%)!important;bottom:calc(16px + env(safe-area-inset-bottom))!important}
+ .tray .pane{width:100%;max-width:680px;margin-left:auto;margin-right:auto;box-sizing:border-box}.grid{grid-template-columns:repeat(6,minmax(0,1fr))}.pv{width:min(100%,440px);align-self:center}.tabs{justify-content:center}.fab{right:16px}.fab button{width:60px;font-size:12px}.stackbar{left:16px}.sbi{width:44px;height:44px}.dock{bottom:16px}}
+</style>
+<aside class="tray" id="tray"><div class="grab" id="grab" role="button" aria-label="Tools"><i></i><span data-t="grabHint">上下拖动调整 · 点一下收起或展开</span></div>
+  <nav class="tabs" role="tablist">
+    <button data-tab="idea" data-t="tIdea">灵感</button><button data-tab="scene" data-t="tScene">场景</button><button class="on" data-tab="carve" data-t="tCarve">雕刻</button><button data-tab="note" data-t="tNote">纸条</button><button data-tab="stickers" data-t="tStk">贴纸</button>
+  </nav>
+  <div class="pane" data-pane="idea">
+    <div class="field"><span data-t="samples">一键范例，点了就会换上</span><div class="chips" id="samples"></div></div>
+    <div class="chips"><button id="ideaBox" data-t="boxT">我的苹果宝格</button><button id="ideaDiary" data-t="dyS">苹果日记</button><button id="ideaGift" data-t="giftT">把苹果送给朋友</button></div>
+    <div class="howto"><b data-t="howto">怎么玩</b><ul><li data-t="h1">先在「场景」选背景和苹果，再用雕刻、纸条或贴纸装饰。</li><li data-t="h2">点一下苹果，就会刻在或贴在你点的位置。</li><li data-t="h3">拖动就能转动苹果，双指或滚轮可以缩放。</li><li data-t="h4">刻好或贴好之后，点「选取」再点一下，就能修改、移动或删除。</li></ul></div>
+  </div>
+  <div class="pane on" data-pane="carve">
+    <div class="seg" data-key="ctool"><button class="on" data-v="text" data-t="cText">文字</button><button data-v="shape" data-t="cShape">形状</button><button data-v="draw" data-t="cDraw">手绘</button><button data-v="peel" data-t="cPeel">削皮</button></div>
+    <div class="sub on" data-sub="text">
+      <label class="field"><span data-t="words">要刻的字（可以换行）</span><textarea data-key="text" rows="2">Apple</textarea></label>
+      <div class="field"><span data-t="latin">英文字体</span><div class="fonts" id="fontsLat"></div></div>
+      <div class="field"><span data-t="chinese">中文字体</span><div class="fonts" id="fontsZh"></div></div>
+      <label class="field"><span data-t="size">大小</span><input type="range" data-key="tsize" min="50" max="260" value="150"></label>
+      <div class="two"><label class="field"><span data-t="lineh">行距</span><input type="range" data-key="lh" min="0.7" max="2" step="0.05" value="1.05"></label>
+        <label class="field"><span data-t="letter">字距</span><input type="range" data-key="ls" min="-0.1" max="0.8" step="0.02" value="0"></label></div>
+      <label class="field"><span data-t="rot">角度</span><input type="range" data-key="rot" min="-180" max="180" step="1" value="0"></label>
+      <label class="check"><input type="checkbox" data-key="sparkle" checked> <span data-t="sparkle">在周围撒些小星星</span></label>
+    </div>
+    <div class="sub" data-sub="shape">
+      <div class="grid" id="shapes"></div><p class="note" id="cshNote" hidden></p>
+      <input type="file" id="cfile" accept="image/*" hidden>
+      <div class="cshbox field" id="cshBox" hidden style="gap:10px">
+        <div class="field"><span data-t="cutout">抠图</span><div class="seg" data-key="ccut"><button data-v="none" data-t="cutNone">原图</button><button class="on" data-v="auto" data-t="cutAuto">自动抠图</button><button data-v="circle" data-t="cutCircle">圆形裁切</button></div></div>
+        <label class="field"><span data-t="tol">抠图强度</span><input type="range" data-key="ctol" min="5" max="130" value="45"></label>
+        <div class="field"><span data-t="carveAs">雕刻方式</span><div class="seg" data-key="cmode"><button class="on" data-v="sil" data-t="uSil">雕刻剪影</button><button data-v="tone" data-t="uTone">雕刻明暗</button></div></div>
+      </div>
+      <label class="field"><span data-t="size">大小</span><input type="range" data-key="ssize" min="30" max="260" value="110"></label>
+      <label class="field"><span data-t="rot">角度</span><input type="range" data-key="rot" min="-180" max="180" step="1" value="0"></label>
+    </div>
+    <div class="sub" data-sub="draw">
+      <label class="field"><span data-t="knife">刀宽</span><input type="range" data-key="brush" min="4" max="40" value="12"></label>
+      <p class="note" data-t="drawNote">在苹果上拖动就能刻；拖背景还是会转动。</p>
+    </div>
+    <div class="sub" data-sub="peel">
+      <div class="field"><span data-t="edge">花边样式</span><div class="seg wrap" data-key="peel" id="peels"></div></div>
+      <label class="field"><span data-t="bandw">宽度</span><input type="range" data-key="band" min="3" max="520" value="60"></label>
+      <div class="field"><span data-t="pdir">方向</span><div class="seg" data-key="pdir"><button class="on" data-v="h" data-t="pdH">横向</button><button data-v="t" data-t="pdT">斜向</button><button data-v="v" data-t="pdV">竖向</button></div></div>
+      <label class="field"><span data-t="plen">长度</span><input type="range" data-key="plen" min="10" max="100" step="5" value="100"></label>
+      <label class="field" id="ptiltF" hidden><span data-t="ptilt">倾斜角度</span><input type="range" data-key="ptilt" min="-70" max="70" step="1" value="30"></label>
+      <p class="note" data-t="peelNote">横向会在你点的高度绕一圈；竖向会经过你点的位置，从上到下绕一圈；斜向可以调角度。</p>
+    </div>
+    <div class="field"><span data-t="finish">效果</span>
+      <div class="seg" data-key="fin"><button class="on" data-v="carve"><i class="dot" style="background:#f3dfa8"></i><span data-t="flesh">露出果肉</span></button><button data-v="gold"><i class="dot" style="background:#d8ae4f"></i><span data-t="gold">金箔</span></button><button data-v="silver"><i class="dot" style="background:#c9ced4"></i><span data-t="silver">银箔</span></button></div>
+    </div>
+  </div>
+  <div class="pane" data-pane="note">
+    <label class="field"><span data-t="noteText">纸条内容（每行一条）</span><textarea class="type" data-key="note" id="noteTa">YOU'RE THE
+APPLE OF
+MY EYE</textarea></label>
+    <div class="field"><span data-t="noteFont">字体</span><div class="fonts" id="nfonts"></div></div>
+    <div class="field"><span data-t="paper">纸的颜色</span><div class="sw" id="paper"></div></div>
+    <div class="field"><span data-t="inkc">字的颜色</span><div class="sw" id="inks"></div></div>
+    <label class="field"><span data-t="size">大小</span><input type="range" data-key="nsize" min="0.5" max="1.8" step="0.05" value="1"></label>
+    <label class="field"><span data-t="rot">角度</span><input type="range" data-key="srot" min="-180" max="180" step="1" value="0"></label>
+    <p class="note" data-t="noteNote">点苹果就贴上，每点一次多贴一张。</p>
+  </div>
+  <div class="pane" data-pane="stickers">
+    <div class="pv" id="pvBox"><canvas id="pv"></canvas><p id="pvEmpty" hidden data-t="noPhoto">上传一张图，最好是纯色背景，例如白底商品照。</p></div>
+    <div class="grid" id="stickers"></div><p class="note" id="custNote"></p>
+    <div class="field" id="lblBox" hidden><span data-t="lblText">标签文字</span><input type="text" id="lblMain" maxlength="22"><input type="text" id="lblSub" maxlength="40"></div>
+    <div class="sub" id="customBox">
+      <input type="file" id="file" accept="image/*" hidden>
+      <div class="field"><span data-t="cutout">抠图</span><div class="seg" data-key="cut"><button data-v="none" data-t="cutNone">原图</button><button class="on" data-v="auto" data-t="cutAuto">自动抠图</button><button data-v="circle" data-t="cutCircle">圆形裁切</button></div></div>
+      <label class="field"><span data-t="tol">抠图强度</span><input type="range" data-key="tol" min="5" max="130" value="45"></label>
+      <div class="field"><span data-t="retouch">手动修饰（在预览图上涂）</span><div class="seg" data-key="pbrush"><button class="on" data-v="off" data-t="bOff">不修</button><button data-v="erase" data-t="bErase">擦除</button><button data-v="restore" data-t="bRestore">还原</button></div></div>
+      <label class="field"><span data-t="brush">笔刷大小</span><input type="range" data-key="pbs" min="4" max="60" value="18"></label>
+      <label class="check"><input type="checkbox" data-key="pborder" checked> <span data-t="border">加白色贴纸边</span></label>
+      <p class="note" data-t="photoNote">抠图在你的浏览器里处理，图片不会上传到任何地方。</p>
+    </div>
+    <label class="field"><span data-t="size">大小</span><input type="range" data-key="stsize" min="0.1" max="1.8" step="0.01" value="0.32"></label>
+    <label class="field"><span data-t="rot">角度</span><input type="range" data-key="srot" min="-180" max="180" step="1" value="0"></label>
+  </div>
+  <div class="pane" data-pane="scene">
+    <div class="field"><span data-t="bg">背景</span><div class="sw" id="bgsw"></div><p class="note" data-t="bgNote">纯色、花纹，或点 ＋ 上传自己的背景图。</p></div>
+    <div class="field"><span data-t="count">叠几颗</span><div class="seg" data-key="count" data-num><button class="on" data-v="1" data-t="one">一颗</button><button data-v="2" data-t="two">两颗</button><button data-v="3" data-t="three">三颗</button></div></div>
+    <div id="vars" class="field"></div>
+    <label class="check"><input type="checkbox" data-key="leaf" checked> <span data-t="leaf">最上面那颗有叶子</span></label>
+  </div>
+</aside>
+</main>
+<dialog id="giftDlg"><div class="field" style="gap:12px">
+  <b class="dtitle" data-t="giftT">把苹果送给朋友</b>
+  <div class="two"><label class="field"><span data-t="gTo">送给</span><input type="text" id="gTo" maxlength="20"></label><label class="field"><span data-t="gFrom">你的名字</span><input type="text" id="gFrom" maxlength="20"></label></div>
+  <label class="field"><span data-t="gMsg">想说的话</span><textarea id="gMsg" maxlength="80" rows="2"></textarea></label>
+  <button class="btn red" id="gMake" style="align-self:flex-start" data-t="gMake">生成礼物链接</button>
+  <div id="gOut" class="field" hidden><input type="text" id="gLink" readonly><p class="note" id="gLen"></p>
+    <div class="chips"><button id="gCopy" data-t="gCopy">复制链接</button><a class="chipa" id="gMail" target="_blank" rel="noopener" data-t="gMail">用邮件发送</a><button id="gShare" data-t="gShare">分享…</button><button id="gPreview" data-t="gPreview">预览拆礼物</button></div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="gBox" data-t="gBoxSave">收进我的苹果宝格</button><button class="btn" id="gOpenBox" data-t="boxT">我的苹果宝格</button><button class="btn" id="gClose" data-t="close">关闭</button></div></div></dialog>
+<dialog id="diaryDlg"><div class="field" style="gap:10px">
+  <b class="dtitle" data-t="dyT">一日一苹果 · An Apple A Day</b>
+  <div class="calhead"><button class="btn ico" id="dyPrev" aria-label="previous month">‹</button><button class="caltitle" id="dyTitle" aria-label="pick month"></button><button class="btn ico" id="dyNext" aria-label="next month">›</button></div>
+  <div class="calpick" id="dyPick" hidden><div class="calyears"><button class="btn ico" id="dyYPrev" aria-label="previous year">‹</button><b id="dyYear"></b><button class="btn ico" id="dyYNext" aria-label="next year">›</button></div><div class="calmonths" id="dyMonths"></div></div>
+  <p class="note" data-t="dyNote">点一个日期，把今天刻好的苹果放进去。</p>
+  <canvas id="calCv" width="1400" height="1050"></canvas>
+  <div class="chips" id="dyAct"></div><p class="note" id="dyMsg"></p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn red" id="dySave" data-t="dySave">保存日历图片</button><button class="btn" id="dyClose" data-t="close">关闭</button></div>
+</div></dialog>
+<dialog id="boxDlg"><div class="field" style="gap:12px"><b class="dtitle" data-t="boxT">我的苹果宝格</b><button class="btn red" id="boxAdd" style="align-self:flex-start" data-t="boxAdd">把现在这颗苹果放进来</button><p class="note" data-t="boxNote">收到的苹果和你收藏的苹果都放在这里，保存在这台设备的浏览器里。</p>
+  <div class="shelf" id="shelf"></div><div id="boxInfo" class="field"></div><button class="btn" id="boxClose" style="align-self:flex-start" data-t="close">关闭</button></div></dialog>
+<div class="gopen" id="giftOpen" hidden><div class="gcard"><div class="gbox" id="gboxArt"><div class="glid"></div><div class="gbody"></div></div><p id="gFromTxt"></p><button class="btn red" id="gUnwrap" data-t="gUnwrap">拆开礼物</button></div></div>
+<dialog id="dlg"><div id="picSize" style="margin-bottom:12px"><div class="field"><span data-t="sizeL">尺寸</span><div class="seg" data-key="osize"><button class="on" data-v="view" data-t="szView">当前画面</button><button data-v="sq">1:1</button><button data-v="p34">3:4</button><button data-v="p916">9:16</button><button data-v="l169">16:9</button></div><p class="note" data-t="szNote">1:1、3:4 适合小红书和 Instagram，9:16 适合抖音和 Stories，16:9 适合横屏视频。</p></div></div><div class="field" id="picBg" style="margin-bottom:12px"><span data-t="outbg">背景</span><div class="seg" data-key="outbg"><button class="on" data-v="color" data-t="obColor">背景色</button><button data-v="clear" data-t="obClear">透明</button><button data-v="green" data-t="obGreen">绿幕</button></div><label class="check"><input type="checkbox" data-key="oshadow" id="oshadow" checked> <span data-t="shadowL">保留苹果底下的投影</span></label></div>
+<div class="pv" style="aspect-ratio:auto;border-style:solid"><img id="shotimg" alt="" style="position:relative;border-radius:0;background:none;max-height:52vh;width:100%;object-fit:contain"><video id="shotvid" controls loop playsinline muted hidden style="width:100%;display:block;max-height:60vh"></video></div>
+<p class="note" style="margin:12px 0" id="dlgNote"></p><div style="display:flex;gap:8px"><button class="btn red" id="dlgSave"></button><button class="btn" id="dlgBox" data-t="gBoxSave">收进我的苹果宝格</button><button class="btn" id="dlgClose" data-t="close">关闭</button></div></dialog>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {DecalGeometry} from 'three/addons/geometries/DecalGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S={tab:'carve',ctool:'text',fin:'carve',text:'Apple',font:'Great Vibes',tsize:150,lh:1.05,ls:0,sparkle:true,shape:'heart',ssize:110,brush:12,band:60,peel:'lace',
+  note:"YOU'RE THE\nAPPLE OF\nMY EYE",nfont:'Special Elite',paper:0,pbg:'#fbf8ef',pink:'#2a211b',nsize:1,sticker:'star',stsize:.32,count:1,rot:0,pdir:'h',ptilt:30,plen:100,sdir:1,srot:0,edit:false,leaf:true,spin:false,
+  cut:'auto',tol:45,pbrush:'off',pbs:18,puse:'sticker',ccut:'auto',ctol:45,cmode:'sil',pborder:true,recspin:true,oshadow:true,vshadow:true,bg:null,outbg:'color',vbg:'color',osize:'view',vsize:'view'};
+const TW=1536,TH=768,N=96,GAP=1.67,PXU=TW/(2*Math.PI*1.08);
+
+/* ---------- words ---------- */
+const T={zh:{layer:'图层',layerUp:'上移一层',layerDown:'下移一层',dyS:'苹果日记',dyT:'一日一苹果 · An Apple A Day',dyNote:'点一个日期，把现在的苹果放进去。点中间的月份可以快速跳到别的年月。',dySave:'保存日历图片',dyPut:'把现在的苹果放进 {d}',dyOpen:'打开这天的苹果',dyDel:'移除',dyAdded:'已放进 {d}。',dyFull:'空间不够，这天的苹果没能保存。',dyThumbOnly:'空间不够，只保存了小图，之后不能再打开编辑。',dyNoScene:'这天只有小图，不能再打开编辑。',dyPick:'先点一个日期。',dySavedPic:'日历图片已保存。',cshNote:'自定义图案：已上传 {n}/8 张。照片会自动抠图变成雕刻图案；超过 8 张会替换最早的一张，关掉网页后会清空。',cshAdd:'上传照片做图案',carveAs:'雕刻方式',title:'Apple Carving Studio',loading:'正在把苹果擦亮…',undo:'撤回',save:'保存',pause:'暂停',gShortOk:'短链接已生成，可以直接发到微信、邮件或任何地方。',gBad:'这个礼物链接打不开，可能已失效或不完整。',plen:'长度',sdirL:'方向',sdL:'← 向左转',sdR:'向右转 →',redo:'取消撤回',boxS:'苹果宝格',boxAdd:'把现在这颗苹果放进来',boxEdit:'打开继续编辑',gift:'赠送',giftT:'把苹果送给朋友',gTo:'送给',gFrom:'你的名字',gMsg:'想说的话',gMake:'生成礼物链接',gCopy:'复制链接',gCopied:'已复制',gMail:'用邮件发送',gShare:'分享…',gPreview:'预览拆礼物',gBoxSave:'收进我的苹果宝格',gSaved:'已收进苹果宝格',gMine:'我也刻一颗',boxT:'我的苹果宝格',boxNote:'收到的苹果和你收藏的苹果都放在这里，保存在这台设备的浏览器里，最多 24 颗。',gUnwrap:'拆开礼物',gFromTxt:'{f}送你一颗亲手雕刻的苹果',gSomeone:'有人',gLenOk:'链接长度 {n} 个字符，可以直接发送。',gLenLong:'链接有 {n} 个字符（照片贴纸比较占空间），部分聊天软件可能会截断，建议用邮件或复制发送。',gSubject:'送你一颗苹果',gBody:'{t}，我在苹果雕刻工作室给你刻了一颗苹果，点开就能收下：',boxEmpty:'苹果宝格还是空的。收到礼物或点「收进我的苹果宝格」就会放进来。',boxOpen:'打开看看',boxDel:'从苹果宝格拿走',boxFull:'苹果宝格满了（24 颗），先拿走一颗再放。',boxErr:'浏览器存储空间不够，没能放进苹果宝格。',mine:'我',from:'来自',shadowL:'保留苹果底下的投影',custCount:'自定义贴纸：已上传 {n}/8 张。最多保留 8 张，超过会替换最早的一张；关掉或刷新网页后会清空。',recArea:'录制范围',recspin:'录制时苹果自己转（想边录边刻可以关掉）',tIdea:'灵感',h4:'刻好或贴好之后，点「选取」再点一下，就能修改、移动或删除；在「选取」状态下拖苹果的空白处，可以移动苹果在画面里的位置。',hint_idea:'点一个范例试试，或选一个工具开始',grabHint:'上下拖动调整 · 点一下收起或展开',coach:'这条横杠可以上下拖：往下收起工具，苹果就变大；往上拉开更多工具。',pdir:'方向',pdH:'横向',pdT:'斜向',pdV:'竖向',ptilt:'倾斜角度',order:'顺序',orderTip:'拖动调换位置',customC:'自定义颜色',spd:'自转速度',spdNote:'视频录制也会用这个速度。',spdUnit:'秒转一圈',sizeL:'尺寸',szView:'当前画面',szNote:'1:1、3:4 适合小红书和 Instagram，9:16 适合抖音和 Stories，16:9 适合横屏视频。',editMode:'选取',spinB:'自转',adjText:'文字',del:'删除',hint_edit:'点苹果上的字、形状或贴纸来修改；拖苹果的空白处可以移动苹果',rot:'角度',adjTitle:'调整',adjSize:'大小',adjNote:'双指缩放、旋转；单指在苹果上拖动可以移动。',resume:'继续',rdone:'完成',vbg:'视频背景',vNote:'录制时苹果会自己转，可以随时暂停再继续。绿幕方便后期抠图。',rstart:'开始录制',cancel:'取消',saveVid:'保存视频',savePic:'保存图片',dlgPicNote:'透明背景适合拿去排版；绿幕方便后期抠图，选绿幕时会默认拿掉投影。',dlgFallback:'这里无法直接下载：长按（或按右键）预览就能另存。',silver:'银箔',inkc:'字的颜色',custom:'自定义',saved:'已保存',vidHint:'视频在这里播放。按右键（或长按）可以另存。',howto:'怎么玩',h1:'先在「场景」选背景和苹果，再用雕刻、纸条或贴纸装饰。',h2:'点一下苹果，就会刻在或贴在你点的位置。',h3:'拖动就能转动苹果，双指或滚轮可以缩放。',samples:'一键范例，点了就会换上',
+ tCarve:'雕刻',tNote:'纸条',tStk:'贴纸',tPhoto:'图片',tScene:'场景',cText:'文字',cShape:'形状',cDraw:'手绘',cPeel:'削皮',words:'要刻的字（可以换行）',latin:'英文字体',chinese:'中文字体',ofl:'中文字体都是 OFL 开源授权，免费可商用。',
+ size:'大小',lineh:'行距',letter:'字距',sparkle:'在周围撒些小星星',knife:'刀宽',drawNote:'在苹果上拖动就能刻；拖背景还是会转动。',edge:'花边样式',bandw:'宽度',peelNote:'横向会在你点的高度绕一圈；竖向会经过你点的位置，从上到下绕一圈；斜向可以调角度。长度 100% 是完整一圈，调短就只削你点的那一段。',finish:'效果',flesh:'露出果肉',gold:'金箔',
+ noteText:'纸条内容（每行一条）',noteFont:'字体',paper:'纸的颜色',noteNote:'点苹果就贴上，每点一次多贴一张。',lblText:'标签文字（上：主要文字，下：小字）',upload:'上传图片',noPhoto:'点 ＋ 上传图片，纯色背景（例如白底商品照）抠图效果最好。',cutout:'抠图',cutNone:'原图',cutAuto:'自动抠图',cutCircle:'圆形裁切',
+ tol:'抠图强度',retouch:'手动修饰（在预览图上涂）',bOff:'不修',bErase:'擦除',bRestore:'还原',brush:'笔刷大小',useAs:'放到苹果上作为',uStk:'贴纸',uSil:'雕刻剪影',uTone:'雕刻明暗',border:'加白色贴纸边',photoNote:'抠图在你的浏览器里处理，图片不会上传到任何地方。点 ＋ 可以继续添加，最多保留 8 张，关掉网页后会清空。想把照片刻在苹果上，请到「雕刻 → 形状」点 ＋。',
+ bg:'背景',bgNote:'纯色、花纹，或点 ＋ 上传自己的背景图。',outbg:'背景',obColor:'场景背景',obClear:'透明',obGreen:'绿幕',obNote:'透明背景只适用于图片（PNG）；视频选透明时会改用绿幕，方便后期抠图。绿幕会拿掉地上的影子。',count:'叠几颗',one:'一颗',two:'两颗',three:'三颗',leaf:'最上面那颗有叶子',spin:'自己慢慢转',clear:'清空',clear2:'再点确认',saveHint:'长按（或按右键）图片就能保存。',close:'关闭',
+ apple:'苹果',bottom:'下面那颗',middle:'中间那颗',top:'上面那颗',glerr:'这个浏览器无法显示 3D 画面。',needPhoto:'先在贴纸分页上传一张图片',
+ hint_text:'点苹果，字就刻在那里',hint_shape:'点苹果刻上形状',hint_draw:'在苹果上拖动来手绘雕刻',hint_peel:'点苹果削一圈花边，方向可以选横、斜、竖',hint_note:'点苹果贴上纸条',hint_sticker:'点苹果贴上贴纸',hint_photo:'点苹果放上你的图片',needPhoto2:'先点 ＋ 上传一张图片',hint_none:'换背景、选要叠几颗苹果',turn:'拖动转动',
+ p_straight:'直线',p_wavy:'波浪',p_zigzag:'锯齿',p_lace:'蕾丝',p_swirl:'漩涡',p_garland:'爱心花环',p_dots:'圆点'},
+en:{layer:'Layer',layerUp:'Bring forward',layerDown:'Send backward',dyS:'Apple diary',dyT:'An Apple A Day',dyNote:'Tap a date to put the current apple in it. Tap the month to jump to another month or year.',dySave:'Save calendar picture',dyPut:'Put the current apple on {d}',dyOpen:'Open this apple',dyDel:'Remove',dyAdded:'Added to {d}.',dyFull:'Not enough space to keep this apple.',dyThumbOnly:'Not enough space: only the small picture was kept, so it cannot be reopened.',dyNoScene:'Only a small picture was kept for this day.',dyPick:'Tap a date first.',dySavedPic:'Calendar picture saved.',cshNote:'Custom shapes: {n}/8 uploaded. Photos are cut out automatically and carved as a shape; the 9th replaces the oldest, and they clear when you close the page.',cshAdd:'Upload a photo as a shape',carveAs:'Carve as',title:'Apple Carving Studio',loading:'Polishing the apples…',undo:'Undo',save:'Save',pause:'Pause',gShortOk:'Short link ready. Send it anywhere: chat, email, social.',gBad:'This gift link can’t be opened. It may be broken or incomplete.',plen:'Length',sdirL:'Direction',sdL:'← Left',sdR:'Right →',redo:'Redo',boxS:'Chest',boxAdd:'Put the current apple in',boxEdit:'Open and keep editing',gift:'Gift',giftT:'Send the apple to a friend',gTo:'To',gFrom:'Your name',gMsg:'A few words',gMake:'Make a gift link',gCopy:'Copy link',gCopied:'Copied',gMail:'Send by email',gShare:'Share…',gPreview:'Preview unwrapping',gBoxSave:'Put it in my apple chest',gSaved:'In your apple chest',gMine:'Carve my own',boxT:'My apple chest',boxNote:'Apples you receive or keep live here, saved in this device’s browser. Up to 24.',gUnwrap:'Unwrap',gFromTxt:'{f} carved an apple for you',gSomeone:'Someone',gLenOk:'Link is {n} characters, fine to send.',gLenLong:'Link is {n} characters (photo stickers take space). Some chat apps may cut it off; email or copy works best.',gSubject:'An apple for you',gBody:'{t}, I carved an apple for you. Open the link to unwrap it:',boxEmpty:'The chest is empty. Gifts you receive, or apples you keep, will appear here.',boxOpen:'Open it',boxDel:'Take it out',boxFull:'The chest is full (24). Take one out first.',boxErr:'Not enough browser storage to keep this apple.',mine:'Me',from:'From',shadowL:'Keep the shadow under the apple',custCount:'Custom stickers: {n}/8 uploaded. Up to 8 are kept; a 9th replaces the oldest. They clear when you close or refresh the page.',recArea:'Recording area',recspin:'Apple spins while recording (turn off to carve while recording)',tIdea:'Ideas',h4:'After placing something, tap Select and then tap it to edit, move or delete it. In Select mode, drag an empty spot on the apple to move the apple around the picture.',hint_idea:'Try a sample, or pick a tool to start',grabHint:'Drag to resize · tap to fold or open',coach:'Drag this bar: pull it down to fold the tools and make the apple bigger, or up for more tools.',pdir:'Direction',pdH:'Across',pdT:'Diagonal',pdV:'Top to bottom',ptilt:'Tilt',order:'Order',orderTip:'Drag to swap',customC:'Custom colour',spd:'Spin speed',spdNote:'Video recording uses this speed too.',spdUnit:'s per turn',sizeL:'Size',szView:'As shown',szNote:'1:1 and 3:4 suit Instagram and Xiaohongshu, 9:16 suits TikTok and Stories, 16:9 suits widescreen video.',editMode:'Select',spinB:'Spin',adjText:'Text',del:'Delete',hint_edit:'Tap words, shapes or stickers to change them; drag an empty spot to move the apple',rot:'Angle',adjTitle:'Adjust',adjSize:'Size',adjNote:'Pinch to resize, twist to rotate; drag on the apple to move it.',resume:'Resume',rdone:'Done',vbg:'Video background',vNote:'The apple turns by itself while recording. Pause and resume any time. Green screen is easy to key out later.',rstart:'Start recording',cancel:'Cancel',saveVid:'Save video',savePic:'Save picture',dlgPicNote:'Transparent is handy for layouts; green screen is easy to key out, and turns the shadow off by default.',dlgFallback:'Direct download is not available here: press and hold (or right-click) the preview to save it.',silver:'Silver foil',inkc:'Ink colour',custom:'Custom',saved:'Saved',vidHint:'Your video plays here. Right-click (or press and hold) to save it.',howto:'How to play',h1:'Set the scene first, then decorate with Carve, Note or Stickers.',h2:'Tap the apple, and it lands right where you tapped.',h3:'Drag to turn the apple; pinch or scroll to zoom.',samples:'One-tap samples (replaces what is there)',
+ tCarve:'Carve',tNote:'Note',tStk:'Stickers',tPhoto:'Photo',tScene:'Scene',cText:'Text',cShape:'Shape',cDraw:'Draw',cPeel:'Peel',words:'Words to carve (new lines allowed)',latin:'Latin fonts',chinese:'Chinese fonts',ofl:'All Chinese fonts are OFL open-source: free for commercial use.',
+ size:'Size',lineh:'Line spacing',letter:'Letter spacing',sparkle:'Scatter little stars around it',knife:'Knife width',drawNote:'Drag across the apple to carve. Dragging the background still turns it.',edge:'Border style',bandw:'Width',peelNote:'Across circles the apple at the height you tap; top to bottom runs through the spot you tap over the top; diagonal lets you set the tilt. Length 100% is a full ring; shorter peels just the part around your tap.',finish:'Finish',flesh:'Carved flesh',gold:'Gold foil',
+ noteText:'Your note (one strip per line)',noteFont:'Font',paper:'Paper colour',noteNote:'Tap the apple to stick it on. Each tap adds another.',lblText:'Label text (main, then small print)',upload:'Upload a picture',noPhoto:'Tap + above to upload a picture. Plain backgrounds, like product shots on white, cut out best.',cutout:'Background',cutNone:'Keep',cutAuto:'Remove',cutCircle:'Circle',
+ tol:'Removal strength',retouch:'Touch up (paint on the preview)',bOff:'Off',bErase:'Erase',bRestore:'Restore',brush:'Brush size',useAs:'Put it on the apple as',uStk:'Sticker',uSil:'Carved shape',uTone:'Carved shading',border:'White sticker border',photoNote:'The cut-out happens in your browser; the picture is not uploaded anywhere. Tap + to add more: up to 8 stay until you close the page. To carve a photo, use Carve → Shapes and tap +.',
+ bg:'Background',bgNote:'A colour, a pattern, or tap + to upload your own background picture.',outbg:'Background',obColor:'Scene background',obClear:'Transparent',obGreen:'Green screen',obNote:'Transparent works for pictures (PNG). Videos use a green screen instead, so you can key it out later. Green screen leaves out the floor shadow.',count:'How many apples',one:'One',two:'Two',three:'Three',leaf:'Leaf on the top apple',spin:'Slowly turn on its own',clear:'Clear',clear2:'Tap again',saveHint:'Press and hold (or right-click) the picture to save it.',close:'Close',
+ apple:'Apple',bottom:'Bottom apple',middle:'Middle apple',top:'Top apple',glerr:'This browser could not start 3D graphics.',needPhoto:'Upload a picture on the Stickers tab first',needPhoto2:'Tap + to upload a picture first',
+ hint_text:'Tap the apple where the words should go',hint_shape:'Tap the apple to carve the shape',hint_draw:'Drag across the apple to carve freehand',hint_peel:'Tap the apple to peel a border: across, diagonal or top to bottom',hint_note:'Tap the apple to stick your note on',hint_sticker:'Tap the apple to add the sticker',hint_photo:'Tap the apple to place your picture',hint_none:'Change the background or stack more apples',turn:'drag to turn',
+ p_straight:'Straight',p_wavy:'Wavy',p_zigzag:'Zigzag',p_lace:'Lace',p_swirl:'Swirls',p_garland:'Hearts',p_dots:'Dots'}};
+let L='zh';try{L=localStorage.getItem('ae-lang')||'zh'}catch(e){}if(!['zh','zht','en'].includes(L))L='zh';
+const S2T={"丝": "絲", "两": "兩", "个": "個", "为": "為", "么": "麼", "义": "義", "乐": "樂", "书": "書", "于": "於", "会": "會", "传": "傳", "体": "體", "关": "關", "内": "內", "几": "幾", "删": "刪", "制": "製", "动": "動", "单": "單", "双": "雙", "叠": "疊", "叶": "葉", "后": "後", "围": "圍", "图": "圖", "圆": "圓", "场": "場", "处": "處", "宽": "寬", "开": "開", "张": "張", "强": "強", "当": "當", "录": "錄", "抠": "摳", "换": "換", "无": "無", "时": "時", "显": "顯", "暂": "暫", "权": "權", "条": "條", "来": "來", "标": "標", "样": "樣", "浏": "瀏", "涂": "塗", "涡": "渦", "滚": "滾", "点": "點", "爱": "愛", "环": "環", "画": "畫", "确": "確", "笔": "筆", "签": "籤", "纯": "純", "纸": "紙", "纹": "紋", "线": "線", "绕": "繞", "绘": "繪", "继": "繼", "续": "續", "绿": "綠", "缩": "縮", "苹": "蘋", "范": "範", "装": "裝", "视": "視", "览": "覽", "认": "認", "调": "調", "贴": "貼", "费": "費", "转": "轉", "轮": "輪", "载": "載", "边": "邊", "还": "還", "这": "這", "连": "連", "适": "適", "选": "選", "里": "裡", "银": "銀", "键": "鍵", "锯": "鋸", "长": "長", "闭": "閉", "间": "間", "随": "隨", "页": "頁", "预": "預", "频": "頻", "颗": "顆", "颜": "顏", "饰": "飾", "黄": "黃", "齿": "齒"},PHR=[['视频','影片'],['抠图','去背'],['自定义','自訂'],['后期','後製'],['保存','儲存'],['默认','預設']];
+const toT=str=>{for(const[a,b]of PHR)str=str.split(a).join(b);return[...str].map(c=>S2T[c]||c).join('')};
+T.zht=Object.fromEntries(Object.entries(T.zh).map(([k,v])=>[k,toT(v)]));
+const zhName=o=>L==='en'?o.en:L==='zht'?toT(o.zh):o.zh;
+const t=k=>T[L][k]??k;
+
+const FONTS=[['Great Vibes',400,'Script','lat'],['Judy Hand',400,"Judy's Hand",'lat'],['Pacifico',400,'Retro','lat'],['Abril Fatface',400,'Serif','lat'],['Archivo Black',400,'Bold','lat'],['Special Elite',400,'Type','lat'],
+ ['ZCOOL KuaiLe',400,'快乐体','zh'],['ZCOOL XiaoWei',400,'小薇体','zh'],['Noto Serif SC',700,'宋体','zh'],['Noto Sans SC',900,'黑体','zh'],['Ma Shan Zheng',400,'毛笔','zh'],['Long Cang',400,'手写','zh']];
+const FW=Object.fromEntries(FONTS.map(f=>[f[0],f[1]]));FW.Caveat=600;
+const NFONTS=['Special Elite','Judy Hand','Archivo Black','ZCOOL KuaiLe','ZCOOL XiaoWei','Noto Serif SC'];
+const PEELS=['straight','wavy','zigzag','lace','swirl','garland','dots'];
+const BGS=['#f2e3a4','#f6d3da','#d3ebd6','#cde2f4','#e1d6f2','#fbf8f1','#e9d2b4','#2a2226'];
+const VAR={
+ red:{zh:'红苹果',en:'Pink Lady',dot:'#a3121c',under:'#e0a048',st:['#b0141f','#7d0d17','#cf2c28'],sa:.55,g:[[0,'rgba(60,6,12,.92)'],[.16,'rgba(140,14,24,.7)'],[.55,'rgba(165,18,28,.5)'],[.88,'rgba(185,55,40,.35)'],[1,'rgba(80,30,10,.85)']],lent:'#ffd9b0',flesh:'#f5e3b2'},
+ gala:{zh:'加拉',en:'Gala',dot:'#e5603e',under:'#f4d46c',st:['#d8342c','#c4252a','#e9603f'],sa:.42,g:[[0,'rgba(130,30,20,.82)'],[.16,'rgba(200,45,40,.32)'],[.6,'rgba(205,55,45,.14)'],[.9,'rgba(245,215,120,.12)'],[1,'rgba(120,90,20,.82)']],lent:'#fff3cf',flesh:'#f8eac2'},
+ granny:{zh:'青苹果',en:'Granny',dot:'#86c040',under:'#a9d65c',st:['#7dbd3a','#94cb4c','#68a62d'],sa:.25,g:[[0,'rgba(60,90,20,.85)'],[.16,'rgba(120,180,60,.35)'],[.6,'rgba(150,205,80,.2)'],[.9,'rgba(170,210,90,.25)'],[1,'rgba(70,90,20,.85)']],lent:'#f0fad2',flesh:'#f2efc8'},
+ golden:{zh:'黄金',en:'Golden',dot:'#e3bf44',under:'#f0d35c',st:['#e5bf42','#f4dc7a','#d6ad38'],sa:.3,g:[[0,'rgba(120,90,20,.85)'],[.16,'rgba(225,185,60,.35)'],[.6,'rgba(240,210,90,.15)'],[.85,'rgba(230,150,60,.22)'],[1,'rgba(110,80,20,.85)']],lent:'#fff4cc',flesh:'#f7eac0'}};
+const PAPERS=[{bg:'#fbf8ef',ink:'#2a211b'},{bg:'#fff0a0',ink:'#3a2a10'},{bg:'#ffd1de',ink:'#5a1f2e'},{bg:'#d5b287',ink:'#2d1c0e'},{bg:'#2c2a2a',ink:'#f6f1e6'}];
+
+/* ---------- apple profile ---------- */
+const PR=[],PY=[];
+for(let j=0;j<=N;j++){const th=j/N*Math.PI,s=Math.sin(th),c=Math.cos(th);
+  PR.push(s*(1+.08*(-c)));PY.push(-c-.32*Math.exp(-(((Math.PI-th)/.38)**2))+.16*Math.exp(-((th/.32)**2)));}
+const RMAX=Math.max(...PR);
+const rn=v=>Math.max(.22,PR[Math.min(N,Math.max(0,Math.round(v*N)))]/RMAX);
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w|0);c.height=Math.max(1,h|0);return c};
+const rng=seed=>()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+/* ---------- shapes (100-unit box) ---------- */
+const P=d=>new Path2D(d);
+function starD(n,ro,ri){let d='';for(let k=0;k<n*2;k++){const r=k%2?ri:ro,a=k*Math.PI/n-Math.PI/2;d+=(k?'L':'M')+(r*Math.cos(a)).toFixed(1)+','+(r*Math.sin(a)).toFixed(1)}return d+'Z'}
+const HEART='M0,42 C-12,32 -50,8 -50,-16 C-50,-40 -22,-50 0,-27 C22,-50 50,-40 50,-16 C50,8 12,32 0,42Z';
+const LEAF='M0,-2 C-5,-8 -33,-17 -33,-36 C-33,-51 -14,-57 0,-42 C14,-57 33,-51 33,-36 C33,-17 5,-8 0,-2Z';
+function circ(p,x,y,r,ccw){p.moveTo(x+(ccw?-r:r)*0+r,y);p.arc(x,y,r,0,Math.PI*2,!!ccw)}
+function flower(){const p=new Path2D();for(let k=0;k<5;k++){const a=k*2*Math.PI/5-Math.PI/2;circ(p,Math.cos(a)*25,Math.sin(a)*25,21)}circ(p,0,0,13);p.moveTo(6,0);p.arc(0,0,6,0,Math.PI*2,true);return p}
+function clover(){const p=new Path2D(),l=P(LEAF);for(let k=0;k<4;k++)p.addPath(l,new DOMMatrix().rotate(k*90).scale(.8));p.addPath(P('M-1,1 C-7,14 -20,30 -42,44 L-39,48 C-16,34 -3,18 3,3Z'));return p}
+function snowD(){let d='';const R=(p,a)=>[p[0]*Math.cos(a)-p[1]*Math.sin(a),p[0]*Math.sin(a)+p[1]*Math.cos(a)];const seg=(a,p,q)=>{const A=R(p,a),B=R(q,a);d+=`M${A[0].toFixed(1)},${A[1].toFixed(1)}L${B[0].toFixed(1)},${B[1].toFixed(1)}`};
+  for(let k=0;k<6;k++){const a=k*Math.PI/3;seg(a,[0,0],[0,-46]);seg(a,[0,-28],[12,-39]);seg(a,[0,-28],[-12,-39]);seg(a,[0,-14],[9,-22]);seg(a,[0,-14],[-9,-22])}return d}
+function button(){const p=new Path2D();circ(p,0,0,48);circ(p,0,0,41);circ(p,0,0,37);[[-9,-9],[9,-9],[-9,9],[9,9]].forEach(([x,y])=>circ(p,x,y,6));return p}
+function butterfly(){const p=P('M-4,-2 C-12,-30 -48,-46 -46,-20 C-45,-4 -24,2 -4,3 Z M4,-2 C12,-30 48,-46 46,-20 C45,-4 24,2 4,3 Z M-4,6 C-24,8 -38,22 -30,36 C-22,46 -8,30 -4,10 Z M4,6 C24,8 38,22 30,36 C22,46 8,30 4,10 Z M0,-15 C4,-15 4,30 0,30 C-4,30 -4,-15 0,-15 Z');
+  circ(p,-27,-21,6);circ(p,27,-21,6);circ(p,-22,26,4);circ(p,22,26,4);return p}
+const BOW='M0,0 C-18,-34 -54,-30 -50,-6 C-46,14 -14,8 0,0 C14,8 46,14 50,-6 C54,-30 18,-34 0,0 M-2,3 C-8,20 -20,34 -30,47 M2,3 C8,20 20,33 33,45';
+const rayD=(cx,cy,list)=>list.map(([deg,r1,r2,b])=>{const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a),mx=cx+c*(r1+r2)/2-s*b,my=cy+s*(r1+r2)/2+c*b;return`M${(cx+c*r1).toFixed(1)},${(cy+s*r1).toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${(cx+c*r2).toFixed(1)},${(cy+s*r2).toFixed(1)}`}).join(' ');
+function cloudP(dx,dy,k){const p=new Path2D();[[-26,8,14],[-10,-6,18],[10,-12,17],[27,0,15],[30,14,11],[8,14,16],[-12,16,14],[-30,18,9]].forEach(([x,y,r])=>circ(p,dx+x*k,dy+y*k,r*k));return p}
+function sunDisc(){const p=new Path2D();circ(p,0,0,15);return p}
+const SHAPES={heart:{f:P(HEART)},star:{f:P(starD(5,50,21))},sparkle:{f:P('M0,-50 Q7,-7 50,0 Q7,7 0,50 Q-7,7 -50,0 Q-7,-7 0,-50Z')},flower:{f:flower()},clover:{f:clover()},
+  butterfly:{f:butterfly(),rule:'evenodd',s:P('M-1,-14 C-4,-27 -10,-33 -17,-37 M1,-14 C4,-27 10,-33 17,-37'),w:3},snow:{s:P(snowD()),w:6},button:{f:button(),rule:'evenodd'},bow:{s:P(BOW),w:7},
+  sun:{f:sunDisc(),s:P(rayD(0,0,[[-90,25,41,1],[-45,25,40,-1.5],[0,26,42,1],[45,25,39,-1],[90,25,41,1.5],[135,25,40,-1],[180,26,41,1],[-135,25,40,-1.5]])),w:7},
+  cloud:{f:cloudP(0,-2,1.08)},
+  rain:{f:cloudP(0,-14,.98),s:P('M-21,22 Q-22,31 -24,40 M0,23 Q-1,32 -3,41 M21,22 Q20,31 18,40'),w:7},
+  suncloud:{f:cloudP(-5,10,.9),s:P('M3,-12 C6,-24 14,-30 24,-29 C34,-28 38,-22 38,-11 C38,-6 35,-2 33,1 '+rayD(22,-14,[[-115,22,32,1],[-80,22,33,-1],[-45,22,33,1],[-12,22,32,-1],[22,22,31,1]])),w:6}};
+const SPK=[P(starD(4,50,15)),P(starD(6,50,24)),P(starD(5,50,22))];
+function drawShape(x,sh,col,extra=0){if(col)x.fillStyle=x.strokeStyle=col;if(sh.f)x.fill(sh.f,sh.rule||'nonzero');if(sh.s){x.lineWidth=sh.w+extra;x.lineCap=x.lineJoin='round';x.stroke(sh.s)}}
+
+/* ---------- skins ---------- */
+const skins={};
+const hx=h=>{const n=parseInt(h.slice(1),16);return[n>>16,(n>>8)&255,n&255]},mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),css=(c,al)=>al==null?`rgb(${c})`:`rgba(${c},${al})`;
+function customVar(h){const b=hx(h),d=mix(b,[0,0,0],.45),l=mix(b,[255,255,255],.25),u=mix(b,[240,200,96],.45);
+  return{under:css(u),st:[css(b),css(d),css(l)],sa:.5,g:[[0,css(d,.9)],[.16,css(b,.62)],[.55,css(b,.42)],[.88,css(l,.3)],[1,css(d,.85)]],lent:css(mix(b,[255,255,255],.75)),flesh:'#f6e6bb'}}
+const vOf=a=>a.variety==='custom'?customVar(a.color):VAR[a.variety],kOf=a=>a.variety==='custom'?'c'+a.color:a.variety;
+function skin(k,vv){if(skins[k])return skins[k];const v=vv||VAR[k],c=mk(TW,TH),x=c.getContext('2d'),r=rng(91+k.length*7);
+  x.fillStyle=v.under;x.fillRect(0,0,TW,TH);x.lineCap='round';
+  for(let i=0;i<1100;i++){const px=r()*TW,y0=r()*TH*.3,y1=TH*(.55+r()*.45);x.globalAlpha=v.sa*(.4+r()*.8);x.strokeStyle=v.st[i%3];x.lineWidth=2+r()*8;
+    x.beginPath();x.moveTo(px,y0);x.bezierCurveTo(px+(r()-.5)*30,y0+(y1-y0)*.3,px+(r()-.5)*30,y0+(y1-y0)*.7,px+(r()-.5)*16,y1);x.stroke()}
+  x.globalAlpha=1;const g=x.createLinearGradient(0,0,0,TH);v.g.forEach(s=>g.addColorStop(s[0],s[1]));x.fillStyle=g;x.fillRect(0,0,TW,TH);
+  x.fillStyle=v.lent;for(let i=0;i<3200;i++){const px=r()*TW,py=TH*(.04+r()*.92),q=rn(1-py/TH),s=.9+r()*1.6;x.globalAlpha=.25+r()*.45;x.beginPath();x.ellipse(px,py,s/q,s,0,0,Math.PI*2);x.fill()}
+  x.globalAlpha=1;return skins[k]=c}
+
+/* ---------- text with line & letter spacing ---------- */
+const chars=s=>Array.from(s);
+function lineW(x,s,ls){if(!ls)return x.measureText(s).width;const c=chars(s);return c.reduce((a,ch)=>a+x.measureText(ch).width,0)+ls*Math.max(0,c.length-1)}
+function drawLine(x,s,ls,y){if(!ls){x.textAlign='center';x.fillText(s,0,y);return}const w=lineW(x,s,ls);let X=-w/2;x.textAlign='left';for(const ch of chars(s)){x.fillText(ch,X,y);X+=x.measureText(ch).width+ls}}
+
+/* ---------- peel borders: drawn once across the whole width so they wrap seamlessly ---------- */
+function peelStrip(x,op,LW,Yc){x.fillStyle=x.strokeStyle='#fff';const w=op.w,hw=w/2,pt=op.p||'straight',TAU=Math.PI*2;
+  const band=(top,bot)=>{x.beginPath();for(let X=0;X<=LW;X+=4){const y=top(X);X?x.lineTo(X,y):x.moveTo(X,y)}for(let X=LW;X>=0;X-=4)x.lineTo(X,bot(X));x.closePath();x.fill()};
+  const n=k=>Math.max(4,Math.round(LW/k));
+  if(pt==='straight')band(()=>Yc-hw,()=>Yc+hw);
+  else if(pt==='wavy'){const a=w*.3;band(X=>Yc-hw+a*Math.sin(X/LW*TAU*6+op.ph),X=>Yc+hw+a*Math.sin(X/LW*TAU*6+op.ph+.7))}
+  else if(pt==='zigzag'){const m=n(w*.45),P2=LW/m,z=X=>{const f=(X/P2)%1;return(f<.5?f:1-f)*2};band(X=>Yc-hw*.62-w*.19*z(X),X=>Yc+hw*.62+w*.19*z(X+P2/2))}
+  else if(pt==='lace'){const m=n(w*.32),P2=LW/m,sc=X=>Math.abs(Math.sin(Math.PI*X/P2));band(X=>Yc-hw*.8-w*.16*sc(X),X=>Yc+hw*.8+w*.16*sc(X));
+    x.save();x.globalCompositeOperation='destination-out';
+    for(let k=0;k<m;k++){const cx=(k+.5)*P2;[-1,1].forEach(sg=>{x.beginPath();x.arc(cx,Yc+sg*hw*.6,w*.045,0,TAU);x.fill()});
+      if(k%2===0){for(let q=0;q<6;q++){const a=q/6*TAU;x.beginPath();x.ellipse(cx+Math.cos(a)*w*.1,Yc+Math.sin(a)*w*.1,w*.055,w*.03,a,0,TAU);x.fill()}}
+      else{x.beginPath();x.arc(cx,Yc,w*.05,0,TAU);x.fill()}}
+    x.restore()}
+  else if(pt==='swirl'){const m=n(w*1.15),P2=LW/m,R=w*.26;x.lineWidth=Math.max(5,w*.075);x.lineCap='round';
+    const spiral=(cx,cy,a0)=>{x.beginPath();for(let i=0;i<=40;i++){const f=i/40,a=a0+f*TAU*1.15,r=R*(1-f*.82);const X=cx+Math.cos(a)*r,Y=cy+Math.sin(a)*r;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke()};
+    for(let k=-1;k<=m;k++){const x0=k*P2,c1=[x0+P2*.3,Yc-R*.55],c2=[x0+P2*.8,Yc+R*.55];
+      spiral(c1[0],c1[1],Math.PI/2);spiral(c2[0],c2[1],-Math.PI/2);
+      x.beginPath();x.moveTo(c1[0],c1[1]+R);x.bezierCurveTo(c1[0]+P2*.25,c1[1]+R,c2[0]-P2*.25,c2[1]-R,c2[0],c2[1]-R);x.stroke()}}
+  else if(pt==='garland'){const m=n(w*1.3),P2=LW/m,hs=w*.0045;x.fillRect(0,Yc-hw*.95,LW,Math.max(3,w*.035));x.fillRect(0,Yc+hw*.95-Math.max(3,w*.035),LW,Math.max(3,w*.035));
+    for(let k=-1;k<=m;k++){const cx=(k+.5)*P2;x.save();x.translate(cx,Yc);x.save();x.scale(hs,hs);x.fill(P(HEART));x.restore();
+      [-1,1].forEach(sg=>{[[.3,-.12,-.5],[.42,.06,0],[.3,.2,.6]].forEach(([dx,dy,a])=>{x.beginPath();x.ellipse(sg*w*dx,w*dy,w*.12,w*.045,sg*a,0,Math.PI*2);x.fill()})});x.restore()}}
+  else if(pt==='dots'){const m=n(w*.9),P2=LW/m;for(let k=0;k<m;k++){x.beginPath();x.arc((k+.5)*P2,Yc,w*.3,0,Math.PI*2);x.fill()}}}
+
+function stripCanvas(op,LW){const H2=Math.ceil(op.w*1.8)+8,c=mk(LW,H2);peelStrip(c.getContext('2d'),op,LW,H2/2);return c}
+function peelBand(x,op){const dir=op.dir||'h',Yc=(1-op.v)*TH,len=op.len??1,u0=op.u??.5;
+  const clipX=f=>{if(len>=.999){f();return}for(const off of[-TW,0,TW]){x.save();x.beginPath();x.rect((u0-len/2)*TW+off,0,len*TW,TH);x.clip();f();x.restore()}};
+  if(dir==='h'){const c=op._sc||(op._sc=stripCanvas(op,TW));clipX(()=>x.drawImage(c,0,Yc-c.height/2));return}
+  if(dir==='t'){const c=op._sc||(op._sc=stripCanvas(op,TW)),th=Math.tan(op.tilt*Math.PI/180),yAt=X=>Yc-Math.atan(th*Math.sin(2*Math.PI*(X/TW-u0)))/Math.PI*TH*.92,st=2;
+    clipX(()=>{for(let X=0;X<TW;X+=st){const y=yAt(X+st/2),sl=(yAt(X+st)-yAt(X))/st,k=Math.min(3,Math.sqrt(1+sl*sl)),h=c.height*k;x.drawImage(c,X,0,st,c.height,X,y-h/2,st+.6,h)}});return}
+  const L=TH,c=op._sc||(op._sc=stripCanvas(op,L)),V=mk(c.height,L),vx=V.getContext('2d');vx.translate(c.height,0);vx.rotate(Math.PI/2);vx.drawImage(c,0,0);
+  const Lf=Math.min(1,len*2)*TH,y0=Math.max(0,Math.min(TH-Lf,Yc-Lf/2)),Lb=Math.max(0,len*2-1)*TH,segs=[[u0*TW,y0,y0+Lf]];if(Lb>2)segs.push([u0*TW+TW/2,(TH-Lb)/2,(TH+Lb)/2]);
+  for(const[base,ya,yb]of segs)for(const off of[-TW,0,TW]){const Xc=base+off;for(let Y=Math.floor(ya/2)*2;Y<yb;Y+=2){const s2=1/rn(1-Y/TH),w2=V.width*s2;x.drawImage(V,0,Y,V.width,2,Xc-w2/2,Y,w2,2.6)}}}
+/* ---------- engraving paint ---------- */
+function paint(x,op,dx){x.fillStyle=x.strokeStyle='#fff';
+  if(op.t==='band'){if(!dx)peelBand(x,op);return}
+  x.translate(dx,0);
+  if(op.t==='stroke'){x.lineWidth=op.w;x.lineCap=x.lineJoin='round';const pts=op.pts;
+    if(pts.length===1){x.beginPath();x.arc(pts[0][0]*TW,(1-pts[0][1])*TH,op.w/2,0,Math.PI*2);x.fill();return}
+    x.beginPath();let p0=null;for(const p of pts){const X=p[0]*TW,Y=(1-p[1])*TH;(!p0||Math.abs(p[0]-p0[0])>.5)?x.moveTo(X,Y):x.lineTo(X,Y);p0=p}x.stroke();return}
+  x.translate(op.u*TW,(1-op.v)*TH);x.scale(1/rn(op.v),1);x.rotate(op.rot||0);
+  if(op.t==='text'){x.font=`${op.weight||400} ${op.size}px "${op.font}"`;x.textBaseline='middle';const lines=op.text.split('\n'),lh=op.size*(op.lh||1.05),ls=(op.ls||0)*op.size,y0=-(lines.length-1)*lh/2;
+    lines.forEach((l,i)=>drawLine(x,l,ls,y0+i*lh));
+    if(op.sparkle){const w=Math.max(...lines.map(l=>lineW(x,l,ls))),hh=(lines.length-1)*lh/2,r=rng(op.seed);
+      for(let k=0;k<9;k++){const a=k/9*Math.PI*2+r()*.35,s=op.size*(.0014+r()*.0011);x.save();x.translate(Math.cos(a)*(w/2+op.size*.32),Math.sin(a)*(hh+op.size*.7));x.rotate(r()*3);x.scale(s,s);x.fill(SPK[k%3]);x.restore()}}}
+  else if(op.t==='shape'){const s=op.size/100;x.scale(s,s);drawShape(x,SHAPES[op.shape])}
+  else if(op.t==='img'){const W=op.size,H=W*op.cv.height/op.cv.width;x.drawImage(op.cv,-W/2,-H/2,W,H)}}
+function drawOp(a,op){const x=op.fin==='gold'?a.gx:op.fin==='silver'?a.sx:a.kx;for(const dx of[0,-TW,TW]){x.save();paint(x,op,dx);x.restore()}}
+function redraw(a){a.kx.clearRect(0,0,TW,TH);a.gx.clearRect(0,0,TW,TH);a.sx.clearRect(0,0,TW,TH);a.ops.forEach(o=>drawOp(a,o));a.dirty=true}
+
+function bt(x,src,color,blur,s=1){const w=src.width*s,o=w+60;x.save();x.shadowColor=color;x.shadowBlur=blur;x.shadowOffsetX=o;x.drawImage(src,-o,0,w,src.height*s);x.restore()}
+const Tc=mk(TW,TH),Tx=Tc.getContext('2d');
+function compose(a){const v=vOf(a),C=a.cx,B=a.bx,R=a.rx;
+  C.drawImage(skin(kOf(a),v),0,0);
+  bt(C,a.kc,'rgba(70,30,8,.6)',7);bt(C,a.kc,v.flesh,.01);
+  Tx.globalCompositeOperation='source-over';Tx.clearRect(0,0,TW,TH);Tx.fillStyle='#a8702f';Tx.fillRect(0,0,TW,TH);
+  Tx.globalCompositeOperation='destination-out';bt(Tx,a.kc,'#000',5);Tx.globalCompositeOperation='destination-in';Tx.drawImage(a.kc,0,0);Tx.globalCompositeOperation='source-over';
+  C.globalAlpha=.8;C.drawImage(Tc,0,0);C.globalAlpha=1;
+  bt(C,a.gc,'rgba(70,40,5,.65)',4);bt(C,a.gc,'#d9b056',.01);bt(C,a.sc,'rgba(30,30,40,.55)',4);bt(C,a.sc,'#d4d8de',.01);
+  B.fillStyle='#fff';B.fillRect(0,0,TW,TH);bt(B,a.kc,'rgba(0,0,0,.55)',.01);bt(B,a.kc,'#000',6);bt(B,a.gc,'rgba(0,0,0,.3)',2);bt(B,a.sc,'rgba(0,0,0,.3)',2);
+  R.fillStyle='rgb(255,100,0)';R.fillRect(0,0,TW/2,TH/2);bt(R,a.kc,'rgb(50,200,0)',1,.5);bt(R,a.gc,'rgb(90,55,255)',1,.5);bt(R,a.sc,'rgb(90,45,255)',1,.5);
+  a.tc.needsUpdate=a.tb.needsUpdate=a.tr.needsUpdate=true;a.dirty=false}
+
+/* ---------- stickers ---------- */
+const LBL={oval:{main:'FRESH',sub:'No. 1'},burst:{main:'Ready To Eat',sub:''},badge:{main:'Crisp',sub:'HOMEGROWN · 2026 ·'},ticket:{main:'my orchard',sub:'picked with love'},tag:{main:'SALE',sub:'¥ 9.90'},boom:{main:'50% OFF',sub:''},cap:{main:'SALE',sub:'TODAY ONLY ·'},dot:{main:'2.99',sub:'NOW'}};
+const STK=[{k:'custom'},{k:'star',c:'#ffc93a'},{k:'silverstar'},{k:'heart',c:'#ff6b9a'},{k:'sparkle',c:'#ffe46b'},{k:'flower',c:'#ffb3c8',c2:'#ffd23f'},{k:'clover',c:'#4cae4c'},{k:'butterfly',c:'#b48cf2'},{k:'bow',c:'#e2455c'},
+  {k:'snow',c:'#7cc4f5'},{k:'smile'},{k:'oval'},{k:'burst'},{k:'badge'},{k:'ticket'},{k:'tag'},{k:'boom'},{k:'cap'},{k:'dot'}];
+const isLabel=k=>k in LBL;
+function fitFont(x,txt,weightFam,max,min,width){let fs=max;x.font=`${fs}px ${weightFam}`;while(x.measureText(txt).width>width&&fs>min){fs-=2;x.font=`${fs}px ${weightFam}`}return fs}
+function ringText(x,text,rx,ry,top){const cs=chars(text),ws=cs.map(c=>x.measureText(c).width),r=(rx+ry)/2;let a=top?-Math.PI/2-ws.reduce((p,q)=>p+q,0)/r/2:Math.PI/2+ws.reduce((p,q)=>p+q,0)/r/2;
+  cs.forEach((c,i)=>{const h=ws[i]/2/r;a+=top?h:-h;x.save();x.translate(Math.cos(a)*rx,Math.sin(a)*ry);x.rotate(top?a+Math.PI/2:a-Math.PI/2);x.fillText(c,0,0);x.restore();a+=top?h:-h})}
+function makeSticker(k){
+  const shadow=x=>{x.shadowColor='rgba(0,0,0,.22)';x.shadowBlur=8;x.shadowOffsetY=3},noshadow=x=>{x.shadowColor='transparent'};
+  if(isLabel(k)){const L2=LBL[k],c=mk(320,210),x=c.getContext('2d');x.translate(160,105);x.textAlign='center';x.textBaseline='middle';
+    if(k==='oval'){shadow(x);x.fillStyle='#fff';x.beginPath();x.ellipse(0,0,148,96,0,0,7);x.fill();noshadow(x);x.strokeStyle='#2f7d4a';x.lineWidth=7;x.beginPath();x.ellipse(0,0,131,80,0,0,7);x.stroke();
+      x.fillStyle='#2f7d4a';fitFont(x,L2.main,'"Archivo Black","Noto Sans SC"',60,16,200);x.fillText(L2.main,0,-8);x.font='600 24px Outfit,"Noto Sans SC"';x.fillText(L2.sub,0,40)}
+    else if(k==='burst'){shadow(x);x.fillStyle='#ffc2d6';x.beginPath();for(let i=0;i<=200;i++){const q=i/200*Math.PI*2,r=1+.06*Math.cos(q*16);i?x.lineTo(Math.cos(q)*138*r,Math.sin(q)*84*r):x.moveTo(138*1.06,0)}x.fill();noshadow(x);
+      x.strokeStyle='#fff';x.lineWidth=3;x.setLineDash([2,9]);x.beginPath();x.ellipse(0,0,112,62,0,0,7);x.stroke();x.setLineDash([]);
+      x.fillStyle='#8a1838';const w=L2.main.split(' ');let l1=L2.main,l2='';if(w.length>2){const h=Math.ceil(w.length/2);l1=w.slice(0,h).join(' ');l2=w.slice(h).join(' ')}
+      const fs=Math.min(fitFont(x,l1,'"Abril Fatface","Noto Serif SC"',56,14,200),l2?fitFont(x,l2,'"Abril Fatface","Noto Serif SC"',56,14,200):99);x.font=`${fs}px "Abril Fatface","Noto Serif SC"`;
+      if(l2){x.fillText(l1,0,-fs*.5);x.fillText(l2,0,fs*.55)}else x.fillText(l1,0,2)}
+    else if(k==='badge'){shadow(x);x.fillStyle='#ff7a59';x.beginPath();x.arc(0,0,100,0,7);x.fill();noshadow(x);x.strokeStyle='#ffe9df';x.lineWidth=2.5;x.setLineDash([1,7]);x.beginPath();x.arc(0,0,64,0,7);x.stroke();x.setLineDash([]);
+      x.fillStyle='#fffaf3';fitFont(x,L2.main,'Pacifico,"ZCOOL KuaiLe"',44,14,112);x.fillText(L2.main,0,0);
+      x.font='600 15px Outfit,"Noto Sans SC"';const ring=L2.sub?L2.sub:'';ringText(x,ring,82,82,true);ringText(x,ring,82,82,false)}
+    else if(k==='tag'){x.save();x.rotate(-.12);shadow(x);x.fillStyle='#ffd43b';x.beginPath();x.moveTo(-70,-92);x.lineTo(130,-92);x.lineTo(130,92);x.lineTo(-70,92);x.lineTo(-135,30);x.lineTo(-135,-30);x.closePath();x.fill();noshadow(x);
+      x.globalCompositeOperation='destination-out';x.beginPath();x.arc(-104,0,11,0,7);x.fill();x.globalCompositeOperation='source-over';x.strokeStyle='#1d1a16';x.lineWidth=3;x.setLineDash([7,6]);x.beginPath();x.moveTo(-60,-78);x.lineTo(118,-78);x.lineTo(118,78);x.lineTo(-60,78);x.stroke();x.setLineDash([]);
+      x.fillStyle='#1d1a16';fitFont(x,L2.main,'Anton,"Noto Sans SC"',72,16,165);x.fillText(L2.main,30,-24);x.fillStyle='#d6232f';fitFont(x,L2.sub,'Anton,"Noto Sans SC"',50,14,165);x.fillText(L2.sub,30,42);x.restore()}
+    else if(k==='boom'){shadow(x);x.fillStyle='#ff4f9a';x.beginPath();for(let i=0;i<=44;i++){const a=i/44*Math.PI*2,r=i%2?78:100;x.lineTo(Math.cos(a)*r*1.35,Math.sin(a)*r)}x.closePath();x.fill();noshadow(x);
+      x.fillStyle='#fff';const w2=L2.main.split(' ');const l1=w2.length>1?w2.slice(0,-1).join(' '):L2.main,l2=w2.length>1?w2[w2.length-1]:'';
+      if(l2){const f1=fitFont(x,l1,'Anton,"Noto Sans SC"',74,14,170),f2=Math.round(f1*.6),T2=f1+f2+2;x.font=`${f1}px Anton,"Noto Sans SC"`;x.fillText(l1,0,-T2/2+f1/2+2);fitFont(x,l2,'Anton,"Noto Sans SC"',f2,12,150);x.fillText(l2,0,T2/2-f2/2+2)}else{fitFont(x,l1,'Anton,"Noto Sans SC"',72,14,180);x.fillText(l1,0,2)}}
+    else if(k==='cap'){shadow(x);x.fillStyle='#2546d8';x.beginPath();for(let i=0;i<=240;i++){const a=i/240*Math.PI*2,r=96+4*Math.cos(a*24);x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();noshadow(x);
+      x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(0,0,58,0,7);x.stroke();x.fillStyle='#fff';fitFont(x,L2.main,'Anton,"Noto Sans SC"',46,12,96);x.fillText(L2.main,0,2);x.font='600 14px Outfit,"Noto Sans SC"';ringText(x,L2.sub,76,76,true);ringText(x,L2.sub,76,76,false)}
+    else if(k==='dot'){shadow(x);x.fillStyle='#c8f43a';x.beginPath();x.arc(0,0,100,0,7);x.fill();noshadow(x);x.fillStyle='#14210a';x.font='600 24px Outfit,"Noto Sans SC"';x.fillText(L2.sub,0,-52);
+      fitFont(x,L2.main,'Anton,"Noto Sans SC"',92,16,170);x.save();x.rotate(-.08);x.fillText(L2.main,0,14);x.restore()}
+    else{const rr=(X,Y,W,H,r)=>{x.beginPath();x.roundRect(X,Y,W,H,r)};shadow(x);x.fillStyle='#e6f3dc';rr(-150,-70,300,140,22);x.fill();noshadow(x);
+      x.strokeStyle='#4f8a3b';x.lineWidth=2;x.setLineDash([6,5]);rr(-140,-60,280,120,16);x.stroke();x.setLineDash([]);
+      x.save();x.translate(-92,4);x.fillStyle='#e04b3c';x.beginPath();x.arc(-9,4,19,0,7);x.arc(9,4,19,0,7);x.fill();x.strokeStyle='#5a3b1c';x.lineWidth=3.5;x.beginPath();x.moveTo(0,-12);x.lineTo(2,-24);x.stroke();x.fillStyle='#4f8a3b';x.beginPath();x.ellipse(11,-21,9,4.5,-.5,0,7);x.fill();x.restore();
+      x.textAlign='left';x.fillStyle='#2f5a24';fitFont(x,L2.main,'Pacifico,"ZCOOL KuaiLe"',32,12,170);x.fillText(L2.main,-56,-12);x.font='600 16px Outfit,"Noto Sans SC"';x.fillStyle='#4f6b45';x.fillText(L2.sub,-54,28)}
+    return c}
+  const c=mk(256,256),x=c.getContext('2d');x.translate(128,128);x.scale(2,2);x.lineJoin=x.lineCap='round';
+  if(k==='smile'){const ci=new Path2D();ci.arc(0,0,45,0,Math.PI*2);shadow(x);x.strokeStyle='#fff';x.lineWidth=12;x.stroke(ci);noshadow(x);x.fillStyle='#ffd23f';x.fill(ci);
+    x.fillStyle=x.strokeStyle='#3b2410';x.beginPath();x.ellipse(-15,-10,5,8,0,0,7);x.ellipse(15,-10,5,8,0,0,7);x.fill();x.lineWidth=6;x.beginPath();x.arc(0,4,24,.35,Math.PI-.35);x.stroke();return c}
+  if(k==='silverstar'){const sp=SHAPES.star.f,g=x.createLinearGradient(-40,-45,40,45);g.addColorStop(0,'#fafafa');g.addColorStop(.45,'#a7adb4');g.addColorStop(.6,'#eef0f2');g.addColorStop(1,'#8d939a');
+    shadow(x);x.fillStyle=g;x.fill(sp);noshadow(x);x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=1.5;x.stroke(sp);return c}
+  if(k==='custom'){x.strokeStyle=ink();x.lineWidth=3;x.setLineDash([6,5]);x.beginPath();x.roundRect(-40,-40,80,80,14);x.stroke();x.setLineDash([]);x.lineWidth=5;x.beginPath();x.moveTo(0,-16);x.lineTo(0,16);x.moveTo(-16,0);x.lineTo(16,0);x.stroke();return c}
+  if(k==='button'){const g=x.createRadialGradient(-12,-14,6,0,0,48);g.addColorStop(0,'#e3b27c');g.addColorStop(1,'#b97f45');shadow(x);x.fillStyle=g;x.beginPath();x.arc(0,0,46,0,7);x.fill();noshadow(x);
+    x.save();x.beginPath();x.arc(0,0,46,0,7);x.clip();x.fillStyle='#fff8ec';const r=rng(77);for(let i=0;i<48;i++){const a=r()*7,d=Math.sqrt(r())*46;x.beginPath();x.arc(Math.cos(a)*d,Math.sin(a)*d,2.6,0,7);x.fill()}x.restore();
+    x.strokeStyle='rgba(110,60,20,.45)';x.lineWidth=3;x.beginPath();x.arc(0,0,37,0,7);x.stroke();x.globalCompositeOperation='destination-out';[[-8,-8],[8,-8],[-8,8],[8,8]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,5.5,0,7);x.fill()});x.globalCompositeOperation='source-over';return c}
+  const d=STK.find(s=>s.k===k),sh=SHAPES[k];
+  shadow(x);x.strokeStyle='#fff';if(sh.f){x.lineWidth=11;x.stroke(sh.f);x.fillStyle='#fff';x.fill(sh.f)}if(sh.s){x.lineWidth=sh.w+11;x.lineCap='round';x.stroke(sh.s)}noshadow(x);
+  drawShape(x,sh,d.c,2);
+  if(d.c2){x.fillStyle=d.c2;x.beginPath();x.arc(0,0,13,0,7);x.fill()}
+  if(k==='clover'){x.strokeStyle='rgba(200,255,190,.55)';x.lineWidth=1.6;for(let q=0;q<4;q++){x.save();x.rotate(q*Math.PI/2);x.beginPath();x.moveTo(0,-4);x.lineTo(0,-30);x.stroke();x.restore()}}
+  if(sh.f&&k!=='button'){x.globalAlpha=.3;x.fillStyle='#fff';x.beginPath();x.ellipse(-14,-18,9,5,-.6,0,7);x.fill()}return c}
+
+function makeNote(text,paper,font){const lines=text.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,7);if(!lines.length)lines.push('…');
+  const F=`${FW[font]||400} 54px "${font}","Noto Sans SC",monospace`,c=mk(8,8);let x=c.getContext('2d');x.font=F;
+  const ws=lines.map(l=>x.measureText(l).width+56),sh=84,gap=14,cw=Math.ceil(Math.max(...ws)+50),ch=lines.length*(sh+gap)+20;
+  c.width=cw;c.height=ch;x=c.getContext('2d');x.font=F;x.textBaseline='middle';x.textAlign='center';const r=rng(text.length*977+13);
+  lines.forEach((l,i)=>{const w=ws[i];x.save();x.translate(cw/2+(r()-.5)*24,10+i*(sh+gap)+sh/2);x.rotate((r()-.5)*.05);
+    x.shadowColor='rgba(0,0,0,.2)';x.shadowBlur=6;x.shadowOffsetY=2;x.fillStyle=paper.bg;x.beginPath();
+    const j=()=>(r()-.5)*3;for(let X=-w/2;X<=w/2;X+=14)x.lineTo(X,-sh/2+j());for(let X=w/2;X>=-w/2;X-=14)x.lineTo(X,sh/2+j());x.fill();
+    x.shadowColor='transparent';x.fillStyle=paper.ink;x.fillText(l,0,3);x.restore()});return c}
+
+/* ---------- photo cut-out ---------- */
+let PH={w:0,h:0,src:null,base:null,edit:null,out:null};const PHS=[];let phId=0;const MAXPH=8;const isCust=k=>/^c\d+$/.test(k);
+const pv=$('#pv'),pvx=pv.getContext('2d');let pvT={ox:0,oy:0,sc:1};
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s),c=mk(w,h),x=c.getContext('2d');x.drawImage(im,0,0,w,h);
+    PH={id:++phId,w,h,src:x.getImageData(0,0,w,h),edit:new Uint8Array(w*h),base:null,out:null};PHS.push(PH);if(PHS.length>MAXPH)PHS.shift();URL.revokeObjectURL(url);cutout();pickCust('c'+PH.id)};im.src=url;e.target.value=''});
+function cutout(){if(!PH.src)return;PH.base=maskFor(PH.src,PH.w,PH.h,S.cut,S.tol);renderPhoto()}
+function maskFor(src,w,h,cut,tol){const d=src.data,m=new Uint8ClampedArray(w*h).fill(255);
+  if(cut==='auto'){let r=0,g=0,b=0,c=0;const acc=i=>{r+=d[i*4];g+=d[i*4+1];b+=d[i*4+2];c++};for(let X=0;X<w;X++){acc(X);acc((h-1)*w+X)}for(let Y=0;Y<h;Y++){acc(Y*w);acc(Y*w+w-1)}
+    const ref=[r/c,g/c,b/c],T2=tol*tol*3,seen=new Uint8Array(w*h),q=new Int32Array(w*h);let qh=0,qt=0;
+    const ok=i=>{const o=i*4;if(d[o+3]<30)return true;const a=d[o]-ref[0],bb=d[o+1]-ref[1],cc=d[o+2]-ref[2];return a*a+bb*bb+cc*cc<T2};
+    const push=i=>{if(!seen[i]&&ok(i)){seen[i]=1;q[qt++]=i}};
+    for(let X=0;X<w;X++){push(X);push((h-1)*w+X)}for(let Y=0;Y<h;Y++){push(Y*w);push(Y*w+w-1)}
+    while(qh<qt){const i=q[qh++];m[i]=0;const X=i%w;if(X>0)push(i-1);if(X<w-1)push(i+1);if(i>=w)push(i-w);if(i<w*(h-1))push(i+w)}
+    const m2=new Uint8ClampedArray(m);for(let Y=1;Y<h-1;Y++)for(let X=1;X<w-1;X++){const i=Y*w+X;m2[i]=(m[i-w-1]+m[i-w]+m[i-w+1]+m[i-1]+m[i]+m[i+1]+m[i+w-1]+m[i+w]+m[i+w+1])/9}return m2}
+  else if(cut==='circle'){const cx=w/2,cy=h/2,R=Math.min(w,h)/2-1;for(let Y=0;Y<h;Y++)for(let X=0;X<w;X++){const dd=Math.hypot(X-cx,Y-cy);m[Y*w+X]=Math.max(0,Math.min(255,(R-dd)*255))}return m}
+  return m}
+function renderPhoto(){const {w,h}=PH,img=new ImageData(new Uint8ClampedArray(PH.src.data),w,h),d=img.data;
+  for(let i=0;i<w*h;i++){const e=PH.edit[i],a=e===1?0:e===2?255:PH.base[i];d[i*4+3]=Math.min(d[i*4+3],a)}
+  PH.out=mk(w,h);PH.out.getContext('2d').putImageData(img,0,0);drawPv();clearTimeout(renderPhoto.t);renderPhoto.t=setTimeout(()=>{const im=$(`[data-sticker="c${PH.id}"] img`);if(im)im.src=PH.out.toDataURL()},150)}
+function drawPv(){const r=pv.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(2,devicePixelRatio);pv.width=r.width*dpr;pv.height=r.height*dpr;pvx.clearRect(0,0,pv.width,pv.height);
+  const custom=isCust(S.sticker);$('#pvEmpty').hidden=!custom||!!PH.out;$('#pvBox').style.cursor=custom&&!PH.out?'pointer':'';
+  if(!custom){const c=makeSticker(S.sticker),sc=Math.min(pv.width/c.width,pv.height/c.height)*.8;pvx.drawImage(c,(pv.width-c.width*sc)/2,(pv.height-c.height*sc)/2,c.width*sc,c.height*sc);return}
+  if(!PH.out)return;const sc=Math.min(pv.width/PH.w,pv.height/PH.h)*.86;pvT={sc,ox:(pv.width-PH.w*sc)/2,oy:(pv.height-PH.h*sc)/2,dpr};
+  if(S.puse==='sticker'){const b=S.pborder?Math.max(6,Math.round(Math.max(PH.w,PH.h)*.035)):0,c=b?dieCut(PH.out,b):PH.out;pvx.drawImage(c,pvT.ox-b*sc,pvT.oy-b*sc,c.width*sc,c.height*sc)}
+  else{const m=carveMask(PH.out,S.puse==='tone'),x=m.getContext('2d');x.globalCompositeOperation='source-in';x.fillStyle='#b0742f';x.fillRect(0,0,m.width,m.height);pvx.drawImage(m,pvT.ox,pvT.oy,PH.w*sc,PH.h*sc)}}
+let pvDown=false,pvRaf=0;
+function pvPaint(e){if(!PH.src||S.pbrush==='off'||!isCust(S.sticker))return;const r=pv.getBoundingClientRect(),X=((e.clientX-r.left)*pvT.dpr-pvT.ox)/pvT.sc,Y=((e.clientY-r.top)*pvT.dpr-pvT.oy)/pvT.sc,R=S.pbs*pvT.dpr/pvT.sc,v=S.pbrush==='erase'?1:2;
+  for(let y=Math.max(0,Y-R|0);y<Math.min(PH.h,Y+R+1);y++)for(let x=Math.max(0,X-R|0);x<Math.min(PH.w,X+R+1);x++)if((x-X)**2+(y-Y)**2<=R*R)PH.edit[y*PH.w+x]=v;
+  if(!pvRaf)pvRaf=requestAnimationFrame(()=>{pvRaf=0;renderPhoto()})}
+
+pv.addEventListener('pointerdown',e=>{if(S.pbrush==='off'||!isCust(S.sticker))return;pvDown=true;pv.setPointerCapture(e.pointerId);pvPaint(e)});
+pv.addEventListener('pointermove',e=>{if(pvDown)pvPaint(e)});pv.addEventListener('pointerup',()=>pvDown=false);
+function trim(src){const x=src.getContext('2d'),d=x.getImageData(0,0,src.width,src.height).data;let x0=src.width,y0=src.height,x1=0,y1=0;
+  for(let y=0;y<src.height;y++)for(let X=0;X<src.width;X++)if(d[(y*src.width+X)*4+3]>12){if(X<x0)x0=X;if(X>x1)x1=X;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<x0)return null;const c=mk(x1-x0+1,y1-y0+1);c.getContext('2d').drawImage(src,-x0,-y0);return c}
+function dieCut(src,b){const c=mk(src.width+b*2,src.height+b*2),x=c.getContext('2d');for(let a=0;a<20;a++)x.drawImage(src,b+Math.cos(a/20*Math.PI*2)*b,b+Math.sin(a/20*Math.PI*2)*b);
+  x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='source-over';x.drawImage(src,b,b);return c}
+function carveMask(src,tone){const c=mk(src.width,src.height),x=c.getContext('2d');x.drawImage(src,0,0);const im=x.getImageData(0,0,c.width,c.height),d=im.data;
+  for(let i=0;i<d.length;i+=4){let a=d[i+3];if(tone){const l=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255;a*=Math.max(0,Math.min(1,(.62-l)*5))}d[i]=d[i+1]=d[i+2]=255;d[i+3]=a}x.putImageData(im,0,0);return c}
+
+/* ---------- panel ---------- */
+const fontBtn=(f,attr,cur)=>`<button data-${attr}="${f[0]}" style="font-family:'${f[0]}';font-weight:${f[1]}" class="${f[0]===cur?'on':''}">${f[2]}</button>`;
+function fontGrids(){$('#fontsLat').innerHTML=FONTS.filter(f=>f[3]==='lat').map(f=>fontBtn(f,'font',S.font)).join('');$('#fontsZh').innerHTML=FONTS.filter(f=>f[3]==='zh').map(f=>fontBtn(f,'font',S.font)).join('');
+  $('#nfonts').innerHTML=NFONTS.map(n=>{const f=FONTS.find(q=>q[0]===n);return fontBtn(f,'nfont',S.nfont)}).join('')}
+const ink=()=>getComputedStyle(document.body).color;
+const CSH=[];let cshId=0;const isCsh=k=>/^k\d+$/.test(k),cshGet=k=>CSH.find(c=>'k'+c.id===k);
+function cshRender(it){const img=new ImageData(new Uint8ClampedArray(it.src.data),it.w,it.h),d=img.data,base=maskFor(it.src,it.w,it.h,it.cut,it.tol);
+  for(let i=0;i<it.w*it.h;i++)d[i*4+3]=Math.min(d[i*4+3],base[i]);const out=mk(it.w,it.h);out.getContext('2d').putImageData(img,0,0);const tr=trim(out);
+  it.cv=tr?carveMask(tr,it.mode==='tone'):null;
+  const c=mk(120,120),x=c.getContext('2d');if(it.cv){const sc=Math.min(104/it.cv.width,104/it.cv.height),w=it.cv.width*sc,h=it.cv.height*sc;x.drawImage(it.cv,(120-w)/2,(120-h)/2,w,h);x.globalCompositeOperation='source-in';x.fillStyle=ink();x.fillRect(0,0,120,120)}it.thumb=c.toDataURL()}
+function cshSync(){const it=cshGet(S.shape);$('#cshBox').hidden=!it;$('#cshNote').hidden=!CSH.length;$('#cshNote').textContent=t('cshNote').replace('{n}',CSH.length);if(!it)return;
+  S.ccut=it.cut;S.ctol=it.tol;S.cmode=it.mode;$$('[data-key="ccut"] button').forEach(b=>b.classList.toggle('on',b.dataset.v===it.cut));$$('[data-key="cmode"] button').forEach(b=>b.classList.toggle('on',b.dataset.v===it.mode));$$('[data-key="ctol"]').forEach(r=>r.value=it.tol);refreshVals()}
+function cshUpdate(){const it=cshGet(S.shape);if(!it)return;it.cut=S.ccut;it.tol=S.ctol;it.mode=S.cmode;cshRender(it);const im=$(`[data-shape="${S.shape}"] img`);if(im)im.src=it.thumb}
+$('#cfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const sc=Math.min(1,640/Math.max(im.width,im.height)),w=Math.round(im.width*sc),h=Math.round(im.height*sc),c=mk(w,h),x=c.getContext('2d');x.drawImage(im,0,0,w,h);URL.revokeObjectURL(url);
+    const it={id:++cshId,w,h,src:x.getImageData(0,0,w,h),cut:'auto',tol:45,mode:'sil'};cshRender(it);CSH.push(it);if(CSH.length>MAXPH)CSH.shift();S.shape='k'+it.id;shapeGrid();cshSync()};im.src=url;e.target.value=''});
+function shapeGrid(){const add=`<button data-cadd="1" class="addtile" aria-label="${t('cshAdd')}"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4" stroke-dasharray="3 2.4"/><path d="M12 8v8M8 12h8"/></svg></button>`;
+  $('#shapes').innerHTML=add+CSH.map(it=>`<button data-shape="k${it.id}" class="${'k'+it.id===S.shape?'on':''}"><img alt="" src="${it.thumb}"></button>`).join('')+Object.keys(SHAPES).map(k=>{const c=mk(120,120),x=c.getContext('2d');x.translate(60,60);x.scale(1.05,1.05);drawShape(x,SHAPES[k],ink());return`<button data-shape="${k}" class="${k===S.shape?'on':''}" aria-label="${k}"><img alt="" src="${c.toDataURL()}"></button>`}).join('');cshSync()}
+function stickerGrid(){const tile=s=>`<button data-sticker="${s.k}" class="${s.k===S.sticker?'on':''}" aria-label="${s.k}"><img alt="" src="${makeSticker(s.k).toDataURL()}"></button>`;
+  $('#custNote').textContent=t('custCount').replace('{n}',PHS.length);$('#stickers').innerHTML=tile(STK[0])+PHS.filter(p=>p.out).map(p=>`<button data-sticker="c${p.id}" class="${'c'+p.id===S.sticker?'on':''}" aria-label="photo"><img alt="" src="${p.out.toDataURL()}"></button>`).join('')+STK.slice(1).map(tile).join('');lblBox()}
+function setStickerKind(k){const prev=S.sticker;S.sticker=k;if(isCust(prev)!==isCust(k)){if(isCust(prev))S.csz=S.stsize;else S.nsz=S.stsize;S.stsize=isCust(k)?(S.csz||.8):(S.nsz||.32);$$('[data-key=stsize]').forEach(o=>o.value=S.stsize);refreshVals()}
+  $$('#stickers button').forEach(x=>x.classList.toggle('on',x.dataset.sticker===k));lblBox();hint()}
+function pickCust(k){const p=PHS.find(q=>'c'+q.id===k);if(!p)return;PH=p;stickerGrid();setStickerKind(k)}
+function lblBox(){$('#customBox').classList.toggle('on',isCust(S.sticker));drawPv();const b=$('#lblBox');b.hidden=!isLabel(S.sticker);if(!b.hidden){$('#lblMain').value=LBL[S.sticker].main;$('#lblSub').value=LBL[S.sticker].sub;$('#lblSub').hidden=S.sticker==='burst'||S.sticker==='boom'}}
+function lblEdit(){const k=S.sticker;if(!isLabel(k))return;LBL[k].main=$('#lblMain').value;LBL[k].sub=$('#lblSub').value;clearTimeout(lblEdit.t);lblEdit.t=setTimeout(()=>{const im=$(`[data-sticker="${k}"] img`);if(im)im.src=makeSticker(k).toDataURL();drawPv()},120)}
+$('#lblMain').addEventListener('input',lblEdit);$('#lblSub').addEventListener('input',lblEdit);
+const INKS=['#2a211b','#8a1838','#2f4fa8','#2f6a34','#ffffff'];
+$('#paper').innerHTML=PAPERS.map((p,i)=>`<button data-paper="${i}" class="${i===S.paper?'on':''}" style="background:${p.bg}" aria-label="Paper ${i+1}"></button>`).join('')+`<label aria-label="Custom paper colour"><input type="color" id="pbgc" value="#fbf8ef"></label>`;
+$('#inks').innerHTML=INKS.map(c=>`<button data-ink="${c}" class="${c===S.pink?'on':''}" style="background:${c}" aria-label="${c}"></button>`).join('')+`<label aria-label="Custom ink colour"><input type="color" id="inkc" value="#2a211b"></label>`;
+$('#pbgc').addEventListener('input',e=>{S.pbg=e.target.value;$$('#paper button').forEach(b=>b.classList.remove('on'))});
+$('#inkc').addEventListener('input',e=>{S.pink=e.target.value;$$('#inks button').forEach(b=>b.classList.remove('on'))});
+const PAT={},PATS=['polka','leopard','cow','wash','stripe'],PSIZE={polka:44,leopard:620},COVER={cow:1,wash:1,stripe:1};
+const IMGP={leopard:'bg/leopard.jpg',cow:'bg/cow.jpg',wash:'bg/wash.jpg',stripe:'bg/stripe.jpg'};
+const imgReady=Object.fromEntries(Object.entries(IMGP).map(([k,src])=>{const im=new Image();im.src=src;PAT[k]=im;return[k,im.decode().catch(()=>{})]}));
+function patTile(k){if(PAT[k])return PAT[k];const c=mk(64,64),x=c.getContext('2d');x.fillStyle='#fbfaf6';x.fillRect(0,0,64,64);x.fillStyle='#161414';[[16,16],[48,48]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,9,0,7);x.fill()});return PAT[k]=c}
+const patURL={};const purl=k=>IMGP[k]||patURL[k]||(patURL[k]=patTile(k).toDataURL());
+$('#bgsw').innerHTML=BGS.map(c=>`<button data-bg="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')+PATS.map(k=>`<button class="pat" data-pat="${k}" aria-label="${k}" style="background-image:url(${purl(k)});background-size:${k==='polka'?'22px':'cover'};background-position:center"></button>`).join('')
+  +`<label aria-label="Custom colour"><input type="color" id="bgc" value="#f2e3a4"></label><label class="up" aria-label="Upload background">＋<input type="file" id="bgfile" accept="image/*" hidden></label>`;
+let bgImg=null;
+function setBg(o){if(typeof o==='string')o=o?{type:'color',c:o}:null;S.bg=o;const st=$('#stage');st.style.background='';st.style.removeProperty('--sbg');st.style.removeProperty('--sink');st.classList.remove('busy');
+  if(o&&o.type==='color'){st.style.setProperty('--sbg',o.c);const n=parseInt(o.c.slice(1),16),l=(.3*(n>>16)+.59*((n>>8)&255)+.11*(n&255))/255;st.style.setProperty('--sink',l<.5?'#f6eee4':'#2b1a12')}
+  else if(o&&o.type==='pat'){st.style.background=COVER[o.k]?`url(${purl(o.k)}) center/cover no-repeat`:`url(${purl(o.k)}) center/${PSIZE[o.k]}px repeat`;if(o.k!=='wash')st.classList.add('busy')}
+  else if(o&&o.type==='img'){st.style.background=`url(${bgImg.src}) center/cover no-repeat`;st.classList.add('busy')}
+  $$('#bgsw button').forEach(b=>b.classList.toggle('on',!!o&&((o.type==='color'&&b.dataset.bg===o.c)||(o.type==='pat'&&b.dataset.pat===o.k))));
+  try{localStorage.setItem('ae-bg',o&&o.type!=='img'?JSON.stringify(o):'')}catch(e){}}
+$('#bgc').addEventListener('input',e=>setBg(e.target.value));
+$('#bgfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{bgImg=im;setBg({type:'img'})};im.src=URL.createObjectURL(f);e.target.value=''});
+function makeBg(w,h){const c=mk(w,h),x=c.getContext('2d'),o=S.bg,dpr=w/Math.max(1,stage.clientWidth);x.fillStyle=getComputedStyle(stage).backgroundColor;x.fillRect(0,0,w,h);
+  if(o&&o.type==='pat'&&COVER[o.k]){const t=patTile(o.k);const sc=Math.max(w/t.width,h/t.height);x.drawImage(t,(w-t.width*sc)/2,(h-t.height*sc)/2,t.width*sc,t.height*sc)}
+  else if(o&&o.type==='pat'){const t=patTile(o.k),pt=x.createPattern(t,'repeat'),sc=PSIZE[o.k]/t.width*dpr;pt.setTransform(new DOMMatrix().translate(w/2,h/2).scale(sc));x.fillStyle=pt;x.fillRect(0,0,w,h)}
+  else if(o&&o.type==='img'&&bgImg){const sc=Math.max(w/bgImg.naturalWidth,h/bgImg.naturalHeight);x.drawImage(bgImg,(w-bgImg.naturalWidth*sc)/2,(h-bgImg.naturalHeight*sc)/2,bgImg.naturalWidth*sc,bgImg.naturalHeight*sc)}
+  else{const g=x.createRadialGradient(w/2,h*.42,0,w/2,h*.42,Math.max(w,h)*.55);g.addColorStop(0,'rgba(255,255,255,.4)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h)}
+  return c}
+function peelChips(){$('#peels').innerHTML=PEELS.map(p=>`<button data-v="${p}" class="${p===S.peel?'on':''}">${t('p_'+p)}</button>`).join('')}
+function varRows(){const names=S.count===1?['apple']:S.count===2?['bottom','top']:['bottom','middle','top'];
+  $('#vars').innerHTML=names.map((nm,i)=>`<div class="vrow"><span class="lab">${t(nm)}</span><div class="seg">${Object.keys(VAR).map(k=>`<button data-vi="${i}" data-var="${k}" class="${(A[i]?A[i].variety:DEFV[i])===k?'on':''}"><i class="dot" style="background:${VAR[k].dot}"></i>${zhName(VAR[k])}</button>`).join('')}<label class="vcp${A[i]&&A[i].variety==='custom'?' on':''}" title="${t('customC')}"><i class="dot" style="background:${A[i]&&A[i].color||'conic-gradient(#f44,#fd4,#4c6,#4bf,#a6f,#f44)'}"></i><input type="color" data-vc="${i}" value="${A[i]&&A[i].color||'#c81f2c'}"></label></div></div>`).join('')}
+const tool=()=>S.edit?'edit':({idea:'idea',carve:S.ctool,note:'note',stickers:isCust(S.sticker)?'photo':'sticker',scene:'none'})[S.tab];
+const hint=()=>{$('#hint').textContent=t('hint_'+tool())+' · '+t('turn')};
+function applyLang(){document.documentElement.lang={zh:'zh-Hans',zht:'zh-Hant',en:'en'}[L];$$('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));$$('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===L));
+  peelChips();varRows();sampleChips();hint();if(typeof stack!=='undefined')stackBar();$('#custNote').textContent=t('custCount').replace('{n}',PHS.length);$('#undo').title=t('undo');$('#redo').title=t('redo')}
+$('#lang').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b)return;L=b.dataset.lang;try{localStorage.setItem('ae-lang',L)}catch(e){}applyLang();if(sel&&sel.kind==='op'&&sel.ref.t==='text'){}};
+
+/* ---------- three ---------- */
+const stage=$('#stage'),A=[],H=[],DEFV=['red','gala','golden'];
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true})}catch(e){$('#loading').textContent=t('glerr');throw e}
+const cv=renderer.domElement;cv.tabIndex=0;
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;stage.prepend(cv);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,.1,100);cam.position.set(0,1.2,6.2);
+const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.75;
+scene.add(new THREE.HemisphereLight(0xfff4dc,0x8a6a40,.5));
+const key=new THREE.DirectionalLight(0xfff1dc,2.2);key.position.set(3,6,4);key.castShadow=true;key.shadow.mapSize.set(1536,1536);
+Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:.5,far:20});key.shadow.bias=-.0004;key.shadow.normalBias=.03;scene.add(key);
+const rim=new THREE.DirectionalLight(0xffe2c0,1.2);rim.position.set(-4,2,-5);scene.add(rim);
+const stack=new THREE.Group();scene.add(stack);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.ShadowMaterial({opacity:.22}));floor.rotation.x=-Math.PI/2;floor.position.y=-.9;floor.receiveShadow=true;stack.add(floor);
+const LATHE=new THREE.LatheGeometry(PR.map((r,j)=>new THREE.Vector2(r,PY[j])),160);
+const stemG=new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0,.6,0),new THREE.Vector3(.02,.86,0),new THREE.Vector3(.09,1.06,.03)]),20,.032,8);
+const stemM=new THREE.MeshStandardMaterial({color:0x5a3b1c,roughness:.85});
+const ls=new THREE.Shape();ls.moveTo(0,0);ls.bezierCurveTo(.15,.2,.45,.2,.64,0);ls.bezierCurveTo(.45,-.17,.15,-.15,0,0);
+const leafG=new THREE.ShapeGeometry(ls,18);{const p=leafG.attributes.position;for(let i=0;i<p.count;i++){const X=p.getX(i),Y=p.getY(i);p.setZ(i,-.35*X*X+.25*Y*Y)}leafG.computeVertexNormals()}
+const leafM=new THREE.MeshStandardMaterial({color:0x4f8a2b,roughness:.5,side:THREE.DoubleSide});
+const aniso=renderer.capabilities.getMaxAnisotropy();
+function makeApple(i){
+  const a={i,variety:DEFV[i],ops:[],dirty:true};
+  ['k','g','s','c','b'].forEach(n=>{a[n+'c']=mk(TW,TH);a[n+'x']=a[n+'c'].getContext('2d')});a.rc=mk(TW/2,TH/2);a.rx=a.rc.getContext('2d');
+  a.tc=new THREE.CanvasTexture(a.cc);a.tc.colorSpace=THREE.SRGBColorSpace;a.tb=new THREE.CanvasTexture(a.bc);a.tr=new THREE.CanvasTexture(a.rc);
+  [a.tc,a.tb,a.tr].forEach(q=>q.anisotropy=aniso);
+  const mat=new THREE.MeshPhysicalMaterial({map:a.tc,bumpMap:a.tb,bumpScale:4,roughnessMap:a.tr,metalnessMap:a.tr,clearcoatMap:a.tr,roughness:1,metalness:1,clearcoat:.75,clearcoatRoughness:.22});
+  a.body=new THREE.Mesh(LATHE,mat);a.body.rotation.y=Math.PI;a.body.castShadow=a.body.receiveShadow=true;a.body.userData.i=i;
+  const stem=new THREE.Mesh(stemG,stemM);stem.castShadow=true;a.leaf=new THREE.Mesh(leafG,leafM);a.leaf.position.set(.07,1.0,.02);a.leaf.rotation.set(-.6,.5,.3);a.leaf.castShadow=true;
+  a.g=new THREE.Group();a.g.add(a.body,stem,a.leaf);a.g.position.y=i*GAP;a.g.rotation.set(0,[0,1.0,-1.2][i],[0,.05,-.04][i]);stack.add(a.g);
+  compose(a);return a}
+
+let fitD=6.2,fitting=true;
+const APPLE_SVG=c=>`<svg viewBox="0 0 40 40"><path d="M20 12c-3-3-11-4-14 2-3 6-1 15 4 19 3 3 7 3 10 1 3 2 7 2 10-1 5-4 7-13 4-19-3-6-11-5-14-2z" fill="${c}"/><ellipse cx="12" cy="18" rx="2.2" ry="4" fill="#fff" opacity=".35" transform="rotate(-20 12 18)"/><path d="M20 12c0-3 1-6 3-8" stroke="#5a3b1c" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M22 7c3-3 7-3 9-2-2 3-6 4-9 2z" fill="#5aa13a"/></svg>`;
+function stackBar(){const bar=$('#stackbar');bar.hidden=S.count<2;if(bar.hidden)return;const n=S.count;
+  $('#sbItems').innerHTML=Array.from({length:n},(_,d)=>{const i=n-1-d,a=A[i];const c=a?(a.variety==='custom'?a.color:VAR[a.variety].dot):'#c81f2c';return`<div class="sbi" data-si="${i}" title="${t('orderTip')}" role="button" aria-label="${t('orderTip')}">${APPLE_SVG(c)}</div>`}).join('')}
+function reorder(from,to){const n=S.count;if(from===to)return;const vis=A.slice(0,n),[m]=vis.splice(from,1);vis.splice(to,0,m);const map={};vis.forEach((a,ni)=>{map[a.i]=ni});
+  H.concat(RH).forEach(h=>{if(h.i in map)h.i=map[h.i]});vis.forEach((a,ni)=>{A[ni]=a;a.i=ni;a.body.userData.i=ni;a.ty=ni*GAP});layout();varRows();stackBar()}
+{let dg=null;const IH=46;
+  $('#sbItems').addEventListener('pointerdown',e=>{const el=e.target.closest('.sbi');if(!el)return;e.preventDefault();el.setPointerCapture(e.pointerId);dg={el,y0:e.clientY,from:+el.dataset.si};el.classList.add('drag')});
+  $('#sbItems').addEventListener('pointermove',e=>{if(!dg)return;const dy=e.clientY-dg.y0,n=S.count,d0=n-1-dg.from,d=Math.max(0,Math.min(n-1,Math.round(d0+dy/IH)));dg.el.style.transform=`translateY(${dy}px)`;
+    [...$('#sbItems').children].forEach(c=>{if(c===dg.el)return;const cd=n-1-(+c.dataset.si);let sh=0;if(d>d0&&cd>d0&&cd<=d)sh=-IH;if(d<d0&&cd<d0&&cd>=d)sh=IH;c.style.transform=sh?`translateY(${sh}px)`:''});dg.to=n-1-d});
+  const end=()=>{if(!dg)return;const{from,to}=dg;dg=null;if(to!=null&&to!==from)reorder(from,to);else stackBar()};
+  $('#sbItems').addEventListener('pointerup',end);$('#sbItems').addEventListener('pointercancel',end)}
+function layout(){for(let i=0;i<S.count;i++)if(!A[i])A[i]=makeApple(i);
+  A.forEach((a,i)=>{if(!a)return;a.g.visible=i<S.count;a.leaf.visible=S.leaf&&i===S.count-1});
+  stack.position.y=-(S.count-1)*GAP/2+.05;stack.updateMatrixWorld(true);fit();stackBar()}
+function fit(){const r=stage.getBoundingClientRect(),asp=r.width/Math.max(1,r.height);let d=[6.2,8.6,11.2][S.count-1];if(asp<1)d*=Math.min(1.8,1/asp*.85+.15);fitD=d;fitting=true}
+function resize(){if(rec)return;const r=stage.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/Math.max(1,r.height);cam.updateProjectionMatrix();fit();drawPv()}
+const ro=new ResizeObserver(resize);ro.observe(stage);
+
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+function cRect(){const r=cv.getBoundingClientRect(),fit=cv.style.objectFit;if(!fit)return r;const ba=cv.width/cv.height,ea=r.width/r.height;let w,h;if((fit==='contain')===(ba>ea)){w=r.width;h=w/ba}else{h=r.height;w=h*ba}return{left:r.left+(r.width-w)/2,top:r.top+(r.height-h)/2,width:w,height:h}}
+function pick(e,only){const r=cRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);
+  return ray.intersectObjects(only?[only]:A.filter(a=>a&&a.g.visible).map(a=>a.body),false)[0]}
+let down=null,drawing=null,controls,sel=null,mv=false,gest=null,quiet=false;const PT=new Map();
+const ang2=(p,q)=>Math.atan2(q.y-p.y,q.x-p.x),dist2=(p,q)=>Math.hypot(q.x-p.x,q.y-p.y);
+let pz=null;
+cv.addEventListener('pointerdown',e=>{PT.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(!sel&&PT.size===2){if(drawing){const d=drawing;if(d.op.pts.length<3){d.a.ops.splice(d.a.ops.indexOf(d.op),1);drawing=null;redraw(d.a)}else endDraw()}
+    controls.enabled=false;mv=false;down=null;const[p,q]=[...PT.values()];pz={d0:dist2(p,q)||1,l0:cam.position.distanceTo(controls.target)};fitting=false;return}
+  if(sel&&PT.size===2&&!drawing){controls.enabled=false;mv=false;down=null;const[p,q]=[...PT.values()];gest={d0:dist2(p,q)||1,a0:ang2(p,q),k:+$('#adjK').value,r:+$('#adjR').value};return}
+  if(!e.isPrimary)return;down={x:e.clientX,y:e.clientY};
+  if(tool()==='draw'){const h=pick(e);if(h&&h.uv){deselect();controls.enabled=false;const a=A[h.object.userData.i],op={t:'stroke',pts:[[h.uv.x,h.uv.y]],w:S.brush,fin:S.fin};
+    a.ops.push(op);drawOp(a,op);a.dirty=true;drawing={a,op,body:h.object};cv.setPointerCapture(e.pointerId)}return}
+  if(S.edit){const it=itemAt(e);if(it&&it.ref){if(sel&&it.ref===sel.ref){controls.enabled=false;mv=true}return}if(it&&it.body){deselect();controls.enabled=false;amv={x:e.clientX,y:e.clientY,p0:stack.position.clone()};cv.setPointerCapture(e.pointerId)}return}
+  if(sel&&pick(e,sel.a.body)){controls.enabled=false;mv=true}});
+let amv=null;
+cv.addEventListener('pointermove',e=>{if(PT.has(e.pointerId))PT.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(amv&&PT.size<2){const r=cRect(),k=2*cam.position.distanceTo(controls.target)*Math.tan(cam.fov*Math.PI/360)/Math.max(1,r.height),right=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0);right.y=0;right.normalize();
+    stack.position.copy(amv.p0).addScaledVector(right,(e.clientX-amv.x)*k);stack.position.y=amv.p0.y-(e.clientY-amv.y)*k;return}
+  if(pz&&PT.size>=2){const[p,q]=[...PT.values()],l=Math.max(controls.minDistance,Math.min(controls.maxDistance,pz.l0*pz.d0/(dist2(p,q)||1))),off=cam.position.clone().sub(controls.target).setLength(l);cam.position.copy(controls.target).add(off);return}
+  if(gest&&PT.size>=2){const[p,q]=[...PT.values()],k=Math.max(.3,Math.min(2.5,gest.k*dist2(p,q)/gest.d0));let r=gest.r+(ang2(p,q)-gest.a0)*180/Math.PI;r=((r+540)%360+360)%360-180;
+    $('#adjK').value=k;$('#adjR').value=r;sel.dirty=true;refreshVals();return}
+  if(mv&&sel&&down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>6){const h=pick(e,sel.a.body);if(h&&h.uv)moveSel(h);return}
+  if(!drawing)return;const h=pick(e,drawing.body);if(!h||!h.uv)return;const pts=drawing.op.pts,l=pts[pts.length-1],p=[h.uv.x,h.uv.y];
+  if(Math.hypot((p[0]-l[0])*TW,(p[1]-l[1])*TH)<2)return;pts.push(p);drawOp(drawing.a,{t:'stroke',pts:[l,p],w:S.brush,fin:S.fin});drawing.a.dirty=true});
+function endDraw(){if(drawing){hpush({i:drawing.a.i,k:'op',ref:drawing.op});drawing=null;controls.enabled=true;upd()}}
+cv.addEventListener('pointerup',e=>{PT.delete(e.pointerId);if(amv){amv=null;down=null;controls.enabled=true;return}if(pz){if(PT.size<2)pz=null;if(!PT.size)controls.enabled=true;down=null;return}if(gest){if(PT.size<2)gest=null;if(!PT.size)controls.enabled=true;down=null;return}
+  if(drawing){endDraw();down=null;return}if(!down){if(!PT.size)controls.enabled=true;return}
+  const m=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;mv=false;controls.enabled=true;if(m>6)return;if(S.edit){pickItem(e);return}const h=pick(e);if(h&&h.uv)apply(h);else if(sel)deselect()});
+cv.addEventListener('pointercancel',e=>{PT.delete(e.pointerId);amv=null;gest=null;pz=null;mv=false;endDraw();down=null;controls.enabled=true});
+function select(a,kind,ref){if(quiet)return;if(kind==='op'&&!['text','shape','img','band'].includes(ref.t)){deselect();return}
+  sel={a,kind,ref,k0:kind==='op'?(ref.t==='band'?ref.w:ref.size):ref.userData.k,dirty:false};const isT=kind==='op'&&ref.t==='text';if(kind==='op'&&ref.t==='band'){S.plen=Math.round((ref.len??1)*100);$$('[data-key=plen]').forEach(o=>o.value=S.plen)}$('#adjTextF').hidden=!isT;layerBtns();if(isT)$('#adjText').value=ref.text;$('#adjK').value=1;$('#adjR').value=kind==='op'&&ref.t==='band'?((ref.dir||'h')==='h'?0:ref.dir==='v'?90:ref.tilt):Math.round((kind==='op'?(ref.rot||0):-ref.userData.tilt)*180/Math.PI);$('#adj').hidden=false;$('#recSheet').hidden=true;refreshVals()}
+function deselect(){sel=null;$('#adj').hidden=true}
+function opBox(op){if(op.t==='shape')return[op.size/2,op.size/2];if(op.t==='img')return[op.size/2,op.size*op.cv.height/op.cv.width/2];
+  Tx.font=`${op.weight||400} ${op.size}px "${op.font}"`;const L3=op.text.split('\n'),ls=(op.ls||0)*op.size;return[Math.max(...L3.map(l=>lineW(Tx,l,ls)))/2,L3.length*op.size*(op.lh||1.05)/2]}
+function opHit(op,uv){let dx=uv.x*TW-op.u*TW;dx=((dx%TW)+TW*1.5)%TW-TW/2;const dy=(1-uv.y)*TH-(1-op.v)*TH,x=dx*rn(op.v),r=op.rot||0,lx=x*Math.cos(r)+dy*Math.sin(r),ly=-x*Math.sin(r)+dy*Math.cos(r),[hw,hh]=opBox(op);return Math.abs(lx)<hw+14&&Math.abs(ly)<hh+14}
+function bandHit(op,uv){const Y=(1-uv.y)*TH,Yc=(1-op.v)*TH,hw=op.w/2+14,dir=op.dir||'h';
+  if(dir==='h')return Math.abs(Y-Yc)<hw;
+  if(dir==='t'){const th=Math.tan(op.tilt*Math.PI/180),y=Yc-Math.atan(th*Math.sin(2*Math.PI*(uv.x-(op.u||0))))/Math.PI*TH*.92;return Math.abs(Y-y)<hw*1.5}
+  const d=u=>{let dx=(uv.x-u)*TW;dx=((dx%TW)+TW*1.5)%TW-TW/2;return Math.abs(dx)*rn(uv.y)};return Math.min(d(op.u||0),d((op.u||0)+.5))<hw}
+function itemAt(e){const r=cRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);
+  const vis=A.filter(a=>a&&a.g.visible),decs=vis.flatMap(a=>a.g.children.filter(c=>c.userData.decal)),hd=ray.intersectObjects(decs,false)[0],hb=ray.intersectObjects(vis.map(a=>a.body),false)[0];
+  if(hd&&(!hb||hd.distance<=hb.distance+.05)){const a=vis.find(q=>q.g===hd.object.parent);return{a,kind:'decal',ref:hd.object}}
+  if(hb&&hb.uv){const a=A[hb.object.userData.i],op=[...a.ops].reverse().find(o=>['text','shape','img'].includes(o.t)&&opHit(o,hb.uv))||[...a.ops].reverse().find(o=>o.t==='band'&&bandHit(o,hb.uv));if(op)return{a,kind:'op',ref:op};return{a,body:true}}return null}
+function pickItem(e){const it=itemAt(e);if(it&&it.ref)select(it.a,it.kind,it.ref);else deselect()}
+const FMT={plen:v=>v+'%',rot:v=>v+'°',srot:v=>v+'°',ptilt:v=>v+'°',adjR:v=>Math.round(v)+'°',adjK:v=>Math.round(v*100)+'%',nsize:v=>Math.round(v*100)+'%',stsize:v=>Math.round(v*100)+'%',lh:v=>(+v).toFixed(2),ls:v=>(+v).toFixed(2),tsize:v=>v+' px',ssize:v=>v+' px',band:v=>v+' px',brush:v=>v+' px',pbs:v=>v+' px'};
+function valOf(el){const k=el.dataset.key||el.id;return(FMT[k]||(v=>v))(el.value)}
+function refreshVals(){$$('input[type=range]').forEach(el=>{if(el.id==='spd')return;let b=el.parentElement.querySelector(':scope>.val');if(!b){b=document.createElement('b');b.className='val';el.parentElement.appendChild(b)}b.textContent=valOf(el)})}
+document.addEventListener('input',e=>{const el=e.target;if(el.type==='range'&&el.id!=='spd'){const b=el.parentElement.querySelector(':scope>.val');if(b)b.textContent=valOf(el)}});
+function setEdit(on){S.edit=on;$('#editBtn').classList.toggle('on',on);if(!on)deselect();hint()}
+$('#editBtn').onclick=()=>setEdit(!S.edit);
+let spinSec=12;const spdLbl=()=>{$('#spdV').textContent=spinSec+' '+t('spdUnit')};
+$('#spinBtn').onclick=()=>{S.spin=!S.spin;$('#spinBtn').classList.toggle('on',S.spin);$('#spinSheet').hidden=!S.spin;$('#recSheet').hidden=true;spdLbl()};
+$('#spd').addEventListener('input',e=>{spinSec=+e.target.value;spdLbl()});
+$('#adjText').addEventListener('input',e=>{if(sel&&sel.kind==='op'&&sel.ref.t==='text'&&e.target.value.trim()){sel.ref.text=e.target.value.replace(/\n+$/,'');fontReady(sel.ref.font,sel.ref.text).then(()=>redraw(sel.a))}});
+function layerBtns(){const f=$('#adjLayerF');if(!sel||sel.kind!=='decal'){f.hidden=true;return}const L2=decOf(sel.a),i=L2.indexOf(sel.ref);f.hidden=L2.length<2;$('#adjUp').disabled=i<0||i===L2.length-1;$('#adjDown').disabled=i<=0}
+function moveLayer(dir){if(!sel||sel.kind!=='decal')return;const a=sel.a,L2=decOf(a),i=L2.indexOf(sel.ref),j=i+dir;if(i<0||j<0||j>=L2.length)return;
+  const ch=a.g.children,p=ch.indexOf(L2[i]),q=ch.indexOf(L2[j]);ch[p]=L2[j];ch[q]=L2[i];relayer(a);layerBtns()}
+$('#adjUp').onclick=()=>moveLayer(1);$('#adjDown').onclick=()=>moveLayer(-1);
+$('#adjDel').onclick=()=>{if(!sel)return;const{a,kind,ref}=sel;deselect();if(kind==='op'){const idx=a.ops.indexOf(ref);a.ops.splice(idx,1);redraw(a);hpush({i:a.i,k:'delop',ref,idx})}else{a.g.remove(ref);hpush({i:a.i,k:'deldec',ref})}upd()};
+function moveSel(h){if(sel.kind==='op'){sel.ref.u=h.uv.x;sel.ref.v=h.uv.y}else{const u=sel.ref.userData,g=sel.a.g;g.updateMatrixWorld(true);u.lp=g.worldToLocal(h.point.clone());
+  u.ln=h.face.normal.clone().transformDirection(h.object.matrixWorld).transformDirection(g.matrixWorld.clone().invert())}sel.dirty=true}
+function applySel(){if(!sel||!sel.dirty)return;sel.dirty=false;const k=+$('#adjK').value,r=+$('#adjR').value*Math.PI/180;
+  if(sel.kind==='op'&&sel.ref.t==='band'){const o=sel.ref,dg=Math.max(-90,Math.min(90,+$('#adjR').value));o.w=Math.max(8,sel.k0*k);o.dir=Math.abs(dg)<2?'h':Math.abs(dg)>88?'v':'t';o.tilt=dg;if(o.u==null)o.u=.5;delete o._sc;redraw(sel.a)}
+  else if(sel.kind==='op'){sel.ref.size=sel.k0*k;sel.ref.rot=r;redraw(sel.a)}else{const u=sel.ref.userData;u.k=sel.k0*k;u.tilt=-r;buildDecal(sel.a,sel.ref)}}
+$('#adjK').addEventListener('input',()=>{if(sel)sel.dirty=true});$('#adjR').addEventListener('input',()=>{if(sel)sel.dirty=true});$('#adjDone').onclick=deselect;
+controls=new OrbitControls(cam,cv);Object.assign(controls,{enableDamping:true,enablePan:false,minDistance:3,maxDistance:18,autoRotateSpeed:1.2});controls.addEventListener('start',()=>{fitting=false});
+
+function addOp(a,op){a.ops.push(op);drawOp(a,op);a.dirty=true;hpush({i:a.i,k:'op',ref:op});upd();select(a,'op',op)}
+const helper=new THREE.Object3D();
+function buildDecal(a,m){const u=m.userData;a.g.updateMatrixWorld(true);const p=a.g.localToWorld(u.lp.clone()),n=u.ln.clone().transformDirection(a.g.matrixWorld);
+  helper.position.copy(p);helper.lookAt(p.clone().add(n));helper.rotateZ(u.tilt);const w=u.w*u.k,h=u.h*u.k;
+  const geo=new DecalGeometry(a.body,p,helper.rotation.clone(),new THREE.Vector3(w,h,Math.min(1.2,Math.max(w,h)*.9)));geo.applyMatrix4(a.g.matrixWorld.clone().invert());m.geometry.dispose();m.geometry=geo}
+function decalMesh(a,canvas,ud){const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=aniso;
+  const m=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({map:tex,transparent:true,alphaTest:.02,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,roughness:.8}));
+  m.userData=Object.assign({decal:true,k:1},ud);buildDecal(a,m);a.g.add(m);relayer(a);return m}
+function addDecal(a,h,canvas,w,hh,tilt,spec){const g=a.g;g.updateMatrixWorld(true);const n=h.face.normal.clone().transformDirection(h.object.matrixWorld);
+  const m=decalMesh(a,canvas,{lp:g.worldToLocal(h.point.clone()),ln:n.transformDirection(g.matrixWorld.clone().invert()),w,h:hh,tilt,spec});
+  hpush({i:a.i,k:'decal',ref:m});upd();select(a,'decal',m)}
+const fontReady=(f,txt)=>document.fonts.load(`${FW[f]||400} 80px "${f}"`,txt||'Aa中文').catch(()=>{});
+
+const textOp=(h,o)=>({t:'text',u:h.uv.x,v:h.uv.y,text:'Apple',font:'Great Vibes',size:150,lh:1.05,ls:0,sparkle:false,seed:(Math.random()*1e6|0)+1,fin:'carve',...o,weight:FW[o.font||'Great Vibes']||400});
+async function carveText(a,h,o){await fontReady(o.font,o.text);addOp(a,textOp(h,o))}
+const carveShape=(a,h,shape,size,fin='carve',rot=0)=>addOp(a,{t:'shape',u:h.uv.x,v:h.uv.y,shape,size,fin,rot});
+const peelAt=(a,v,p,w,fin='carve')=>addOp(a,{t:'band',v,w,p,ph:Math.random()*6,fin});
+async function noteAt(a,h,text,font,paper,size,tilt=(Math.random()-.5)*.12){await fontReady(font,text);const pp=typeof paper==='number'?PAPERS[paper]:paper,c=makeNote(text,pp,font),k=.17*size/98;addDecal(a,h,c,c.width*k,c.height*k,tilt,{kind:'note',text,font,bg:pp.bg,ink:pp.ink})}
+async function stickerAt(a,h,k,size,tilt=(Math.random()-.5)*.7){await Promise.all(['Archivo Black','Abril Fatface','Pacifico','Anton'].map(f=>fontReady(f,'Aa')));const c=makeSticker(k),m=Math.max(c.width,c.height);addDecal(a,h,c,size*c.width/m,size*c.height/m,tilt,{kind:'stk',k,lbl:LBL[k]?{...LBL[k]}:null})}
+
+async function apply(h){const a=A[h.object.userData.i],tl=tool();
+  if(tl==='text'){if(!S.text.trim())return;await carveText(a,h,{text:S.text.replace(/\n+$/,''),font:S.font,size:S.tsize,lh:S.lh,ls:S.ls,sparkle:S.sparkle,fin:S.fin,rot:S.rot*Math.PI/180})}
+  else if(tl==='shape'){if(isCsh(S.shape)){const it=cshGet(S.shape);if(!it||!it.cv)return;const c=mk(it.cv.width,it.cv.height);c.getContext('2d').drawImage(it.cv,0,0);addOp(a,{t:'img',u:h.uv.x,v:h.uv.y,cv:c,size:S.ssize*(it.cv.width>=it.cv.height?1:it.cv.width/it.cv.height)*1.15,fin:S.fin,rot:S.rot*Math.PI/180})}else carveShape(a,h,S.shape,S.ssize,S.fin,S.rot*Math.PI/180)}
+  else if(tl==='peel')addOp(a,{t:'band',v:h.uv.y,u:h.uv.x,w:S.band,p:S.peel,ph:Math.random()*6,fin:S.fin,dir:S.pdir,tilt:S.ptilt,len:S.plen/100});
+  else if(tl==='note')await noteAt(a,h,S.note,S.nfont,{bg:S.pbg,ink:S.pink},S.nsize,-S.srot*Math.PI/180);
+  else if(tl==='sticker')await stickerAt(a,h,S.sticker,S.stsize,-S.srot*Math.PI/180);
+  else if(tl==='photo'){if(!PH.out){$('#hint').textContent=t('needPhoto2');return}const tr=trim(PH.out);if(!tr)return;
+    if(S.puse==='sticker'){const c=S.pborder?dieCut(tr,Math.max(6,Math.round(Math.max(tr.width,tr.height)*.035))):tr,m=Math.max(c.width,c.height);addDecal(a,h,c,S.stsize*c.width/m,S.stsize*c.height/m,-S.srot*Math.PI/180,{kind:'photo',src:shrink(c,170)})}
+    else{const mc=carveMask(tr,S.puse==='tone'),wpx=S.stsize*PXU*(tr.width>=tr.height?1:tr.width/tr.height);addOp(a,{t:'img',u:h.uv.x,v:h.uv.y,cv:mc,size:wpx,fin:S.fin,rot:S.srot*Math.PI/180})}}}
+function dropDecal(a,m){a.g.remove(m);m.geometry.dispose();m.material.map.dispose();m.material.dispose()}
+const RH=[];
+function clearRedo(){RH.splice(0).forEach(h=>{if(h.k==='decal'){const m=h.ref;m.geometry.dispose();m.material.map.dispose();m.material.dispose()}})}
+function hpush(e){H.push(e);clearRedo()}
+const decOf=a=>a.g.children.filter(c=>c.userData.decal);function relayer(a){decOf(a).forEach((m,i)=>{m.renderOrder=10+i})}
+function upd(){$('#undo').disabled=!H.length;$('#redo').disabled=!RH.length;A.forEach(a=>a&&relayer(a));layerBtns()}
+function clearAll(){deselect();stack.position.set(0,0,0);clearRedo();A.forEach(a=>{if(!a)return;a.ops=[];redraw(a);a.g.children.filter(c=>c.userData.decal).forEach(m=>dropDecal(a,m))});H.length=0;upd()}
+function doUndo(){const h=H.pop();if(!h)return;if(sel&&sel.ref===h.ref)deselect();const a=A[h.i];if(h.k==='op'){h.idx=a.ops.indexOf(h.ref);a.ops.splice(h.idx,1);redraw(a)}else if(h.k==='decal')a.g.remove(h.ref);else if(h.k==='delop'){a.ops.splice(Math.min(h.idx,a.ops.length),0,h.ref);redraw(a)}else a.g.add(h.ref);RH.push(h);upd()}
+function doRedo(){const h=RH.pop();if(!h)return;if(sel&&sel.ref===h.ref)deselect();const a=A[h.i];if(h.k==='op'){a.ops.splice(Math.min(h.idx??a.ops.length,a.ops.length),0,h.ref);redraw(a)}else if(h.k==='decal')a.g.add(h.ref);else if(h.k==='delop'){h.idx=a.ops.indexOf(h.ref);a.ops.splice(h.idx,1);redraw(a)}else a.g.remove(h.ref);H.push(h);upd()}
+$('#undo').onclick=doUndo;$('#redo').onclick=doRedo;
+addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey)||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const k=e.key.toLowerCase();if(k==='z'&&!e.shiftKey){e.preventDefault();doUndo()}else if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();doRedo()}});
+let clr=0;$('#clear').onclick=e=>{const b=e.currentTarget;if(!clr){clr=setTimeout(()=>{clr=0;b.textContent=t('clear');b.classList.remove('warn')},2500);b.textContent=t('clear2');b.classList.add('warn');return}
+  clearTimeout(clr);clr=0;b.textContent=t('clear');b.classList.remove('warn');clearAll()};
+let DL=null;try{window.claude?.use?.('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
+let dlgMode='pic',vidBlob=null,picBlob=null;
+const SIZES={sq:[1080,1080],p34:[1080,1440],p916:[1080,1920],l169:[1920,1080]},fitF=a=>a<1?Math.min(1.8,1/a*.85+.15):1;
+function applySize(key){const sz=SIZES[key];if(!sz)return null;const r=stage.getBoundingClientRect(),prev={pr:renderer.getPixelRatio(),w:r.width,h:r.height,pos:cam.position.clone(),asp:cam.aspect};fitting=false;
+  renderer.setPixelRatio(1);renderer.setSize(sz[0],sz[1],false);cam.aspect=sz[0]/sz[1];cam.updateProjectionMatrix();const off=cam.position.clone().sub(controls.target).multiplyScalar(fitF(cam.aspect)/fitF(prev.asp));cam.position.copy(controls.target).add(off);return prev}
+function restoreSize(p){if(!p)return;renderer.setPixelRatio(p.pr);renderer.setSize(p.w,p.h,false);cam.aspect=p.asp;cam.updateProjectionMatrix();cam.position.copy(p.pos)}
+function snap(){floor.visible=S.oshadow;const prev=applySize(S.osize);renderer.render(scene,cam);const c=mk(cv.width,cv.height),x=c.getContext('2d');if(S.outbg==='color')x.drawImage(makeBg(c.width,c.height),0,0);else if(S.outbg==='green'){x.fillStyle=GREEN;x.fillRect(0,0,c.width,c.height)}x.drawImage(cv,0,0);floor.visible=true;restoreSize(prev);renderer.render(scene,cam);
+  $('#shotimg').src=c.toDataURL('image/png');c.toBlob(b=>{picBlob=b},'image/png')}
+function openDlg(mode){dlgMode=mode;const v=mode==='vid';$('#picBg').hidden=v;$('#picSize').hidden=v;$('#shotimg').hidden=v;$('#shotvid').hidden=!v;$('#dlgSave').textContent=t(v?'saveVid':'savePic');$('#dlgSave').hidden=false;
+  $('#dlgNote').textContent=v?'':t('dlgPicNote');if(!$('#dlg').open)$('#dlg').showModal()}
+const GREEN='#00b140';
+$('#shot').onclick=()=>{snap();openDlg('pic')};
+$('#dlgSave').onclick=async()=>{const v=dlgMode==='vid',blob=v?vidBlob:picBlob;if(!blob)return;const name='apple-engraving.'+(v?(blob.type.includes('mp4')?'mp4':'webm'):'png');
+  if(!DL){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();$('#dlgNote').textContent=t('dlgFallback');return}
+  try{await DL.save({filename:name,data:blob});$('#dlg').close()}catch(e){if(!e||e.code!=='declined')$('#dlgNote').textContent=t('dlgFallback')}};
+let rec=null;const SPIN=Math.PI*2/6;
+$('#rec').onclick=()=>{deselect();$('#spinSheet').hidden=true;if(!window.MediaRecorder||!cv.captureStream)return;$('#recSheet').hidden=!$('#recSheet').hidden};
+$('#rcancel').onclick=()=>{$('#recSheet').hidden=true};
+$('#rgo').onclick=()=>{$('#recSheet').hidden=true;const mime=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+  const sizePrev=applySize(S.vsize);cv.style.objectFit=S.vsize==='view'?'cover':'contain';stage.dataset.rbg=stage.style.background;if(S.vbg==='green')stage.style.background='#00b140';$('#recFrame').hidden=S.vsize==='view';
+  const st=cv.captureStream(30),mr=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:8e6}:{}),parts=[];
+  if(S.vbg==='green')scene.background=new THREE.Color(GREEN);else{const bt2=new THREE.CanvasTexture(makeBg(cv.width,cv.height));bt2.colorSpace=THREE.SRGBColorSpace;scene.background=bt2}floor.visible=S.vshadow;
+  rec={mr,sizePrev,r0:stack.rotation.y,paused:false,acc:0,last:performance.now()};$('#dock').hidden=true;$('#recbar').hidden=false;$('#recbar').classList.remove('paused');$('#rpause').textContent=t('pause');$('#rt').textContent='0:00';
+  mr.ondataavailable=e=>e.data.size&&parts.push(e.data);
+  mr.onstop=()=>{restoreSize(rec.sizePrev);cv.style.objectFit='';stage.style.background=stage.dataset.rbg||'';$('#recFrame').hidden=true;if(scene.background&&scene.background.isTexture)scene.background.dispose();scene.background=null;floor.visible=true;stack.rotation.y=rec.r0;rec=null;$('#dock').hidden=false;$('#recbar').hidden=true;
+    const type=mr.mimeType||mime||'video/webm';vidBlob=new Blob(parts,{type});const vd=$('#shotvid');vd.src=URL.createObjectURL(vidBlob);openDlg('vid');vd.play().catch(()=>{})};
+  mr.start(250)};
+$('#rpause').onclick=()=>{if(!rec)return;if(rec.paused){rec.mr.resume();rec.paused=false;rec.last=performance.now();$('#rpause').textContent=t('pause')}else{rec.mr.pause();rec.paused=true;$('#rpause').textContent=t('resume')}$('#recbar').classList.toggle('paused',rec.paused)};
+$('#rstop').onclick=()=>{if(rec&&rec.mr.state!=='inactive')rec.mr.stop()};
+$('#dlgClose').onclick=()=>{$('#dlg').close();$('#shotvid').pause()};
+
+/* ---------- gifts & apple chest ---------- */
+function shrink(c,mx){const s=Math.min(1,mx/Math.max(c.width,c.height)),o=mk(c.width*s,c.height*s),x=o.getContext('2d');x.drawImage(c,0,0,o.width,o.height);
+  const d=x.getImageData(0,0,o.width,o.height).data;let opaque=true;for(let i=3;i<d.length;i+=4)if(d[i]<250){opaque=false;break}
+  const rgb=mk(o.width,o.height),rx=rgb.getContext('2d');rx.fillStyle='#fff';rx.fillRect(0,0,o.width,o.height);rx.drawImage(o,0,0);const j=rgb.toDataURL('image/jpeg',.72);if(opaque)return{j};
+  const al=mk(o.width,o.height),ax=al.getContext('2d'),im=ax.createImageData(o.width,o.height);for(let i=0;i<d.length;i+=4){im.data[i]=im.data[i+1]=im.data[i+2]=d[i+3];im.data[i+3]=255}ax.putImageData(im,0,0);return{j,a:al.toDataURL('image/jpeg',.8)}}
+const r4=v=>Math.round(v*1e4)/1e4;
+function serOp(o){const q={...o};delete q._sc;if(o.t==='stroke')q.pts=o.pts.map(p=>[r4(p[0]),r4(p[1])]);if(o.t==='img'){q.src=shrink(o.cv,160);delete q.cv}return q}
+function serial(){return{v:1,c:S.count,bg:S.bg&&S.bg.type!=='img'?S.bg:null,ap:A.slice(0,S.count).map(a=>({va:a.variety,col:a.color||null,ops:a.ops.map(serOp),dec:a.g.children.filter(c=>c.userData.decal).map(m=>{const u=m.userData;return{sp:u.spec||null,lp:u.lp.toArray().map(r4),ln:u.ln.toArray().map(r4),w:r4(u.w),h:r4(u.h),k:r4(u.k),t:r4(u.tilt)}}).filter(d=>d.sp)}))}}
+const b64u={enc:b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},dec:s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}};
+async function encode(obj){let b=new TextEncoder().encode(JSON.stringify(obj));if(window.CompressionStream){b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());return'z'+b64u.enc(b)}return'j'+b64u.enc(b)}
+async function decode(code){let b=b64u.dec(code.slice(1));if(code[0]==='z')b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(b))}
+const img1=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const c=mk(im.width,im.height);c.getContext('2d').drawImage(im,0,0);res(c)};im.onerror=rej;im.src=src});
+async function imgC(src){if(typeof src==='string')return img1(src);const c=await img1(src.j);if(!src.a)return c;const a=await img1(src.a),x=c.getContext('2d'),im=x.getImageData(0,0,c.width,c.height),ad=a.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=0;i<im.data.length;i+=4)im.data[i+3]=ad[i];x.putImageData(im,0,0);return c}
+async function loadScene(d){clearAll();setCount(d.c,d.ap.map(x=>x.va==='custom'?'red':x.va));d.ap.forEach((x,i)=>{if(x.va==='custom'){A[i].variety='custom';A[i].color=x.col;A[i].dirty=true}});varRows();stackBar();if(d.bg)setBg(d.bg);
+  const fonts=new Set();d.ap.forEach(x=>{x.ops.forEach(o=>o.t==='text'&&fonts.add(o.font+'|'+o.text));x.dec.forEach(q=>q.sp.kind==='note'&&fonts.add(q.sp.font+'|'+q.sp.text))});
+  await Promise.all([...fonts].map(f=>{const[a,b]=f.split('|');return fontReady(a,b)}).concat(['Archivo Black','Abril Fatface','Pacifico','Anton'].map(f=>fontReady(f,'Aa'))));
+  for(let i=0;i<d.ap.length;i++){const x=d.ap[i],a=A[i];for(const o of x.ops){if(o.t==='img'){o.cv=await imgC(o.src);delete o.src}a.ops.push(o)}redraw(a);
+    for(const q of x.dec){let c;const sp=q.sp;if(sp.kind==='stk'){const keep=LBL[sp.k];if(sp.lbl)LBL[sp.k]=sp.lbl;c=makeSticker(sp.k);if(keep)LBL[sp.k]=keep}else if(sp.kind==='note')c=makeNote(sp.text,{bg:sp.bg,ink:sp.ink},sp.font);else c=await imgC(sp.src);
+      decalMesh(a,c,{lp:new THREE.Vector3(...q.lp),ln:new THREE.Vector3(...q.ln),w:q.w,h:q.h,k:q.k,tilt:q.t,spec:sp.kind==='photo'&&typeof sp.src==='string'?{...sp,src:shrink(c,170)}:sp})}}
+  H.length=0;upd()}
+function thumb(){floor.visible=true;renderer.render(scene,cam);const s=Math.min(cv.width,cv.height)*.92,c=mk(200,200);c.getContext('2d').drawImage(cv,(cv.width-s)/2,(cv.height-s)/2,s,s,0,0,200,200);return c.toDataURL('image/png')}
+const BOXK='ae-box',BOXN=24;const boxGet=()=>{try{return JSON.parse(localStorage.getItem(BOXK)||'[]')}catch(e){return[]}};
+function boxPut(item){const b=boxGet();if(b.length>=BOXN){alertNote(t('boxFull'));return false}b.push(item);try{localStorage.setItem(BOXK,JSON.stringify(b));return true}catch(e){alertNote(t('boxErr'));return false}}
+function alertNote(msg){const h=$('#hint');h.textContent=msg;clearTimeout(alertNote.t);alertNote.t=setTimeout(hint,4000)}
+let giftCode='',curGift=null;
+const SB_URL='https://fnhihnatdqldhnakbpmo.supabase.co',SB_KEY='sb_publishable_VlWWnnYewFB_qPSZtynyLA_cyeqJ_Bp';
+async function sbRpc(fn,body){const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error('sb '+r.status);return r.json()}
+function siteBase(){let h=location.host;if(/--/.test(h)&&/netlify\.app$/.test(h))h=h.split('--').pop();return location.protocol+'//'+h+location.pathname}
+const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+async function makeGift(){const g={to:$('#gTo').value.trim(),from:$('#gFrom').value.trim(),msg:$('#gMsg').value.trim(),d:serial()};giftCode=await encode(g);
+  let url,short=false;$('#gMake').disabled=true;try{const id=await sbRpc('create_gift',{payload:giftCode});if(typeof id==='string'&&/^[A-Za-z0-9]{6,12}$/.test(id)){url=siteBase()+'#g='+id;short=true}}catch(e){}$('#gMake').disabled=false;if(!url)url=siteBase()+'#gift='+giftCode;$('#gLink').value=url;$('#gOut').hidden=false;
+  $('#gLen').textContent=short?t('gShortOk'):t(url.length>8000?'gLenLong':'gLenOk').replace('{n}',url.length);$('#gMail').hidden=url.length>1800;
+  const body=t('gBody').replace('{t}',g.to||'Hi')+'\n\n'+url+(g.msg?'\n\n'+g.msg:'')+(g.from?'\n— '+g.from:'');$('#gMail').href='mailto:?subject='+encodeURIComponent(t('gSubject'))+'&body='+encodeURIComponent(body);
+  $('#gShare').hidden=!navigator.share;return g}
+$('#giftBtn').onclick=$('#ideaGift').onclick=()=>{deselect();$('#gOut').hidden=true;try{$('#gFrom').value=$('#gFrom').value||localStorage.getItem('ae-name')||''}catch(e){}$('#giftDlg').showModal()};
+$('#gFrom').addEventListener('change',e=>{try{localStorage.setItem('ae-name',e.target.value)}catch(_){}});
+$('#gMake').onclick=makeGift;
+$('#gCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#gLink').value);$('#gCopy').textContent=t('gCopied');setTimeout(()=>$('#gCopy').textContent=t('gCopy'),1500)}catch(e){$('#gLink').select()}};
+$('#gShare').onclick=async()=>{try{await navigator.share({title:t('gSubject'),text:t('gBody').replace('{t}',$('#gTo').value||'Hi'),url:$('#gLink').value})}catch(e){}};
+$('#gPreview').onclick=async()=>{const g=await decode(giftCode);$('#giftDlg').close();showGift(g)};
+$('#gClose').onclick=()=>$('#giftDlg').close();
+async function keepMine(msg,btn){const code=await encode({from:t('mine'),msg,d:serial()});const ok=boxPut({id:Date.now(),from:'',mine:1,msg,date:new Date().toLocaleDateString(),code,thumb:thumb()});if(ok&&btn){const o=btn.textContent;btn.textContent=t('gSaved');setTimeout(()=>btn.textContent=o,1500)}boxCount();return ok}
+function boxCount(){const n=boxGet().length;$('#boxCnt').textContent=n||''}
+$('#boxBtn').onclick=()=>{deselect();boxSel=-1;renderBox();$('#boxDlg').showModal()};
+$('#boxAdd').onclick=async()=>{const dlg=$('#boxDlg');dlg.close();await keepMine('',null);boxSel=boxGet().length-1;renderBox();dlg.showModal()};
+$('#dlgBox').onclick=()=>keepMine('',$('#dlgBox'));
+$('#gBox').onclick=()=>keepMine($('#gMsg').value.trim(),$('#gBox'));
+function showGift(g){curGift=g;$('#gboxArt').classList.remove('open');$('#gFromTxt').textContent=t('gFromTxt').replace('{f}',g.from||t('gSomeone'))+(g.to?' · '+g.to:'');$('#giftOpen').hidden=false}
+$('#gUnwrap').onclick=async()=>{$('#gboxArt').classList.add('open');await loadScene(curGift.d);setTimeout(()=>{$('#giftOpen').hidden=true;const g=curGift;$('#gNoteTxt').textContent=(g.from?t('from')+' '+g.from+(g.msg?'：':''):'')+(g.msg||'')||t('gFromTxt').replace('{f}',t('gSomeone'));$('#giftNote').hidden=false},700)};
+$('#gnSave').onclick=async()=>{const g=curGift;if(!g)return;if(boxPut({id:Date.now(),from:g.from||'',msg:g.msg||'',date:new Date().toLocaleDateString(),code:await encode(g),thumb:thumb()})){$('#gnSave').textContent=t('gSaved');$('#gnSave').disabled=true}boxCount()};
+$('#gnMake').onclick=()=>{$('#giftNote').hidden=true;clearAll();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
+
+/* ---------- apple diary: An Apple A Day ---------- */
+const dyStore={get:async k=>{try{const v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return null}},set:async(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del:async k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const calCv=$('#calCv'),calX=calCv.getContext('2d'),CW=1400,CH=1050,DOW=['SUN.','MON.','TUE.','WED.','THU.','FRI.','SAT.'],MON_EN=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+const CAL_INK='#2b1a12',CAL_RED='#c41e2e',CAL_PAPER='#fffdf8',CAL_FONT='Outfit,"Noto Sans SC",sans-serif';
+let dyY=new Date().getFullYear(),dyM=new Date().getMonth(),dySel=0,dyIdx={};const dyImgs={};
+const pad2=n=>String(n).padStart(2,'0'),ymKey=()=>dyY+'-'+pad2(dyM+1),dKey=d=>ymKey()+'-'+pad2(d);
+const capM=m=>m.charAt(0)+m.slice(1).toLowerCase();
+function dyTitleText(){return L==='en'?capM(MON_EN[dyM])+' '+dyY:dyY+' 年 '+(dyM+1)+' 月'}
+function dyRand(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+// a gently wobbly pen line: straight overall, slightly uneven like a hand-ruled grid
+function wline(x,x0,y0,x1,y1,r){const n=Math.max(2,Math.round(Math.hypot(x1-x0,y1-y0)/90)),j=()=>(r()-.5)*1.8;x.beginPath();x.moveTo(x0+j(),y0+j());
+  for(let i=1;i<=n;i++){const f=i/n,pf=(i-.5)/n;x.quadraticCurveTo(x0+(x1-x0)*pf+j(),y0+(y1-y0)*pf+j(),x0+(x1-x0)*f+j(),y0+(y1-y0)*f+j())}x.stroke()}
+function dyLayout(){const first=new Date(dyY,dyM,1).getDay(),days=new Date(dyY,dyM+1,0).getDate(),rows=Math.ceil((first+days)/7);
+  const x0=56,x1=CW-56,top=176,hh=66,g0=top+hh,g1=CH-48;return{first,days,rows,x0,x1,top,hh,g0,g1,cw:(x1-x0)/7,ch:(g1-g0)/rows}}
+function drawCal(ui){const x=calX,Lo=dyLayout(),r=dyRand(dyY*100+dyM+7);
+  x.setTransform(1,0,0,1,0,0);x.fillStyle=CAL_PAPER;x.fillRect(0,0,CW,CH);
+  // title: bold month + year
+  x.fillStyle=CAL_INK;x.textBaseline='alphabetic';x.textAlign='left';
+  x.font='400 118px "Judy Hand",'+CAL_FONT;x.textAlign='center';x.fillText(capM(MON_EN[dyM]),CW/2,134);
+  // grid
+  x.strokeStyle=CAL_INK;x.lineWidth=3.2;x.lineCap='round';x.lineJoin='round';
+  wline(x,Lo.x0,Lo.top,Lo.x1,Lo.top,r);wline(x,Lo.x0,Lo.g0,Lo.x1,Lo.g0,r);
+  for(let i=0;i<=7;i++){const X=Lo.x0+i*Lo.cw;wline(x,X,Lo.top,X,Lo.g1,r)}
+  for(let j=1;j<=Lo.rows;j++)wline(x,Lo.x0,Lo.g0+j*Lo.ch,Lo.x1,Lo.g0+j*Lo.ch,r);
+  x.font='600 30px '+CAL_FONT;x.textAlign='center';x.textBaseline='middle';
+  DOW.forEach((d,i)=>x.fillText(d,Lo.x0+(i+.5)*Lo.cw,Lo.top+Lo.hh/2+2));
+  const today=new Date(),thisMonth=dyM===today.getMonth()&&dyY===today.getFullYear();
+  for(let d=1;d<=Lo.days;d++){const k=Lo.first+d-1,cx=Lo.x0+(k%7)*Lo.cw,cy=Lo.g0+Math.floor(k/7)*Lo.ch;
+    const e=dyIdx[dKey(d)];if(e&&e.t){let im=dyImgs[e.t];if(!im){im=new Image();im.onload=()=>drawCal(true);im.src=e.t;dyImgs[e.t]=im}
+      if(im.complete&&im.naturalWidth){const s=Math.min(Lo.cw-28,Lo.ch-34),ix=cx+(Lo.cw-s)/2,iy=cy+Lo.ch-s-4;x.drawImage(im,ix,iy,s,s)}}
+    const isToday=thisMonth&&d===today.getDate();
+    x.textAlign='right';x.textBaseline='top';x.font='600 30px '+CAL_FONT;
+    if(isToday){const w=x.measureText(String(d)).width;x.fillStyle=CAL_RED;x.beginPath();x.arc(cx+Lo.cw-14-w/2,cy+27,Math.max(20,w/2+10),0,Math.PI*2);x.fill();x.fillStyle='#fff'}else x.fillStyle=CAL_INK;
+    x.fillText(String(d),cx+Lo.cw-14,cy+12);
+    if(ui&&d===dySel){x.save();x.strokeStyle=CAL_RED;x.lineWidth=4;x.setLineDash([12,9]);x.beginPath();x.rect(cx+7,cy+7,Lo.cw-14,Lo.ch-14);x.stroke();x.restore()}}
+}
+function dyActions(){const box=$('#dyAct');box.innerHTML='';if(!dySel)return;const k=dKey(dySel),e=dyIdx[k],lbl=(dyM+1)+'/'+dySel;
+  const mkb=(txt,fn)=>{const b=document.createElement('button');b.textContent=txt;b.onclick=fn;box.appendChild(b)};
+  mkb(t('dyPut').replace('{d}',lbl),dyPut);if(e){mkb(t('dyOpen'),dyOpen);mkb(t('dyDel'),dyDel)}}
+// transparent PNG of the apple(s) only: floor shadow hidden, cropped to the visible pixels
+function dyThumb(){floor.visible=false;renderer.render(scene,cam);const W=cv.width,Hh=cv.height,sc=Math.min(1,520/Math.max(W,Hh)),w=Math.round(W*sc),h=Math.round(Hh*sc),c=mk(w,h),x=c.getContext('2d');x.drawImage(cv,0,0,w,h);floor.visible=true;renderer.render(scene,cam);
+  const d=x.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=0,y1=0;for(let y=0;y<h;y++)for(let X=0;X<w;X++)if(d[(y*w+X)*4+3]>24){if(X<x0)x0=X;if(X>x1)x1=X;if(y<y0)y0=y;if(y>y1)y1=y}
+  const S2=144,o=mk(S2,S2),ox=o.getContext('2d');if(x1>x0){const bw=x1-x0+1,bh=y1-y0+1,s=Math.min((S2-6)/bw,(S2-6)/bh);ox.drawImage(c,x0,y0,bw,bh,(S2-bw*s)/2,(S2-bh*s)/2,bw*s,bh*s)}return o.toDataURL('image/png')}
+// each day keeps its picture and scene under its own keys; the month index only lists the days
+const dyIndexOut=()=>{const o={};Object.keys(dyIdx).forEach(k=>{o[k]=dyIdx[k].n?{n:1}:{}});return o};
+async function dyPut(){if(!dySel){$('#dyMsg').textContent=t('dyPick');return}const k=dKey(dySel),lbl=(dyM+1)+'/'+dySel;deselect();const prev=dyIdx[k],th=dyThumb();
+  const fail=()=>{if(prev)dyIdx[k]=prev;else delete dyIdx[k];$('#dyMsg').textContent=t('dyFull');drawCal(true)};
+  if(!await dyStore.set('ae-dyt-'+k,th)){fail();return}dyIdx[k]={t:th};
+  const okScene=await dyStore.set('ae-dy-'+k,serial());if(!okScene)dyIdx[k].n=1;
+  if(!await dyStore.set('ae-dyi-'+ymKey(),dyIndexOut())){if(okScene)dyStore.del('ae-dy-'+k);if(prev)dyStore.set('ae-dyt-'+k,prev.t);else dyStore.del('ae-dyt-'+k);fail();return}
+  $('#dyMsg').textContent=okScene?t('dyAdded').replace('{d}',lbl):t('dyThumbOnly');drawCal(true);dyActions()}
+async function dyOpen(){const k=dKey(dySel),e=dyIdx[k];if(!e)return;if(e.n){$('#dyMsg').textContent=t('dyNoScene');return}const d=await dyStore.get('ae-dy-'+k);if(!d){$('#dyMsg').textContent=t('dyNoScene');return}$('#diaryDlg').close();await loadScene(d)}
+async function dyDel(){const k=dKey(dySel);delete dyIdx[k];await dyStore.set('ae-dyi-'+ymKey(),dyIndexOut());dyStore.del('ae-dy-'+k);dyStore.del('ae-dyt-'+k);$('#dyMsg').textContent='';drawCal(true);dyActions()}
+function dyPickRender(){$('#dyYear').textContent=dyY;const names=L==='en'?MON_EN.map(m=>capM(m).slice(0,3)):MON_EN.map((_,i)=>(i+1)+'月');
+  $('#dyMonths').innerHTML=names.map((n,i)=>`<button data-dym="${i}" class="${i===dyM?'on':''}">${n}</button>`).join('')}
+async function dyLoadMonth(){dySel=0;const ym=ymKey(),idx=(await dyStore.get('ae-dyi-'+ym))||{},out={};
+  for(const k of Object.keys(idx)){const th=idx[k].t||await dyStore.get('ae-dyt-'+k);if(th)out[k]={t:th,n:idx[k].n}}if(ym!==ymKey())return;dyIdx=out;$('#dyTitle').textContent=dyTitleText();$('#dyMsg').textContent='';
+  const today=new Date();if(dyY===today.getFullYear()&&dyM===today.getMonth())dySel=today.getDate();if(!$('#dyPick').hidden)dyPickRender();drawCal(true);dyActions()}
+async function dyOpenDlg(){deselect();$('#dyPick').hidden=true;await Promise.all([fontReady('Outfit','JANUARY 2026 SUN. 31'),fontReady('Judy Hand','January February 2026')]).catch(()=>{});await dyLoadMonth();$('#diaryDlg').showModal()}
+const dyShift=n=>{dyM+=n;while(dyM<0){dyM+=12;dyY--}while(dyM>11){dyM-=12;dyY++}dyLoadMonth()};
+$('#dyPrev').onclick=()=>dyShift(-1);$('#dyNext').onclick=()=>dyShift(1);
+$('#dyTitle').onclick=()=>{const p=$('#dyPick');p.hidden=!p.hidden;if(!p.hidden)dyPickRender()};
+$('#dyYPrev').onclick=()=>{dyY--;dyLoadMonth()};$('#dyYNext').onclick=()=>{dyY++;dyLoadMonth()};
+$('#dyMonths').addEventListener('click',e=>{const b=e.target.closest('[data-dym]');if(!b)return;dyM=+b.dataset.dym;$('#dyPick').hidden=true;dyLoadMonth()});
+calCv.addEventListener('click',e=>{const r=calCv.getBoundingClientRect(),X=(e.clientX-r.left)*CW/r.width,Y=(e.clientY-r.top)*CH/r.height,Lo=dyLayout();if(X<Lo.x0||X>Lo.x1||Y<Lo.g0||Y>Lo.g1)return;
+  const k=Math.floor((Y-Lo.g0)/Lo.ch)*7+Math.floor((X-Lo.x0)/Lo.cw),d=k-Lo.first+1;if(d<1||d>Lo.days)return;dySel=d;$('#dyMsg').textContent='';drawCal(true);dyActions()});
+function dyPng(){drawCal(false);const u=calCv.toDataURL('image/png');drawCal(true);return u}
+$('#diaryBtn').onclick=$('#ideaDiary').onclick=dyOpenDlg;$('#dyClose').onclick=()=>$('#diaryDlg').close();
+$('#dySave').onclick=()=>{drawCal(false);calCv.toBlob(async b=>{drawCal(true);if(!b)return;const name='apple-diary-'+ymKey()+'.png';if(DL){try{await DL.save({filename:name,data:b});$('#dyMsg').textContent=t('dySavedPic');return}catch(e){if(e&&e.code==='declined')return}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();$('#dyMsg').textContent=t('dlgFallback')},'image/png')};
+let boxSel=-1;
+function renderBox(){const b=boxGet();$('#shelf').innerHTML=Array.from({length:BOXN},(_,i)=>b[i]?`<button data-bi="${i}" class="${i===boxSel?'on':''}"><img alt="" src="${b[i].thumb}"></button>`:'<button disabled></button>').join('');
+  const info=$('#boxInfo');info.textContent='';if(!b.length){info.innerHTML=`<p class="note">${t('boxEmpty')}</p>`;return}const it=b[boxSel];if(!it)return;
+  const p=document.createElement('p');p.className='note';p.textContent=(it.mine?t('mine'):(t('from')+' '+(it.from||t('gSomeone'))))+' · '+it.date+(it.msg?' · '+it.msg:'');info.appendChild(p);
+  const row=document.createElement('div');row.className='chips';row.innerHTML=`<button id="boxOpen">${t(it.mine?'boxEdit':'boxOpen')}</button><button id="boxDel">${t('boxDel')}</button>`;info.appendChild(row);
+  $('#boxOpen').onclick=async()=>{const g=await decode(it.code);$('#boxDlg').close();await loadScene(g.d);$('#giftNote').hidden=true};
+  $('#boxDel').onclick=()=>{const bb=boxGet();bb.splice(boxSel,1);try{localStorage.setItem(BOXK,JSON.stringify(bb))}catch(e){}boxSel=-1;renderBox();boxCount()}}
+$('#shelf').addEventListener('click',e=>{const bt=e.target.closest('[data-bi]');if(!bt)return;boxSel=+bt.dataset.bi;renderBox()});
+$('#gOpenBox').onclick=$('#ideaBox').onclick=()=>{$('#giftDlg').open&&$('#giftDlg').close();boxSel=-1;renderBox();$('#boxDlg').showModal()};
+$('#boxClose').onclick=()=>$('#boxDlg').close();
+async function giftFromHash(){const h=location.hash;try{if(h.startsWith('#g=')){const code=await sbRpc('get_gift',{gift_id:h.slice(3)});if(!code)throw 0;showGift(await decode(code))}else if(h.startsWith('#gift='))showGift(await decode(h.slice(6)))}catch(e){alertNote(t('gBad'))}}
+addEventListener('hashchange',giftFromHash);
+
+/* ---------- samples: aim rays at the front of each apple ---------- */
+function hitAt(a,dAng,y){a.g.updateMatrixWorld(true);const ang=-a.g.rotation.y+dAng,o=a.g.localToWorld(new THREE.Vector3(Math.sin(ang)*3,y,Math.cos(ang)*3)),tg=a.g.localToWorld(new THREE.Vector3(0,y,0));
+  ray.set(o,tg.sub(o).normalize());return ray.intersectObject(a.body,false)[0]}
+function setCount(n,vars){S.count=n;$$('[data-key=count] button').forEach(b=>b.classList.toggle('on',+b.dataset.v===n));layout();vars.forEach((v,i)=>{A[i].variety=v;A[i].dirty=true});varRows();stackBar()}
+const SAMPLES=[
+ {zh:'年终总结苹果',en:'Year-in-review apple',run:async()=>{const r=await fetch('samples/year.json');await loadScene(await r.json())}},
+ {zh:'随心手绘苹果',en:'Freehand doodle apple',run:async()=>{const r=await fetch('samples/bigmouth.json');await loadScene(await r.json())}},
+ {zh:'日记纸条苹果',en:'Diary note apple',run:async()=>{const r=await fetch('samples/diary.json');await loadScene(await r.json())}},
+ {zh:'三颗叠叠乐',en:'Stack of three',run:async()=>{setCount(3,['red','golden','gala']);const[a,b,c]=A;
+   [-.35,0,.35].forEach(d=>carveShape(a,hitAt(a,d,-.18),'heart',60));await stickerAt(a,hitAt(a,-.62,.3),'boom',.26,.1);await stickerAt(a,hitAt(a,.62,.16),'oval',.27,.15);
+   peelAt(b,hitAt(b,0,.05).uv.y,'swirl',120);await stickerAt(b,hitAt(b,.45,.08),'flower',.18,0);await stickerAt(b,hitAt(b,0,-.42),'smile',.24,0);
+   await carveText(c,hitAt(c,0,.05),{text:'I love you',font:'Great Vibes',size:120});await stickerAt(c,hitAt(c,-.62,.15),'clover',.18,-.3)}},
+ {zh:'花体 Apple',en:'Script “Apple”',run:async()=>{setCount(1,['red']);const a=A[0];await carveText(a,hitAt(a,0,.08),{text:'Apple',size:170,sparkle:true})}},
+ {zh:'平安果',en:'Safe & Sound apple 平安果',run:async()=>{setCount(1,['red']);const a=A[0];await carveText(a,hitAt(a,0,.14),{text:'平安',font:'Ma Shan Zheng',size:215,ls:.32});
+   [[-.95,.42,30],[-.05,.52,30],[-.22,.04,48],[.62,0,28]].forEach(([d,y,z])=>carveShape(a,hitAt(a,d,y),'snow',z,'gold'));peelAt(a,hitAt(a,0,-.55).uv.y,'garland',80,'gold')}},
+ {zh:'礼物苹果',en:'Gift apple',run:async()=>{setCount(1,['red']);const a=A[0],hh=hitAt(a,0,-.08),hv=hitAt(a,.32,.1);
+   addOp(a,{t:'band',v:hh.uv.y,u:hh.uv.x,w:52,p:'straight',ph:0,fin:'carve',dir:'h'});addOp(a,{t:'band',v:hv.uv.y,u:hv.uv.x,w:56,p:'straight',ph:0,fin:'carve',dir:'v'});
+   carveShape(a,hitAt(a,.3,.0),'bow',230)}},
+ {zh:'蕾丝削皮',en:'Lace peel',run:async()=>{setCount(1,['red']);const a=A[0];peelAt(a,hitAt(a,0,.05).uv.y,'lace',170);carveShape(a,hitAt(a,0,.55),'clover',50);carveShape(a,hitAt(a,.6,-.45),'butterfly',55)}}
+];
+function sampleChips(){$('#samples').innerHTML=SAMPLES.map((s,i)=>`<button data-sample="${i}">${zhName(s)}</button>`).join('')}
+let busy=false;async function runSample(i){if(busy)return;busy=true;clearAll();quiet=true;try{await SAMPLES[i].run()}finally{busy=false;quiet=false;deselect()}}
+
+/* ---------- panel events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.sample){runSample(+b.dataset.sample);return}
+  if(b.dataset.tab){if(S.edit)setEdit(false);S.tab=b.dataset.tab;$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.pane').forEach(p=>p.classList.toggle('on',p.dataset.pane===S.tab));hint();if(S.tab==='stickers')requestAnimationFrame(drawPv);return}
+  if(b.dataset.bg){setBg(b.dataset.bg);return}if(b.dataset.pat){setBg({type:'pat',k:b.dataset.pat});return}
+  if(!b.parentElement)return;const seg=b.parentElement.closest('.seg[data-key]');if(seg){const k=seg.dataset.key;S[k]=seg.hasAttribute('data-num')?+b.dataset.v:b.dataset.v;[...seg.children].forEach(x=>x.classList.toggle('on',x===b));
+    if(k==='pdir')$('#ptiltF').hidden=S.pdir!=='t';
+    if(k==='peel'&&sel&&sel.kind==='op'&&sel.ref.t==='band'){sel.ref.p=S.peel;delete sel.ref._sc;redraw(sel.a)}
+    if(k==='fin'&&sel&&sel.kind==='op'){sel.ref.fin=S.fin;redraw(sel.a)}
+    if(k==='ctool'){$$('.sub').forEach(s=>s.classList.toggle('on',s.dataset.sub===S.ctool));hint()}if(k==='count'){layout();varRows()}if(k==='cut')cutout();if(k==='ccut'||k==='cmode')cshUpdate();if(k==='outbg'){S.oshadow=S.outbg!=='green';$('#oshadow').checked=S.oshadow}if(k==='vbg'){S.vshadow=S.vbg!=='green';$('#vshadow').checked=S.vshadow}if(k==='outbg'||k==='osize')snap();return}
+  const one=(attr,key,grid,num)=>{if(b.dataset[attr]==null)return false;S[key]=num?+b.dataset[attr]:b.dataset[attr];$$(grid+' button').forEach(x=>x.classList.toggle('on',x===b));return true};
+  if(b.dataset.font){S.font=b.dataset.font;$$('#fontsLat button,#fontsZh button').forEach(x=>x.classList.toggle('on',x===b));if(sel&&sel.kind==='op'&&sel.ref.t==='text'){const o=sel.ref,a=sel.a;o.font=S.font;o.weight=FW[S.font]||400;fontReady(o.font,o.text).then(()=>redraw(a))}else fontReady(S.font,S.text);return}
+  if(one('nfont','nfont','#nfonts')){$('#noteTa').style.fontFamily=`"${S.nfont}","Noto Sans SC",monospace`;return}
+  if(b.dataset.cadd){$('#cfile').click();return}if(one('shape','shape','#shapes')){cshSync();return}if(b.dataset.sticker){const k=b.dataset.sticker;if(k==='custom'){$('#file').click();return}if(isCust(k)){pickCust(k);return}setStickerKind(k);return}if(one('paper','paper','#paper',1)){S.pbg=PAPERS[S.paper].bg;S.pink=PAPERS[S.paper].ink;$$('#inks button').forEach(x=>x.classList.toggle('on',x.dataset.ink===S.pink));return}if(b.dataset.ink){S.pink=b.dataset.ink;$$('#inks button').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(b.dataset.var){const i=+b.dataset.vi;A[i].variety=b.dataset.var;A[i].dirty=true;[...b.parentElement.children].forEach(x=>x.classList.toggle('on',x===b));stackBar()}});
+$('#vars').addEventListener('input',e=>{const el=e.target;if(el.dataset.vc==null)return;const i=+el.dataset.vc,a=A[i];if(!a)return;const lab=el.parentElement;lab.querySelector('.dot').style.background=el.value;[...lab.parentElement.children].forEach(x=>x.classList.toggle('on',x===lab));clearTimeout(el._t);el._t=setTimeout(()=>{if(a.variety==='custom'&&a.color&&a.color!==el.value)delete skins['c'+a.color];a.variety='custom';a.color=el.value;a.dirty=true;stackBar()},140)});
+$$('[data-key]').forEach(el=>{if(el.classList.contains('seg'))return;const ev=el.type==='checkbox'?'change':'input';el.addEventListener(ev,()=>{const k=el.dataset.key;
+  S[k]=el.type==='checkbox'?el.checked:el.type==='range'?+el.value:el.value;$$(`[data-key="${k}"]`).forEach(o=>{if(o!==el&&o.type===el.type)o.value=el.value});
+  if(k==='plen'&&sel&&sel.kind==='op'&&sel.ref.t==='band'){sel.ref.len=S.plen/100;redraw(sel.a)}
+  if(sel&&sel.kind==='op'&&sel.ref.t==='text'&&['lh','ls','sparkle'].includes(k)){sel.ref[k]=S[k];redraw(sel.a)}
+  if(k==='oshadow')snap();
+  if(k==='leaf')layout();if(k==='pborder')drawPv();if(k==='tol'){clearTimeout(el._t);el._t=setTimeout(cutout,120)}if(k==='ctol'){clearTimeout(el._t);el._t=setTimeout(cshUpdate,120)}})});
+new MutationObserver(shapeGrid).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- start: a clean apple ---------- */
+fontGrids();applyLang();
+try{if(!localStorage.getItem('ae-seen')){localStorage.setItem('ae-seen','1');setTimeout(()=>$('.tabs [data-tab=idea]').click(),0)}}catch(e){}
+{const mq=matchMedia('(max-width:760px),(orientation:portrait) and (max-width:1100px)'),root=document.documentElement,MIN=34,half=()=>Math.round(innerHeight*.46),full=()=>Math.round(innerHeight*.84);let sh=0;
+  const setSheet=(h,anim)=>{sh=h;root.classList.toggle('anim',!!anim);root.style.setProperty('--sheet',h+'px');$('#fab').hidden=!(mq.matches&&h<=MIN+10)};
+  const init=()=>{if(mq.matches)setSheet(half(),false);else{root.style.removeProperty('--sheet');$('#fab').hidden=true}};init();let lastM=mq.matches;const reInit=()=>{if(mq.matches!==lastM){lastM=mq.matches;init();const tr=$('#tray');tr.scrollTop=0;tr.style.display='none';void tr.offsetHeight;tr.style.display=''}};mq.addEventListener('change',reInit);addEventListener('resize',reInit);addEventListener('orientationchange',()=>setTimeout(reInit,300));
+  let g=null;const grab=$('#grab');
+  const coachOff=()=>{const c=$('#coach');if(c)c.remove();grab.classList.remove('pulse');try{localStorage.setItem('ae-coach','1')}catch(e){}};
+  grab.addEventListener('pointerdown',e=>{e.preventDefault();grab.setPointerCapture(e.pointerId);g={y0:e.clientY,h0:sh,m:0};coachOff()});
+  grab.addEventListener('pointermove',e=>{if(!g)return;const dy=e.clientY-g.y0;g.m=Math.max(g.m,Math.abs(dy));if(g.m>4)setSheet(Math.max(MIN,Math.min(full(),g.h0-dy)),false)});
+  grab.addEventListener('pointerup',()=>{if(!g)return;const{h0,m}=g;g=null;if(m<=4){setSheet(h0<=MIN+10?half():MIN,true);return}const opts=[MIN,half(),full()];setSheet(opts.reduce((a,b)=>Math.abs(b-sh)<Math.abs(a-sh)?b:a),true)});
+  $('.tabs').addEventListener('click',()=>{if(mq.matches&&sh<=MIN+10)setSheet(half(),true)});
+  $('#fab').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;if(b.dataset.open==='box'){$('#boxBtn').click();return}$(`.tabs [data-tab="${b.dataset.open}"]`).click();setSheet(half(),true)});
+  addEventListener('resize',()=>{if(mq.matches&&sh>full())setSheet(full(),false)});
+  let seen=false;try{seen=!!localStorage.getItem('ae-coach')}catch(e){}
+  if(mq.matches&&!seen)setTimeout(()=>{if(!mq.matches)return;grab.classList.add('pulse');const c=document.createElement('div');c.className='coach';c.id='coach';c.innerHTML=`<span>${t('coach')}</span><button aria-label="OK">✕</button>`;
+    document.body.appendChild(c);const place=()=>{const r=grab.getBoundingClientRect();c.style.top=(r.top-c.offsetHeight-12)+'px'};place();c.querySelector('button').onclick=coachOff;setTimeout(()=>{if($('#coach'))coachOff()},9000)},1200)}
+try{const b=localStorage.getItem('ae-bg');if(b){const o=b[0]==='{'?JSON.parse(b):b;if(!(o.type==='pat'&&!PATS.includes(o.k)))setBg(o)}}catch(e){}
+await Promise.race([Promise.all(['Great Vibes','Archivo Black','Special Elite','Pacifico','Abril Fatface','Anton'].map(f=>fontReady(f,'Aa'))),new Promise(r=>setTimeout(r,2500))]);
+shapeGrid();stickerGrid();
+layout();varRows();resize();setTimeout(giftFromHash,300);boxCount();
+$('#loading').remove();refreshVals();
+let lastT=performance.now();
+renderer.setAnimationLoop(()=>{const nowT=performance.now(),dtT=Math.min(.1,(nowT-lastT)/1000);lastT=nowT;if(S.spin&&!rec&&!drawing&&!mv&&!gest)stack.rotation.y+=S.sdir*dtT*Math.PI*2/spinSec;applySel();A.forEach(a=>{if(a&&a.ty!=null){const dy=a.ty-a.g.position.y;if(Math.abs(dy)<.002){a.g.position.y=a.ty;a.ty=null}else a.g.position.y+=dy*.2}});A.forEach(a=>a&&a.dirty&&compose(a));
+  if(rec&&!$('#recFrame').hidden){const r=cRect(),sr=stage.getBoundingClientRect(),f=$('#recFrame').style;f.left=(r.left-sr.left)+'px';f.top=(r.top-sr.top)+'px';f.width=r.width+'px';f.height=r.height+'px'}
+  if(rec){const now=performance.now();if(!rec.paused){const dt=(now-rec.last)/1000;rec.acc+=dt;if(S.recspin)stack.rotation.y+=S.sdir*dt*Math.PI*2/spinSec;const sec=rec.acc|0;$('#rt').textContent=`${sec/60|0}:${String(sec%60).padStart(2,'0')}`;if(rec.acc>120&&rec.mr.state==='recording')rec.mr.stop()}rec.last=now}
+  if(fitting){const off=cam.position.clone().sub(controls.target),l=off.length();if(Math.abs(fitD-l)<.01)fitting=false;off.setLength(l+(fitD-l)*.15);cam.position.copy(controls.target).add(off)}
+  controls.update();renderer.render(scene,cam)});
+}
+</script>
+</body></html>
