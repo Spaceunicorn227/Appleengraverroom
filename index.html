@@ -844,20 +844,22 @@ function hitAt(a,dAng,y){a.g.updateMatrixWorld(true);const ang=-a.g.rotation.y+d
   ray.set(o,tg.sub(o).normalize());return ray.intersectObject(a.body,false)[0]}
 function setCount(n,vars){S.count=n;$$('[data-key=count] button').forEach(b=>b.classList.toggle('on',+b.dataset.v===n));layout();vars.forEach((v,i)=>{A[i].variety=v;A[i].dirty=true});varRows();stackBar()}
 const SAMPLES=[
+ {zh:'年终总结苹果',en:'Year-in-review apple',run:async()=>{const r=await fetch('samples/year.json');await loadScene(await r.json())}},
+ {zh:'大嘴吉苹果',en:'Kuchipatchi apple',run:async()=>{const r=await fetch('samples/bigmouth.json');await loadScene(await r.json())}},
+ {zh:'纸条告白',en:'Paper note',run:async()=>{setCount(1,['granny']);const a=A[0];await noteAt(a,hitAt(a,0,.02),"YOU'RE THE\nAPPLE OF\nMY EYE",'Special Elite',0,1,0);
+   const r=rng(5);for(let i=0;i<12;i++){const d=(r()-.5)*2.4,y=(r()-.5)*1.3;if(Math.abs(d)<.5&&Math.abs(y)<.3)continue;const h=hitAt(a,d,y);if(h)await stickerAt(a,h,'silverstar',.18+r()*.08)}}},
+ {zh:'三颗叠叠乐',en:'Stack of three',run:async()=>{setCount(3,['red','golden','gala']);const[a,b,c]=A;
+   [-.35,0,.35].forEach(d=>carveShape(a,hitAt(a,d,-.18),'heart',60));await stickerAt(a,hitAt(a,-.62,.3),'boom',.26,.1);await stickerAt(a,hitAt(a,.62,.16),'oval',.27,.15);
+   peelAt(b,hitAt(b,0,.05).uv.y,'swirl',120);await stickerAt(b,hitAt(b,.45,.08),'flower',.18,0);await stickerAt(b,hitAt(b,0,-.42),'smile',.24,0);
+   await carveText(c,hitAt(c,0,.05),{text:'I love you',font:'Great Vibes',size:120});await stickerAt(c,hitAt(c,-.62,.15),'clover',.18,-.3)}},
  {zh:'花体 Apple',en:'Script “Apple”',run:async()=>{setCount(1,['red']);const a=A[0];await carveText(a,hitAt(a,0,.08),{text:'Apple',size:170,sparkle:true})}},
  {zh:'平安果',en:'Safe & Sound apple 平安果',run:async()=>{setCount(1,['red']);const a=A[0];await carveText(a,hitAt(a,0,.14),{text:'平安',font:'Ma Shan Zheng',size:215,ls:.32});
    [[-.95,.42,30],[-.05,.52,30],[-.22,.04,48],[.62,0,28]].forEach(([d,y,z])=>carveShape(a,hitAt(a,d,y),'snow',z,'gold'));peelAt(a,hitAt(a,0,-.55).uv.y,'garland',80,'gold')}},
  {zh:'礼物苹果',en:'Gift apple',run:async()=>{setCount(1,['red']);const a=A[0],hh=hitAt(a,0,-.08),hv=hitAt(a,.32,.1);
    addOp(a,{t:'band',v:hh.uv.y,u:hh.uv.x,w:52,p:'straight',ph:0,fin:'carve',dir:'h'});addOp(a,{t:'band',v:hv.uv.y,u:hv.uv.x,w:56,p:'straight',ph:0,fin:'carve',dir:'v'});
    carveShape(a,hitAt(a,.3,.0),'bow',230)}},
- {zh:'年终总结苹果',en:'Year-in-review apple',run:async()=>{const r=await fetch('samples/year.json');await loadScene(await r.json())}},
- {zh:'蕾丝削皮',en:'Lace peel',run:async()=>{setCount(1,['red']);const a=A[0];peelAt(a,hitAt(a,0,.05).uv.y,'lace',170);carveShape(a,hitAt(a,0,.55),'clover',50);carveShape(a,hitAt(a,.6,-.45),'butterfly',55)}},
- {zh:'纸条告白',en:'Paper note',run:async()=>{setCount(1,['granny']);const a=A[0];await noteAt(a,hitAt(a,0,.02),"YOU'RE THE\nAPPLE OF\nMY EYE",'Special Elite',0,1,0);
-   const r=rng(5);for(let i=0;i<12;i++){const d=(r()-.5)*2.4,y=(r()-.5)*1.3;if(Math.abs(d)<.5&&Math.abs(y)<.3)continue;const h=hitAt(a,d,y);if(h)await stickerAt(a,h,'silverstar',.18+r()*.08)}}},
- {zh:'三颗叠叠乐',en:'Stack of three',run:async()=>{setCount(3,['red','golden','gala']);const[a,b,c]=A;
-   [-.35,0,.35].forEach(d=>carveShape(a,hitAt(a,d,-.18),'heart',60));await stickerAt(a,hitAt(a,-.62,.3),'boom',.26,.1);await stickerAt(a,hitAt(a,.62,.16),'oval',.27,.15);
-   peelAt(b,hitAt(b,0,.05).uv.y,'swirl',120);await stickerAt(b,hitAt(b,.45,.08),'flower',.18,0);await stickerAt(b,hitAt(b,0,-.42),'smile',.24,0);
-   await carveText(c,hitAt(c,0,.05),{text:'I love you',font:'Great Vibes',size:120});await stickerAt(c,hitAt(c,-.62,.15),'clover',.18,-.3)}}];
+ {zh:'蕾丝削皮',en:'Lace peel',run:async()=>{setCount(1,['red']);const a=A[0];peelAt(a,hitAt(a,0,.05).uv.y,'lace',170);carveShape(a,hitAt(a,0,.55),'clover',50);carveShape(a,hitAt(a,.6,-.45),'butterfly',55)}}
+];
 function sampleChips(){$('#samples').innerHTML=SAMPLES.map((s,i)=>`<button data-sample="${i}">${zhName(s)}</button>`).join('')}
 let busy=false;async function runSample(i){if(busy)return;busy=true;clearAll();quiet=true;try{await SAMPLES[i].run()}finally{busy=false;quiet=false;deselect()}}
 
