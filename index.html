@@ -42,10 +42,12 @@ h1{font:400 clamp(30px,4vw,44px)/1.05 Gloock,"Noto Serif SC",Georgia,serif;margi
 .sbi svg{width:34px;height:34px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15));pointer-events:none}
 .sbi.drag{transition:none;background:rgba(255,255,255,.7);z-index:2;cursor:grabbing}
 #recFrame{position:absolute;z-index:1;pointer-events:none;border:2px dashed rgba(255,255,255,.9);border-radius:4px;box-shadow:0 0 0 9999px rgba(20,10,0,.28)}#recFrame span{position:absolute;right:8px;bottom:6px;font-size:11px;font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-.boxbtn{position:absolute;right:16px;top:66px;z-index:3;display:flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:linear-gradient(135deg,#c48d58,#9a6435);color:#fff8ea;font-weight:600;font-size:13px;box-shadow:0 3px 10px rgba(60,30,0,.2)}
-.diarybtn{top:112px}
+.boxbtn{position:absolute;right:16px;top:112px;z-index:3;display:flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:linear-gradient(135deg,#c48d58,#9a6435);color:#fff8ea;font-weight:600;font-size:13px;box-shadow:0 3px 10px rgba(60,30,0,.2)}
+.diarybtn{top:158px}
+.sfxbtn{position:absolute;right:16px;top:66px;z-index:5;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:linear-gradient(135deg,#c48d58,#9a6435);color:#fff8ea;display:grid;place-items:center;box-shadow:0 3px 10px rgba(60,30,0,.2);cursor:pointer}
+.sfxbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.sfxbtn .x{display:none}.sfxbtn.off{background:linear-gradient(135deg,#b9a48c,#8d7a66)}.sfxbtn.off .w{display:none}.sfxbtn.off .x{display:inline}
 .boxbtn{z-index:5}
-#diaryDlg{width:min(780px,94vw);max-width:94vw}
+#diaryDlg{width:min(780px,94vw);max-width:94vw;position:fixed}
 .calhead{display:flex;align-items:center;gap:8px}
 .calhead .btn.ico,.calyears .btn.ico{width:38px;min-height:38px;padding:0;font-size:20px;flex:none}
 .caltitle{flex:1;min-height:42px;border:0;background:transparent;color:inherit;font:600 22px/1.2 Outfit,"Noto Sans SC",sans-serif;letter-spacing:.02em;border-radius:12px;cursor:pointer}
@@ -89,6 +91,7 @@ h1 [data-t="title"]{font-family:"Judy Hand",Gloock,Georgia,serif;font-weight:400
   <div class="head"><h1><img src="icons/logo-512.png" alt="" class="logo"><span data-t="title">Apple Carving Studio</span></h1><p id="hint"></p><p class="byline">@Judy7788</p></div>
   <button class="boxbtn" id="boxBtn" aria-label="Apple chest"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg><span data-t="boxS">苹果宝格</span><b id="boxCnt"></b></button>
   <button class="boxbtn diarybtn" id="diaryBtn" aria-label="Apple diary"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13.2c-1.6-1.5-3.6.1-2.6 2 .5 1 1.6 1.9 2.6 2.6 1-.7 2.1-1.6 2.6-2.6 1-1.9-1-3.5-2.6-2"/></svg><span data-t="dyS">苹果日记</span></button>
+  <button class="sfxbtn" id="sfxBtn" aria-label="Sound" title="音效"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
   <div class="lang" id="lang"><button data-lang="zh">简</button><button data-lang="zht">繁</button><button data-lang="en">EN</button></div>
   <div class="loading" id="loading" data-t="loading">正在把苹果擦亮…</div>
   <div class="fab" id="fab" hidden>
@@ -164,6 +167,27 @@ dialog{border:0;border-radius:18px;padding:18px;background:var(--tray);color:var
 dialog img{width:100%;border-radius:12px;display:block}
 dialog::backdrop{background:rgba(20,10,5,.5)}
 .dtitle{font:400 22px/1.2 Gloock,"Noto Serif SC",serif}
+.dyw{display:flex;flex-direction:column;gap:12px}
+.dytop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#diaryDlg .dtitle{font:500 13px/1.3 Outfit,"Noto Sans SC",sans-serif;opacity:.55;letter-spacing:.04em}
+.dyx{position:absolute;top:26px;right:26px;z-index:2;background:var(--tray)!important;box-shadow:0 1px 4px rgba(0,0,0,.15);width:32px;height:32px;flex:none;border-radius:50%;border:1px solid var(--line);background:transparent;color:inherit;font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+#diaryDlg .calhead{justify-content:center;gap:2px}
+#diaryDlg .calhead .btn.ico{width:34px;min-height:34px;border:0;background:transparent;box-shadow:none;font-size:22px}
+#diaryDlg .caltitle{flex:none;min-height:36px;padding:0 10px;font-size:18px}
+.dyact{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;min-height:40px}
+.dyact button{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:500 14px Outfit,"Noto Sans SC",sans-serif;cursor:pointer}
+.dyact button.pri{background:var(--ink);color:var(--tray);border-color:var(--ink)}
+.dyact button.ghost{border-color:transparent;opacity:.6}
+.dyhint{font-size:13px;opacity:.55;text-align:center;margin:-6px 0 0}
+#dyMsg{text-align:center;margin:-4px 0 0}#dyMsg:empty{display:none}
+.dycol{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:-2px}
+#diaryDlg .calhead{margin-top:2px}
+.dycol button,.dycol .cust{width:24px;height:24px;padding:0;border-radius:50%;border:1px solid rgba(43,26,18,.18);cursor:pointer;position:relative;flex:none}
+.dycol .on{box-shadow:0 0 0 2px var(--tray),0 0 0 4px var(--ink)}
+.dycol .cust{background:conic-gradient(#f5a3b5,#f7d774,#a8d58e,#8cc4ea,#c7a6e6,#f5a3b5);overflow:hidden}
+.dycol .cust input{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);opacity:0;cursor:pointer;border:0;padding:0}
+.dysave{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.dysave svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .chipa{min-height:40px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-size:14px;font-weight:500;display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}
 #gLink{font-size:13px}
 .shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:min(100%,400px);margin:0 auto;padding:10px;background:linear-gradient(135deg,#b98250,#9a6435 60%,#b07745);border:10px solid #7b4a24;border-radius:6px;box-shadow:0 8px 20px rgba(60,30,0,.3),inset 0 0 0 2px rgba(255,220,170,.25)}
@@ -194,7 +218,7 @@ dialog::backdrop{background:rgba(20,10,5,.5)}
  .tray{display:flex;flex-direction:column}.grab{user-select:none;-webkit-user-select:none;flex:none}.tabs{flex:none;top:34px}
  .grab{height:34px;flex-direction:column;gap:3px}.grab span{font-size:11px;color:var(--mute);line-height:1}
  .grab.pulse i{animation:pulse 1.2s ease-in-out 4}@keyframes pulse{50%{transform:scaleX(1.6);background:var(--red)}}
- .fab{position:absolute;right:10px;top:calc(var(--content-top,0px) + 166px);transform:none;z-index:3;display:flex;flex-direction:column;gap:6px}
+ .fab{position:absolute;right:10px;top:calc(var(--content-top,0px) + 212px);transform:none;z-index:3;display:flex;flex-direction:column;gap:6px}
  .fab button{width:52px;padding:7px 0 5px;border-radius:14px;border:1px solid rgba(255,255,255,.7);background:rgba(255,251,236,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#2b1a12;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
  .fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
  .coach{position:fixed;left:50%;transform:translateX(-50%);z-index:30;background:#2b1a12;color:#fff8ea;font-size:14px;line-height:1.4;padding:10px 14px;border-radius:14px;width:max-content;max-width:86vw;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center}
@@ -300,14 +324,15 @@ MY EYE</textarea></label>
   <div id="gOut" class="field" hidden><input type="text" id="gLink" readonly><p class="note" id="gLen"></p>
     <div class="chips"><button id="gCopy" data-t="gCopy">复制链接</button><a class="chipa" id="gMail" target="_blank" rel="noopener" data-t="gMail">用邮件发送</a><button id="gShare" data-t="gShare">分享…</button><button id="gPreview" data-t="gPreview">预览拆礼物</button></div></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="gBox" data-t="gBoxSave">收进我的苹果宝格</button><button class="btn" id="gOpenBox" data-t="boxT">我的苹果宝格</button><button class="btn" id="gClose" data-t="close">关闭</button></div></div></dialog>
-<dialog id="diaryDlg"><div class="field" style="gap:10px">
-  <b class="dtitle" data-t="dyT">一日一苹果 · An Apple A Day</b>
-  <div class="calhead"><button class="btn ico" id="dyPrev" aria-label="previous month">‹</button><button class="caltitle" id="dyTitle" aria-label="pick month"></button><button class="btn ico" id="dyNext" aria-label="next month">›</button></div>
-  <div class="calpick" id="dyPick" hidden><div class="calyears"><button class="btn ico" id="dyYPrev" aria-label="previous year">‹</button><b id="dyYear"></b><button class="btn ico" id="dyYNext" aria-label="next year">›</button></div><div class="calmonths" id="dyMonths"></div></div>
-  <p class="note" data-t="dyNote">点一个日期，把今天刻好的苹果放进去。</p>
+<dialog id="diaryDlg"><div class="dyw">
+  <button class="dyx" id="dyClose" aria-label="close">&times;</button>
   <canvas id="calCv" width="1400" height="1050"></canvas>
-  <div class="chips" id="dyAct"></div><p class="note" id="dyMsg"></p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn red" id="dySave" data-t="dySave">保存日历图片</button><button class="btn" id="dyClose" data-t="close">关闭</button></div>
+  <div class="dycol" id="dyCol"></div>
+  <div class="calhead"><button class="btn ico" id="dyPrev" aria-label="previous month">&lsaquo;</button><button class="caltitle" id="dyTitle" aria-label="pick month"></button><button class="btn ico" id="dyNext" aria-label="next month">&rsaquo;</button></div>
+  <div class="calpick" id="dyPick" hidden><div class="calyears"><button class="btn ico" id="dyYPrev" aria-label="previous year">&lsaquo;</button><b id="dyYear"></b><button class="btn ico" id="dyYNext" aria-label="next year">&rsaquo;</button></div><div class="calmonths" id="dyMonths"></div></div>
+  <p class="dyhint" data-t="dyPick">An Apple A Day：点选一个日期，放入你创作的苹果</p>
+  <div class="dyact" id="dyAct"></div><p class="note" id="dyMsg"></p>
+  <button class="btn red dysave" id="dySave"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-t="dySave">保存日历图片</span></button>
 </div></dialog>
 <dialog id="boxDlg"><div class="field" style="gap:12px"><b class="dtitle" data-t="boxT">我的苹果宝格</b><button class="btn red" id="boxAdd" style="align-self:flex-start" data-t="boxAdd">把现在这颗苹果放进来</button><p class="note" data-t="boxNote">收到的苹果和你收藏的苹果都放在这里，保存在这台设备的浏览器里。</p>
   <div class="shelf" id="shelf"></div><div id="boxInfo" class="field"></div><button class="btn" id="boxClose" style="align-self:flex-start" data-t="close">关闭</button></div></dialog>
@@ -330,20 +355,20 @@ const S={tab:'carve',ctool:'text',fin:'carve',text:'Apple',font:'Great Vibes',ts
 const TW=1536,TH=768,N=96,GAP=1.67,PXU=TW/(2*Math.PI*1.08);
 
 /* ---------- words ---------- */
-const T={zh:{layer:'图层',layerUp:'上移一层',layerDown:'下移一层',dyS:'苹果日记',dyT:'一日一苹果 · An Apple A Day',dyNote:'点一个日期，把现在的苹果放进去。点中间的月份可以快速跳到别的年月。',dySave:'保存日历图片',dyPut:'把现在的苹果放进 {d}',dyOpen:'打开这天的苹果',dyDel:'移除',dyAdded:'已放进 {d}。',dyFull:'空间不够，这天的苹果没能保存。',dyThumbOnly:'空间不够，只保存了小图，之后不能再打开编辑。',dyNoScene:'这天只有小图，不能再打开编辑。',dyPick:'先点一个日期。',dySavedPic:'日历图片已保存。',cshNote:'自定义图案：已上传 {n}/8 张。照片会自动抠图变成雕刻图案；超过 8 张会替换最早的一张，关掉网页后会清空。',cshAdd:'上传照片做图案',carveAs:'雕刻方式',title:'Apple Carving Studio',loading:'正在把苹果擦亮…',undo:'撤回',save:'保存',pause:'暂停',gShortOk:'短链接已生成，可以直接发到微信、邮件或任何地方。',gBad:'这个礼物链接打不开，可能已失效或不完整。',plen:'长度',sdirL:'方向',sdL:'← 向左转',sdR:'向右转 →',redo:'取消撤回',boxS:'苹果宝格',boxAdd:'把现在这颗苹果放进来',boxEdit:'打开继续编辑',gift:'赠送',giftT:'把苹果送给朋友',gTo:'送给',gFrom:'你的名字',gMsg:'想说的话',gMake:'生成礼物链接',gCopy:'复制链接',gCopied:'已复制',gMail:'用邮件发送',gShare:'分享…',gPreview:'预览拆礼物',gBoxSave:'收进我的苹果宝格',gSaved:'已收进苹果宝格',gMine:'我也刻一颗',boxT:'我的苹果宝格',boxNote:'收到的苹果和你收藏的苹果都放在这里，保存在这台设备的浏览器里，最多 24 颗。',gUnwrap:'拆开礼物',gFromTxt:'{f}送你一颗亲手雕刻的苹果',gSomeone:'有人',gLenOk:'链接长度 {n} 个字符，可以直接发送。',gLenLong:'链接有 {n} 个字符（照片贴纸比较占空间），部分聊天软件可能会截断，建议用邮件或复制发送。',gSubject:'送你一颗苹果',gBody:'{t}，我在苹果雕刻工作室给你刻了一颗苹果，点开就能收下：',boxEmpty:'苹果宝格还是空的。收到礼物或点「收进我的苹果宝格」就会放进来。',boxOpen:'打开看看',boxDel:'从苹果宝格拿走',boxFull:'苹果宝格满了（24 颗），先拿走一颗再放。',boxErr:'浏览器存储空间不够，没能放进苹果宝格。',mine:'我',from:'来自',shadowL:'保留苹果底下的投影',custCount:'自定义贴纸：已上传 {n}/8 张。最多保留 8 张，超过会替换最早的一张；关掉或刷新网页后会清空。',recArea:'录制范围',recspin:'录制时苹果自己转（想边录边刻可以关掉）',tIdea:'灵感',h4:'刻好或贴好之后，点「选取」再点一下，就能修改、移动或删除；在「选取」状态下拖苹果的空白处，可以移动苹果在画面里的位置。',hint_idea:'点一个范例试试，或选一个工具开始',grabHint:'上下拖动调整 · 点一下收起或展开',coach:'这条横杠可以上下拖：往下收起工具，苹果就变大；往上拉开更多工具。',pdir:'方向',pdH:'横向',pdT:'斜向',pdV:'竖向',ptilt:'倾斜角度',order:'顺序',orderTip:'拖动调换位置',customC:'自定义颜色',spd:'自转速度',spdNote:'视频录制也会用这个速度。',spdUnit:'秒转一圈',sizeL:'尺寸',szView:'当前画面',szNote:'1:1、3:4 适合小红书和 Instagram，9:16 适合抖音和 Stories，16:9 适合横屏视频。',editMode:'选取',spinB:'自转',adjText:'文字',del:'删除',hint_edit:'点苹果上的字、形状或贴纸来修改；拖苹果的空白处可以移动苹果',rot:'角度',adjTitle:'调整',adjSize:'大小',adjNote:'双指缩放、旋转；单指在苹果上拖动可以移动。',resume:'继续',rdone:'完成',vbg:'视频背景',vNote:'录制时苹果会自己转，可以随时暂停再继续。绿幕方便后期抠图。',rstart:'开始录制',cancel:'取消',saveVid:'保存视频',savePic:'保存图片',dlgPicNote:'透明背景适合拿去排版；绿幕方便后期抠图，选绿幕时会默认拿掉投影。',dlgFallback:'这里无法直接下载：长按（或按右键）预览就能另存。',silver:'银箔',inkc:'字的颜色',custom:'自定义',saved:'已保存',vidHint:'视频在这里播放。按右键（或长按）可以另存。',howto:'怎么玩',h1:'先在「场景」选背景和苹果，再用雕刻、纸条或贴纸装饰。',h2:'点一下苹果，就会刻在或贴在你点的位置。',h3:'拖动就能转动苹果，双指或滚轮可以缩放。',samples:'一键范例，点了就会换上',
+const T={zh:{sfx:'音效',sfxOn:'开',sfxOff:'关',layer:'图层',layerUp:'上移一层',layerDown:'下移一层',dyS:'苹果日记',dyT:'An Apple A Day',dyNote:'点一个日期，把现在的苹果放进去。点中间的月份可以快速跳到别的年月。',dySave:'保存日历图片',dyPut:'放进 {d}',dyOpen:'打开',dyDel:'移除',dyAdded:'已放进 {d}。',dyFull:'空间不够，这天的苹果没能保存。',dyThumbOnly:'空间不够，只保存了小图，之后不能再打开编辑。',dyNoScene:'这天只有小图，不能再打开编辑。',dyPick:'An Apple A Day：点选一个日期，放入你创作的苹果',dySavedPic:'日历图片已保存。',cshNote:'自定义图案：已上传 {n}/30 张。照片会自动抠图变成雕刻图案；超过 30 张会替换最早的一张，关掉网页后会清空。',cshAdd:'上传照片做图案',carveAs:'雕刻方式',title:'Apple Carving Studio',loading:'正在把苹果擦亮…',undo:'撤回',save:'保存',pause:'暂停',gShortOk:'短链接已生成，可以直接发到微信、邮件或任何地方。',gBad:'这个礼物链接打不开，可能已失效或不完整。',plen:'长度',sdirL:'方向',sdL:'← 向左转',sdR:'向右转 →',redo:'取消撤回',boxS:'苹果宝格',boxAdd:'把现在这颗苹果放进来',boxEdit:'打开继续编辑',gift:'赠送',giftT:'把苹果送给朋友',gTo:'送给',gFrom:'你的名字',gMsg:'想说的话',gMake:'生成礼物链接',gCopy:'复制链接',gCopied:'已复制',gMail:'用邮件发送',gShare:'分享…',gPreview:'预览拆礼物',gBoxSave:'收进我的苹果宝格',gSaved:'已收进苹果宝格',gMine:'我也刻一颗',boxT:'我的苹果宝格',boxNote:'收到的苹果和你收藏的苹果都放在这里，保存在这台设备的浏览器里，最多 24 颗。',gUnwrap:'拆开礼物',gFromTxt:'{f}送你一颗亲手雕刻的苹果',gSomeone:'有人',gLenOk:'链接长度 {n} 个字符，可以直接发送。',gLenLong:'链接有 {n} 个字符（照片贴纸比较占空间），部分聊天软件可能会截断，建议用邮件或复制发送。',gSubject:'送你一颗苹果',gBody:'{t}，我在苹果雕刻工作室给你刻了一颗苹果，点开就能收下：',boxEmpty:'苹果宝格还是空的。收到礼物或点「收进我的苹果宝格」就会放进来。',boxOpen:'打开看看',boxDel:'从苹果宝格拿走',boxFull:'苹果宝格满了（24 颗），先拿走一颗再放。',boxErr:'浏览器存储空间不够，没能放进苹果宝格。',mine:'我',from:'来自',shadowL:'保留苹果底下的投影',custCount:'自定义贴纸：已上传 {n}/30 张。最多保留 30 张，超过会替换最早的一张；关掉或刷新网页后会清空。',recArea:'录制范围',recspin:'录制时苹果自己转（想边录边刻可以关掉）',tIdea:'灵感',h4:'刻好或贴好之后，点「选取」再点一下，就能修改、移动或删除；在「选取」状态下拖苹果的空白处，可以移动苹果在画面里的位置。',hint_idea:'点一个范例试试，或选一个工具开始',grabHint:'上下拖动调整 · 点一下收起或展开',coach:'这条横杠可以上下拖：往下收起工具，苹果就变大；往上拉开更多工具。',pdir:'方向',pdH:'横向',pdT:'斜向',pdV:'竖向',ptilt:'倾斜角度',order:'顺序',orderTip:'拖动调换位置',customC:'自定义颜色',spd:'自转速度',spdNote:'视频录制也会用这个速度。',spdUnit:'秒转一圈',sizeL:'尺寸',szView:'当前画面',szNote:'1:1、3:4 适合小红书和 Instagram，9:16 适合抖音和 Stories，16:9 适合横屏视频。',editMode:'选取',spinB:'自转',adjText:'文字',del:'删除',hint_edit:'点苹果上的字、形状或贴纸来修改；拖苹果的空白处可以移动苹果',rot:'角度',adjTitle:'调整',adjSize:'大小',adjNote:'双指缩放、旋转；单指在苹果上拖动可以移动。',resume:'继续',rdone:'完成',vbg:'视频背景',vNote:'录制时苹果会自己转，可以随时暂停再继续。绿幕方便后期抠图。',rstart:'开始录制',cancel:'取消',saveVid:'保存视频',savePic:'保存图片',dlgPicNote:'透明背景适合拿去排版；绿幕方便后期抠图，选绿幕时会默认拿掉投影。',dlgFallback:'这里无法直接下载：长按（或按右键）预览就能另存。',silver:'银箔',inkc:'字的颜色',custom:'自定义',saved:'已保存',vidHint:'视频在这里播放。按右键（或长按）可以另存。',howto:'怎么玩',h1:'先在「场景」选背景和苹果，再用雕刻、纸条或贴纸装饰。',h2:'点一下苹果，就会刻在或贴在你点的位置。',h3:'拖动就能转动苹果，双指或滚轮可以缩放。',samples:'一键范例，点了就会换上',
  tCarve:'雕刻',tNote:'纸条',tStk:'贴纸',tPhoto:'图片',tScene:'场景',cText:'文字',cShape:'形状',cDraw:'手绘',cPeel:'削皮',words:'要刻的字（可以换行）',latin:'英文字体',chinese:'中文字体',ofl:'中文字体都是 OFL 开源授权，免费可商用。',
  size:'大小',lineh:'行距',letter:'字距',sparkle:'在周围撒些小星星',knife:'刀宽',drawNote:'在苹果上拖动就能刻；拖背景还是会转动。',edge:'花边样式',bandw:'宽度',peelNote:'横向会在你点的高度绕一圈；竖向会经过你点的位置，从上到下绕一圈；斜向可以调角度。长度 100% 是完整一圈，调短就只削你点的那一段。',finish:'效果',flesh:'露出果肉',gold:'金箔',
  noteText:'纸条内容（每行一条）',noteFont:'字体',paper:'纸的颜色',noteNote:'点苹果就贴上，每点一次多贴一张。',lblText:'标签文字（上：主要文字，下：小字）',upload:'上传图片',noPhoto:'点 ＋ 上传图片，纯色背景（例如白底商品照）抠图效果最好。',cutout:'抠图',cutNone:'原图',cutAuto:'自动抠图',cutCircle:'圆形裁切',
- tol:'抠图强度',retouch:'手动修饰（在预览图上涂）',bOff:'不修',bErase:'擦除',bRestore:'还原',brush:'笔刷大小',useAs:'放到苹果上作为',uStk:'贴纸',uSil:'雕刻剪影',uTone:'雕刻明暗',border:'加白色贴纸边',photoNote:'抠图在你的浏览器里处理，图片不会上传到任何地方。点 ＋ 可以继续添加，最多保留 8 张，关掉网页后会清空。想把照片刻在苹果上，请到「雕刻 → 形状」点 ＋。',
+ tol:'抠图强度',retouch:'手动修饰（在预览图上涂）',bOff:'不修',bErase:'擦除',bRestore:'还原',brush:'笔刷大小',useAs:'放到苹果上作为',uStk:'贴纸',uSil:'雕刻剪影',uTone:'雕刻明暗',border:'加白色贴纸边',photoNote:'抠图在你的浏览器里处理，图片不会上传到任何地方。点 ＋ 可以继续添加，最多保留 30 张，关掉网页后会清空。想把照片刻在苹果上，请到「雕刻 → 形状」点 ＋。',
  bg:'背景',bgNote:'纯色、花纹，或点 ＋ 上传自己的背景图。',outbg:'背景',obColor:'场景背景',obClear:'透明',obGreen:'绿幕',obNote:'透明背景只适用于图片（PNG）；视频选透明时会改用绿幕，方便后期抠图。绿幕会拿掉地上的影子。',count:'叠几颗',one:'一颗',two:'两颗',three:'三颗',leaf:'最上面那颗有叶子',spin:'自己慢慢转',clear:'清空',clear2:'再点确认',saveHint:'长按（或按右键）图片就能保存。',close:'关闭',
  apple:'苹果',bottom:'下面那颗',middle:'中间那颗',top:'上面那颗',glerr:'这个浏览器无法显示 3D 画面。',needPhoto:'先在贴纸分页上传一张图片',
  hint_text:'点苹果，字就刻在那里',hint_shape:'点苹果刻上形状',hint_draw:'在苹果上拖动来手绘雕刻',hint_peel:'点苹果削一圈花边，方向可以选横、斜、竖',hint_note:'点苹果贴上纸条',hint_sticker:'点苹果贴上贴纸',hint_photo:'点苹果放上你的图片',needPhoto2:'先点 ＋ 上传一张图片',hint_none:'换背景、选要叠几颗苹果',turn:'拖动转动',
  p_straight:'直线',p_wavy:'波浪',p_zigzag:'锯齿',p_lace:'蕾丝',p_swirl:'漩涡',p_garland:'爱心花环',p_dots:'圆点'},
-en:{layer:'Layer',layerUp:'Bring forward',layerDown:'Send backward',dyS:'Apple diary',dyT:'An Apple A Day',dyNote:'Tap a date to put the current apple in it. Tap the month to jump to another month or year.',dySave:'Save calendar picture',dyPut:'Put the current apple on {d}',dyOpen:'Open this apple',dyDel:'Remove',dyAdded:'Added to {d}.',dyFull:'Not enough space to keep this apple.',dyThumbOnly:'Not enough space: only the small picture was kept, so it cannot be reopened.',dyNoScene:'Only a small picture was kept for this day.',dyPick:'Tap a date first.',dySavedPic:'Calendar picture saved.',cshNote:'Custom shapes: {n}/8 uploaded. Photos are cut out automatically and carved as a shape; the 9th replaces the oldest, and they clear when you close the page.',cshAdd:'Upload a photo as a shape',carveAs:'Carve as',title:'Apple Carving Studio',loading:'Polishing the apples…',undo:'Undo',save:'Save',pause:'Pause',gShortOk:'Short link ready. Send it anywhere: chat, email, social.',gBad:'This gift link can’t be opened. It may be broken or incomplete.',plen:'Length',sdirL:'Direction',sdL:'← Left',sdR:'Right →',redo:'Redo',boxS:'Chest',boxAdd:'Put the current apple in',boxEdit:'Open and keep editing',gift:'Gift',giftT:'Send the apple to a friend',gTo:'To',gFrom:'Your name',gMsg:'A few words',gMake:'Make a gift link',gCopy:'Copy link',gCopied:'Copied',gMail:'Send by email',gShare:'Share…',gPreview:'Preview unwrapping',gBoxSave:'Put it in my apple chest',gSaved:'In your apple chest',gMine:'Carve my own',boxT:'My apple chest',boxNote:'Apples you receive or keep live here, saved in this device’s browser. Up to 24.',gUnwrap:'Unwrap',gFromTxt:'{f} carved an apple for you',gSomeone:'Someone',gLenOk:'Link is {n} characters, fine to send.',gLenLong:'Link is {n} characters (photo stickers take space). Some chat apps may cut it off; email or copy works best.',gSubject:'An apple for you',gBody:'{t}, I carved an apple for you. Open the link to unwrap it:',boxEmpty:'The chest is empty. Gifts you receive, or apples you keep, will appear here.',boxOpen:'Open it',boxDel:'Take it out',boxFull:'The chest is full (24). Take one out first.',boxErr:'Not enough browser storage to keep this apple.',mine:'Me',from:'From',shadowL:'Keep the shadow under the apple',custCount:'Custom stickers: {n}/8 uploaded. Up to 8 are kept; a 9th replaces the oldest. They clear when you close or refresh the page.',recArea:'Recording area',recspin:'Apple spins while recording (turn off to carve while recording)',tIdea:'Ideas',h4:'After placing something, tap Select and then tap it to edit, move or delete it. In Select mode, drag an empty spot on the apple to move the apple around the picture.',hint_idea:'Try a sample, or pick a tool to start',grabHint:'Drag to resize · tap to fold or open',coach:'Drag this bar: pull it down to fold the tools and make the apple bigger, or up for more tools.',pdir:'Direction',pdH:'Across',pdT:'Diagonal',pdV:'Top to bottom',ptilt:'Tilt',order:'Order',orderTip:'Drag to swap',customC:'Custom colour',spd:'Spin speed',spdNote:'Video recording uses this speed too.',spdUnit:'s per turn',sizeL:'Size',szView:'As shown',szNote:'1:1 and 3:4 suit Instagram and Xiaohongshu, 9:16 suits TikTok and Stories, 16:9 suits widescreen video.',editMode:'Select',spinB:'Spin',adjText:'Text',del:'Delete',hint_edit:'Tap words, shapes or stickers to change them; drag an empty spot to move the apple',rot:'Angle',adjTitle:'Adjust',adjSize:'Size',adjNote:'Pinch to resize, twist to rotate; drag on the apple to move it.',resume:'Resume',rdone:'Done',vbg:'Video background',vNote:'The apple turns by itself while recording. Pause and resume any time. Green screen is easy to key out later.',rstart:'Start recording',cancel:'Cancel',saveVid:'Save video',savePic:'Save picture',dlgPicNote:'Transparent is handy for layouts; green screen is easy to key out, and turns the shadow off by default.',dlgFallback:'Direct download is not available here: press and hold (or right-click) the preview to save it.',silver:'Silver foil',inkc:'Ink colour',custom:'Custom',saved:'Saved',vidHint:'Your video plays here. Right-click (or press and hold) to save it.',howto:'How to play',h1:'Set the scene first, then decorate with Carve, Note or Stickers.',h2:'Tap the apple, and it lands right where you tapped.',h3:'Drag to turn the apple; pinch or scroll to zoom.',samples:'One-tap samples (replaces what is there)',
+en:{sfx:'Sound',sfxOn:'On',sfxOff:'Off',layer:'Layer',layerUp:'Bring forward',layerDown:'Send backward',dyS:'Apple diary',dyT:'An Apple A Day',dyNote:'Tap a date to put the current apple in it. Tap the month to jump to another month or year.',dySave:'Save calendar picture',dyPut:'Put on {d}',dyOpen:'Open',dyDel:'Remove',dyAdded:'Added to {d}.',dyFull:'Not enough space to keep this apple.',dyThumbOnly:'Not enough space: only the small picture was kept, so it cannot be reopened.',dyNoScene:'Only a small picture was kept for this day.',dyPick:'An Apple A Day: tap a date to drop in the apple you made',dySavedPic:'Calendar picture saved.',cshNote:'Custom shapes: {n}/30 uploaded. Photos are cut out automatically and carved as a shape; the 31st replaces the oldest, and they clear when you close the page.',cshAdd:'Upload a photo as a shape',carveAs:'Carve as',title:'Apple Carving Studio',loading:'Polishing the apples…',undo:'Undo',save:'Save',pause:'Pause',gShortOk:'Short link ready. Send it anywhere: chat, email, social.',gBad:'This gift link can’t be opened. It may be broken or incomplete.',plen:'Length',sdirL:'Direction',sdL:'← Left',sdR:'Right →',redo:'Redo',boxS:'Chest',boxAdd:'Put the current apple in',boxEdit:'Open and keep editing',gift:'Gift',giftT:'Send the apple to a friend',gTo:'To',gFrom:'Your name',gMsg:'A few words',gMake:'Make a gift link',gCopy:'Copy link',gCopied:'Copied',gMail:'Send by email',gShare:'Share…',gPreview:'Preview unwrapping',gBoxSave:'Put it in my apple chest',gSaved:'In your apple chest',gMine:'Carve my own',boxT:'My apple chest',boxNote:'Apples you receive or keep live here, saved in this device’s browser. Up to 24.',gUnwrap:'Unwrap',gFromTxt:'{f} carved an apple for you',gSomeone:'Someone',gLenOk:'Link is {n} characters, fine to send.',gLenLong:'Link is {n} characters (photo stickers take space). Some chat apps may cut it off; email or copy works best.',gSubject:'An apple for you',gBody:'{t}, I carved an apple for you. Open the link to unwrap it:',boxEmpty:'The chest is empty. Gifts you receive, or apples you keep, will appear here.',boxOpen:'Open it',boxDel:'Take it out',boxFull:'The chest is full (24). Take one out first.',boxErr:'Not enough browser storage to keep this apple.',mine:'Me',from:'From',shadowL:'Keep the shadow under the apple',custCount:'Custom stickers: {n}/30 uploaded. Up to 30 are kept; a 31st replaces the oldest. They clear when you close or refresh the page.',recArea:'Recording area',recspin:'Apple spins while recording (turn off to carve while recording)',tIdea:'Ideas',h4:'After placing something, tap Select and then tap it to edit, move or delete it. In Select mode, drag an empty spot on the apple to move the apple around the picture.',hint_idea:'Try a sample, or pick a tool to start',grabHint:'Drag to resize · tap to fold or open',coach:'Drag this bar: pull it down to fold the tools and make the apple bigger, or up for more tools.',pdir:'Direction',pdH:'Across',pdT:'Diagonal',pdV:'Top to bottom',ptilt:'Tilt',order:'Order',orderTip:'Drag to swap',customC:'Custom colour',spd:'Spin speed',spdNote:'Video recording uses this speed too.',spdUnit:'s per turn',sizeL:'Size',szView:'As shown',szNote:'1:1 and 3:4 suit Instagram and Xiaohongshu, 9:16 suits TikTok and Stories, 16:9 suits widescreen video.',editMode:'Select',spinB:'Spin',adjText:'Text',del:'Delete',hint_edit:'Tap words, shapes or stickers to change them; drag an empty spot to move the apple',rot:'Angle',adjTitle:'Adjust',adjSize:'Size',adjNote:'Pinch to resize, twist to rotate; drag on the apple to move it.',resume:'Resume',rdone:'Done',vbg:'Video background',vNote:'The apple turns by itself while recording. Pause and resume any time. Green screen is easy to key out later.',rstart:'Start recording',cancel:'Cancel',saveVid:'Save video',savePic:'Save picture',dlgPicNote:'Transparent is handy for layouts; green screen is easy to key out, and turns the shadow off by default.',dlgFallback:'Direct download is not available here: press and hold (or right-click) the preview to save it.',silver:'Silver foil',inkc:'Ink colour',custom:'Custom',saved:'Saved',vidHint:'Your video plays here. Right-click (or press and hold) to save it.',howto:'How to play',h1:'Set the scene first, then decorate with Carve, Note or Stickers.',h2:'Tap the apple, and it lands right where you tapped.',h3:'Drag to turn the apple; pinch or scroll to zoom.',samples:'One-tap samples (replaces what is there)',
  tCarve:'Carve',tNote:'Note',tStk:'Stickers',tPhoto:'Photo',tScene:'Scene',cText:'Text',cShape:'Shape',cDraw:'Draw',cPeel:'Peel',words:'Words to carve (new lines allowed)',latin:'Latin fonts',chinese:'Chinese fonts',ofl:'All Chinese fonts are OFL open-source: free for commercial use.',
  size:'Size',lineh:'Line spacing',letter:'Letter spacing',sparkle:'Scatter little stars around it',knife:'Knife width',drawNote:'Drag across the apple to carve. Dragging the background still turns it.',edge:'Border style',bandw:'Width',peelNote:'Across circles the apple at the height you tap; top to bottom runs through the spot you tap over the top; diagonal lets you set the tilt. Length 100% is a full ring; shorter peels just the part around your tap.',finish:'Finish',flesh:'Carved flesh',gold:'Gold foil',
  noteText:'Your note (one strip per line)',noteFont:'Font',paper:'Paper colour',noteNote:'Tap the apple to stick it on. Each tap adds another.',lblText:'Label text (main, then small print)',upload:'Upload a picture',noPhoto:'Tap + above to upload a picture. Plain backgrounds, like product shots on white, cut out best.',cutout:'Background',cutNone:'Keep',cutAuto:'Remove',cutCircle:'Circle',
- tol:'Removal strength',retouch:'Touch up (paint on the preview)',bOff:'Off',bErase:'Erase',bRestore:'Restore',brush:'Brush size',useAs:'Put it on the apple as',uStk:'Sticker',uSil:'Carved shape',uTone:'Carved shading',border:'White sticker border',photoNote:'The cut-out happens in your browser; the picture is not uploaded anywhere. Tap + to add more: up to 8 stay until you close the page. To carve a photo, use Carve → Shapes and tap +.',
+ tol:'Removal strength',retouch:'Touch up (paint on the preview)',bOff:'Off',bErase:'Erase',bRestore:'Restore',brush:'Brush size',useAs:'Put it on the apple as',uStk:'Sticker',uSil:'Carved shape',uTone:'Carved shading',border:'White sticker border',photoNote:'The cut-out happens in your browser; the picture is not uploaded anywhere. Tap + to add more: up to 30 stay until you close the page. To carve a photo, use Carve → Shapes and tap +.',
  bg:'Background',bgNote:'A colour, a pattern, or tap + to upload your own background picture.',outbg:'Background',obColor:'Scene background',obClear:'Transparent',obGreen:'Green screen',obNote:'Transparent works for pictures (PNG). Videos use a green screen instead, so you can key it out later. Green screen leaves out the floor shadow.',count:'How many apples',one:'One',two:'Two',three:'Three',leaf:'Leaf on the top apple',spin:'Slowly turn on its own',clear:'Clear',clear2:'Tap again',saveHint:'Press and hold (or right-click) the picture to save it.',close:'Close',
  apple:'Apple',bottom:'Bottom apple',middle:'Middle apple',top:'Top apple',glerr:'This browser could not start 3D graphics.',needPhoto:'Upload a picture on the Stickers tab first',needPhoto2:'Tap + to upload a picture first',
  hint_text:'Tap the apple where the words should go',hint_shape:'Tap the apple to carve the shape',hint_draw:'Drag across the apple to carve freehand',hint_peel:'Tap the apple to peel a border: across, diagonal or top to bottom',hint_note:'Tap the apple to stick your note on',hint_sticker:'Tap the apple to add the sticker',hint_photo:'Tap the apple to place your picture',hint_none:'Change the background or stack more apples',turn:'drag to turn',
@@ -546,7 +571,7 @@ function makeNote(text,paper,font){const lines=text.split('\n').map(s=>s.trim())
     x.shadowColor='transparent';x.fillStyle=paper.ink;x.fillText(l,0,3);x.restore()});return c}
 
 /* ---------- photo cut-out ---------- */
-let PH={w:0,h:0,src:null,base:null,edit:null,out:null};const PHS=[];let phId=0;const MAXPH=8;const isCust=k=>/^c\d+$/.test(k);
+let PH={w:0,h:0,src:null,base:null,edit:null,out:null};const PHS=[];let phId=0;const MAXPH=30;const isCust=k=>/^c\d+$/.test(k);
 const pv=$('#pv'),pvx=pv.getContext('2d');let pvT={ox:0,oy:0,sc:1};
 $('#file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f),im=new Image();
   im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s),c=mk(w,h),x=c.getContext('2d');x.drawImage(im,0,0,w,h);
@@ -708,12 +733,12 @@ let down=null,drawing=null,controls,sel=null,mv=false,gest=null,quiet=false;cons
 const ang2=(p,q)=>Math.atan2(q.y-p.y,q.x-p.x),dist2=(p,q)=>Math.hypot(q.x-p.x,q.y-p.y);
 let pz=null;
 cv.addEventListener('pointerdown',e=>{PT.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(!sel&&PT.size===2){if(drawing){const d=drawing;if(d.op.pts.length<3){d.a.ops.splice(d.a.ops.indexOf(d.op),1);drawing=null;redraw(d.a)}else endDraw()}
+  if(!sel&&PT.size===2){if(drawing){const d=drawing;if(d.op.pts.length<3){d.a.ops.splice(d.a.ops.indexOf(d.op),1);sfxDraw(2);drawing=null;redraw(d.a)}else endDraw()}
     controls.enabled=false;mv=false;down=null;const[p,q]=[...PT.values()];pz={d0:dist2(p,q)||1,l0:cam.position.distanceTo(controls.target)};fitting=false;return}
   if(sel&&PT.size===2&&!drawing){controls.enabled=false;mv=false;down=null;const[p,q]=[...PT.values()];gest={d0:dist2(p,q)||1,a0:ang2(p,q),k:+$('#adjK').value,r:+$('#adjR').value};return}
   if(!e.isPrimary)return;down={x:e.clientX,y:e.clientY};
   if(tool()==='draw'){const h=pick(e);if(h&&h.uv){deselect();controls.enabled=false;const a=A[h.object.userData.i],op={t:'stroke',pts:[[h.uv.x,h.uv.y]],w:S.brush,fin:S.fin};
-    a.ops.push(op);drawOp(a,op);a.dirty=true;drawing={a,op,body:h.object};cv.setPointerCapture(e.pointerId)}return}
+    a.ops.push(op);drawOp(a,op);a.dirty=true;drawing={a,op,body:h.object};cv.setPointerCapture(e.pointerId);sfxDraw(0,e)}return}
   if(S.edit){const it=itemAt(e);if(it&&it.ref){if(sel&&it.ref===sel.ref){controls.enabled=false;mv=true}return}if(it&&it.body){deselect();controls.enabled=false;amv={x:e.clientX,y:e.clientY,p0:stack.position.clone()};cv.setPointerCapture(e.pointerId)}return}
   if(sel&&pick(e,sel.a.body)){controls.enabled=false;mv=true}});
 let amv=null;
@@ -725,8 +750,8 @@ cv.addEventListener('pointermove',e=>{if(PT.has(e.pointerId))PT.set(e.pointerId,
     $('#adjK').value=k;$('#adjR').value=r;sel.dirty=true;refreshVals();return}
   if(mv&&sel&&down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>6){const h=pick(e,sel.a.body);if(h&&h.uv)moveSel(h);return}
   if(!drawing)return;const h=pick(e,drawing.body);if(!h||!h.uv)return;const pts=drawing.op.pts,l=pts[pts.length-1],p=[h.uv.x,h.uv.y];
-  if(Math.hypot((p[0]-l[0])*TW,(p[1]-l[1])*TH)<2)return;pts.push(p);drawOp(drawing.a,{t:'stroke',pts:[l,p],w:S.brush,fin:S.fin});drawing.a.dirty=true});
-function endDraw(){if(drawing){hpush({i:drawing.a.i,k:'op',ref:drawing.op});drawing=null;controls.enabled=true;upd()}}
+  if(Math.hypot((p[0]-l[0])*TW,(p[1]-l[1])*TH)<2)return;pts.push(p);drawOp(drawing.a,{t:'stroke',pts:[l,p],w:S.brush,fin:S.fin});drawing.a.dirty=true;sfxDraw(1,e)});
+function endDraw(){sfxDraw(2);if(drawing){hpush({i:drawing.a.i,k:'op',ref:drawing.op});drawing=null;controls.enabled=true;upd()}}
 cv.addEventListener('pointerup',e=>{PT.delete(e.pointerId);if(amv){amv=null;down=null;controls.enabled=true;return}if(pz){if(PT.size<2)pz=null;if(!PT.size)controls.enabled=true;down=null;return}if(gest){if(PT.size<2)gest=null;if(!PT.size)controls.enabled=true;down=null;return}
   if(drawing){endDraw();down=null;return}if(!down){if(!PT.size)controls.enabled=true;return}
   const m=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;mv=false;controls.enabled=true;if(m>6)return;if(S.edit){pickItem(e);return}const h=pick(e);if(h&&h.uv)apply(h);else if(sel)deselect()});
@@ -789,7 +814,53 @@ const peelAt=(a,v,p,w,fin='carve')=>addOp(a,{t:'band',v,w,p,ph:Math.random()*6,f
 async function noteAt(a,h,text,font,paper,size,tilt=(Math.random()-.5)*.12){await fontReady(font,text);const pp=typeof paper==='number'?PAPERS[paper]:paper,c=makeNote(text,pp,font),k=.17*size/98;addDecal(a,h,c,c.width*k,c.height*k,tilt,{kind:'note',text,font,bg:pp.bg,ink:pp.ink})}
 async function stickerAt(a,h,k,size,tilt=(Math.random()-.5)*.7){await Promise.all(['Archivo Black','Abril Fatface','Pacifico','Anton'].map(f=>fontReady(f,'Aa')));const c=makeSticker(k),m=Math.max(c.width,c.height);addDecal(a,h,c,size*c.width/m,size*c.height/m,tilt,{kind:'stk',k,lbl:LBL[k]?{...LBL[k]}:null})}
 
-async function apply(h){const a=A[h.object.userData.i],tl=tool();
+
+/* ---------- sound effects: synthesized with Web Audio (no audio files) ---------- */
+const SFXA={c:null,nb:null,m:null,last:0};
+function sfxCtx(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+  if(!SFXA.c){try{SFXA.c=new AC()}catch(e){return null}const c=SFXA.c,n=c.sampleRate,b=c.createBuffer(1,n,n),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;SFXA.nb=b;SFXA.m=c.createGain();SFXA.m.gain.value=.55;SFXA.m.connect(c.destination)}
+  if(SFXA.c.state==='suspended')SFXA.c.resume();return SFXA.c}
+function sfxNoise(c,t0,dur,type,f0,f1,q,g0){const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=SFXA.nb;f.type=type;f.frequency.setValueAtTime(f0,t0);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t0+dur);f.Q.value=q;
+  g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(g0,t0+.004);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);s.connect(f);f.connect(g);g.connect(SFXA.m);s.start(t0,Math.random()*.6,dur+.05)}
+function sfxTone(c,t0,dur,f0,f1,g0,type){const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f0,t0);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t0+dur);
+  g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(g0,t0+.003);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(SFXA.m);o.start(t0);o.stop(t0+dur+.03)}
+// a soft wooden "ding" (marimba-like): sine body + quiet overtone, quick decay
+function sfxBell(c,t0,f,g0,dur){sfxTone(c,t0,dur,f,0,g0,'sine');sfxTone(c,t0,dur*.35,f*3.98,0,g0*.18,'sine')}
+// ASMR-style peel: fine crisp crackles + soft hiss, slightly different every time
+function sfxPeel(c,t0,dur=.45,rate=1400,fc=4200,g0=.32,atk=.06,rel=.25){const sr=c.sampleRate,n=Math.floor(sr*dur),b=c.createBuffer(1,n,sr),d=b.getChannelData(0);let e=0,lp=0,pk=0;
+  for(let i=0;i<n;i++){const u=i/n,env=Math.min(1,u/atk)*Math.min(1,(1-u)/rel)*(.75+.25*Math.sin(u*23));
+    if(Math.random()<rate/sr)e+=(Math.random()<.5?-1:1)*(.25+Math.random()*Math.random()*.9);
+    e*=.86;lp+=((Math.random()*2-1)-lp)*.35;d[i]=(e+lp*.16)*env;pk=Math.max(pk,Math.abs(d[i]))}
+  if(pk>0)for(let i=0;i<n;i++)d[i]/=pk;
+  const s=c.createBufferSource(),hp=c.createBiquadFilter(),eq=c.createBiquadFilter(),g=c.createGain();s.buffer=b;s.playbackRate.value=.92+Math.random()*.16;
+  hp.type='highpass';hp.frequency.value=1200;eq.type='peaking';eq.frequency.value=fc;eq.Q.value=1.2;eq.gain.value=6;g.gain.value=g0;
+  s.connect(hp);hp.connect(eq);eq.connect(g);g.connect(SFXA.m);s.start(t0)}
+// freehand carving: one continuous looped scratch texture; loudness follows stroke speed, so it never "ticks"
+function sfxDraw(st,e){const D=SFXA.dr;
+  if(st===2){if(D){const c=SFXA.c,n=c.currentTime;D.g.gain.cancelScheduledValues(n);D.g.gain.setTargetAtTime(.0001,n,.04);try{D.s.stop(n+.3)}catch(_){}SFXA.dr=null}return}
+  if(st===0){if(D)sfxDraw(2);if(S.sfx==='off')return;const c=sfxCtx();if(!c)return;
+    if(!SFXA.db){const sr=c.sampleRate,n=Math.floor(sr*1.6),b=c.createBuffer(1,n,sr),d=b.getChannelData(0);let q=0,lp=0,pk=0;
+      for(let i=0;i<n;i++){if(Math.random()<1600/sr)q+=(Math.random()<.5?-1:1)*(.2+Math.random()*Math.random()*.8);q*=.84;lp+=((Math.random()*2-1)-lp)*.3;d[i]=q+lp*.22;pk=Math.max(pk,Math.abs(d[i]))}
+      for(let i=0;i<n;i++)d[i]/=pk;const f=Math.floor(sr*.02);for(let i=0;i<f;i++){const k=i/f;d[i]=d[i]*k+d[n-f+i]*(1-k)}SFXA.db=b}
+    const s=c.createBufferSource(),hp=c.createBiquadFilter(),eq=c.createBiquadFilter(),g=c.createGain();s.buffer=SFXA.db;s.loop=true;
+    hp.type='highpass';hp.frequency.value=1300;eq.type='peaking';eq.frequency.value=3800;eq.Q.value=1;eq.gain.value=5;g.gain.value=.0001;
+    s.connect(hp);hp.connect(eq);eq.connect(g);g.connect(SFXA.m);s.start(c.currentTime,Math.random()*1.5);SFXA.dr={s,g,x:e.clientX,y:e.clientY,t:performance.now()};return}
+  if(!D)return;const c=SFXA.c,n=c.currentTime,t=performance.now(),dt=Math.max(8,t-D.t),v=Math.hypot(e.clientX-D.x,e.clientY-D.y)/dt;D.x=e.clientX;D.y=e.clientY;D.t=t;
+  const lv=Math.min(.34,.05+v*.16);D.s.playbackRate.setTargetAtTime(.85+Math.min(.35,v*.18),n,.05);
+  D.g.gain.cancelScheduledValues(n);D.g.gain.setTargetAtTime(lv,n,.025);D.g.gain.setTargetAtTime(.0001,n+.09,.07)}
+const PENTA=[1046.5,1174.7,1318.5,1568,1760];
+function sfx(kind){if(S.sfx==='off')return;const c=sfxCtx();if(!c)return;const t=c.currentTime+.005,r=()=>PENTA[Math.floor(Math.random()*PENTA.length)];
+  if(kind==='carve'){sfxBell(c,t,r(),.26,.32);sfxNoise(c,t,.045,'lowpass',1800,0,.7,.1)}
+  else if(kind==='peel'){sfxPeel(c,t)}
+  else if(kind==='pop'){sfxTone(c,t,.09,520,1150,.32);sfxTone(c,t+.018,.06,1500,2300,.1,'triangle')}
+  else if(kind==='paper'){sfxNoise(c,t,.17,'lowpass',3000,900,.8,.38);sfxNoise(c,t+.05,.1,'bandpass',3800,1800,1.6,.16)}
+  else if(kind==='wood'){sfxTone(c,t,.16,170,95,.32);sfxTone(c,t,.13,410,330,.12,'triangle');sfxTone(c,t+.004,.07,1150,900,.05,'sine');sfxNoise(c,t,.035,'lowpass',1400,0,.7,.2)}
+  else if(kind==='diary'){sfxNoise(c,t,.14,'lowpass',2600,700,.8,.22);sfxTone(c,t+.03,.1,230,140,.26);sfxNoise(c,t+.03,.03,'bandpass',3200,0,1.2,.08)}
+  else if(kind==='scratch'){sfxPeel(c,t,.13,1100,3400+Math.random()*900,.2,.3,.35)}}
+try{S.sfx=localStorage.getItem('ae-sfx')||'on'}catch(e){S.sfx='on'}
+function sfxUI(){const b=$('#sfxBtn');b.classList.toggle('off',S.sfx==='off');b.setAttribute('aria-pressed',S.sfx!=='off');b.title=t(S.sfx==='off'?'sfxOff':'sfxOn')}sfxUI();
+$('#sfxBtn').onclick=()=>{S.sfx=S.sfx==='off'?'on':'off';try{localStorage.setItem('ae-sfx',S.sfx)}catch(e){}sfxUI();sfx('pop')};
+async function apply(h){const a=A[h.object.userData.i],tl=tool();sfx(tl==='peel'?'peel':tl==='note'?'paper':(tl==='sticker'||tl==='photo')?'pop':'carve');
   if(tl==='text'){if(!S.text.trim())return;await carveText(a,h,{text:S.text.replace(/\n+$/,''),font:S.font,size:S.tsize,lh:S.lh,ls:S.ls,sparkle:S.sparkle,fin:S.fin,rot:S.rot*Math.PI/180})}
   else if(tl==='shape'){if(isCsh(S.shape)){const it=cshGet(S.shape);if(!it||!it.cv)return;const c=mk(it.cv.width,it.cv.height);c.getContext('2d').drawImage(it.cv,0,0);addOp(a,{t:'img',u:h.uv.x,v:h.uv.y,cv:c,size:S.ssize*(it.cv.width>=it.cv.height?1:it.cv.width/it.cv.height)*1.15,fin:S.fin,rot:S.rot*Math.PI/180})}else carveShape(a,h,S.shape,S.ssize,S.fin,S.rot*Math.PI/180)}
   else if(tl==='peel')addOp(a,{t:'band',v:h.uv.y,u:h.uv.x,w:S.band,p:S.peel,ph:Math.random()*6,fin:S.fin,dir:S.pdir,tilt:S.ptilt,len:S.plen/100});
@@ -864,7 +935,7 @@ async function loadScene(d){clearAll();setCount(d.c,d.ap.map(x=>x.va==='custom'?
   H.length=0;upd()}
 function thumb(){floor.visible=true;renderer.render(scene,cam);const s=Math.min(cv.width,cv.height)*.92,c=mk(200,200);c.getContext('2d').drawImage(cv,(cv.width-s)/2,(cv.height-s)/2,s,s,0,0,200,200);return c.toDataURL('image/png')}
 const BOXK='ae-box',BOXN=24;const boxGet=()=>{try{return JSON.parse(localStorage.getItem(BOXK)||'[]')}catch(e){return[]}};
-function boxPut(item){const b=boxGet();if(b.length>=BOXN){alertNote(t('boxFull'));return false}b.push(item);try{localStorage.setItem(BOXK,JSON.stringify(b));return true}catch(e){alertNote(t('boxErr'));return false}}
+function boxPut(item){const b=boxGet();if(b.length>=BOXN){alertNote(t('boxFull'));return false}b.push(item);try{localStorage.setItem(BOXK,JSON.stringify(b));sfx('wood');return true}catch(e){alertNote(t('boxErr'));return false}}
 function alertNote(msg){const h=$('#hint');h.textContent=msg;clearTimeout(alertNote.t);alertNote.t=setTimeout(hint,4000)}
 let giftCode='',curGift=null;
 const SB_URL='https://fnhihnatdqldhnakbpmo.supabase.co',SB_KEY='sb_publishable_VlWWnnYewFB_qPSZtynyLA_cyeqJ_Bp';
@@ -897,7 +968,7 @@ $('#gnMake').onclick=()=>{$('#giftNote').hidden=true;clearAll();try{history.repl
 /* ---------- apple diary: An Apple A Day ---------- */
 const dyStore={get:async k=>{try{const v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return null}},set:async(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del:async k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const calCv=$('#calCv'),calX=calCv.getContext('2d'),CW=1400,CH=1050,DOW=['SUN.','MON.','TUE.','WED.','THU.','FRI.','SAT.'],MON_EN=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
-const CAL_INK='#2b1a12',CAL_RED='#c41e2e',CAL_PAPER='#fffdf8',CAL_FONT='Outfit,"Noto Sans SC",sans-serif';
+let CAL_MFONT='400 118px "Judy Hand",Outfit,sans-serif',CAL_INK='#2b1a12',CAL_RED='#c41e2e',CAL_PAPER='#fffdf8',CAL_FONT='Outfit,"Noto Sans SC",sans-serif';
 let dyY=new Date().getFullYear(),dyM=new Date().getMonth(),dySel=0,dyIdx={};const dyImgs={};
 const pad2=n=>String(n).padStart(2,'0'),ymKey=()=>dyY+'-'+pad2(dyM+1),dKey=d=>ymKey()+'-'+pad2(d);
 const capM=m=>m.charAt(0)+m.slice(1).toLowerCase();
@@ -912,7 +983,7 @@ function drawCal(ui){const x=calX,Lo=dyLayout(),r=dyRand(dyY*100+dyM+7);
   x.setTransform(1,0,0,1,0,0);x.fillStyle=CAL_PAPER;x.fillRect(0,0,CW,CH);
   // title: bold month + year
   x.fillStyle=CAL_INK;x.textBaseline='alphabetic';x.textAlign='left';
-  x.font='400 118px "Judy Hand",'+CAL_FONT;x.textAlign='center';x.fillText(capM(MON_EN[dyM]),CW/2,134);
+  x.font=CAL_MFONT;x.textAlign='left';x.fillText(capM(MON_EN[dyM]),dyLayout().x0+4,134);
   // grid
   x.strokeStyle=CAL_INK;x.lineWidth=3.2;x.lineCap='round';x.lineJoin='round';
   wline(x,Lo.x0,Lo.top,Lo.x1,Lo.top,r);wline(x,Lo.x0,Lo.g0,Lo.x1,Lo.g0,r);
@@ -931,8 +1002,8 @@ function drawCal(ui){const x=calX,Lo=dyLayout(),r=dyRand(dyY*100+dyM+7);
     if(ui&&d===dySel){x.save();x.strokeStyle=CAL_RED;x.lineWidth=4;x.setLineDash([12,9]);x.beginPath();x.rect(cx+7,cy+7,Lo.cw-14,Lo.ch-14);x.stroke();x.restore()}}
 }
 function dyActions(){const box=$('#dyAct');box.innerHTML='';if(!dySel)return;const k=dKey(dySel),e=dyIdx[k],lbl=(dyM+1)+'/'+dySel;
-  const mkb=(txt,fn)=>{const b=document.createElement('button');b.textContent=txt;b.onclick=fn;box.appendChild(b)};
-  mkb(t('dyPut').replace('{d}',lbl),dyPut);if(e){mkb(t('dyOpen'),dyOpen);mkb(t('dyDel'),dyDel)}}
+  const mkb=(txt,fn,c)=>{const b=document.createElement('button');b.textContent=txt;b.onclick=fn;b.className=c||'';box.appendChild(b)};
+  mkb(t('dyPut').replace('{d}',lbl),dyPut,'pri');if(e){mkb(t('dyOpen'),dyOpen);mkb(t('dyDel'),dyDel,'ghost')}}
 // transparent PNG of the apple(s) only: floor shadow hidden, cropped to the visible pixels
 function dyThumb(){floor.visible=false;renderer.render(scene,cam);const W=cv.width,Hh=cv.height,sc=Math.min(1,520/Math.max(W,Hh)),w=Math.round(W*sc),h=Math.round(Hh*sc),c=mk(w,h),x=c.getContext('2d');x.drawImage(cv,0,0,w,h);floor.visible=true;renderer.render(scene,cam);
   const d=x.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=0,y1=0;for(let y=0;y<h;y++)for(let X=0;X<w;X++)if(d[(y*w+X)*4+3]>24){if(X<x0)x0=X;if(X>x1)x1=X;if(y<y0)y0=y;if(y>y1)y1=y}
@@ -944,7 +1015,7 @@ async function dyPut(){if(!dySel){$('#dyMsg').textContent=t('dyPick');return}con
   if(!await dyStore.set('ae-dyt-'+k,th)){fail();return}dyIdx[k]={t:th};
   const okScene=await dyStore.set('ae-dy-'+k,serial());if(!okScene)dyIdx[k].n=1;
   if(!await dyStore.set('ae-dyi-'+ymKey(),dyIndexOut())){if(okScene)dyStore.del('ae-dy-'+k);if(prev)dyStore.set('ae-dyt-'+k,prev.t);else dyStore.del('ae-dyt-'+k);fail();return}
-  $('#dyMsg').textContent=okScene?t('dyAdded').replace('{d}',lbl):t('dyThumbOnly');drawCal(true);dyActions()}
+  sfx('diary');$('#dyMsg').textContent=okScene?t('dyAdded').replace('{d}',lbl):t('dyThumbOnly');drawCal(true);dyActions()}
 async function dyOpen(){const k=dKey(dySel),e=dyIdx[k];if(!e)return;if(e.n){$('#dyMsg').textContent=t('dyNoScene');return}const d=await dyStore.get('ae-dy-'+k);if(!d){$('#dyMsg').textContent=t('dyNoScene');return}$('#diaryDlg').close();await loadScene(d)}
 async function dyDel(){const k=dKey(dySel);delete dyIdx[k];await dyStore.set('ae-dyi-'+ymKey(),dyIndexOut());dyStore.del('ae-dy-'+k);dyStore.del('ae-dyt-'+k);$('#dyMsg').textContent='';drawCal(true);dyActions()}
 function dyPickRender(){$('#dyYear').textContent=dyY;const names=L==='en'?MON_EN.map(m=>capM(m).slice(0,3)):MON_EN.map((_,i)=>(i+1)+'月');
@@ -952,7 +1023,7 @@ function dyPickRender(){$('#dyYear').textContent=dyY;const names=L==='en'?MON_EN
 async function dyLoadMonth(){dySel=0;const ym=ymKey(),idx=(await dyStore.get('ae-dyi-'+ym))||{},out={};
   for(const k of Object.keys(idx)){const th=idx[k].t||await dyStore.get('ae-dyt-'+k);if(th)out[k]={t:th,n:idx[k].n}}if(ym!==ymKey())return;dyIdx=out;$('#dyTitle').textContent=dyTitleText();$('#dyMsg').textContent='';
   const today=new Date();if(dyY===today.getFullYear()&&dyM===today.getMonth())dySel=today.getDate();if(!$('#dyPick').hidden)dyPickRender();drawCal(true);dyActions()}
-async function dyOpenDlg(){deselect();$('#dyPick').hidden=true;await Promise.all([fontReady('Outfit','JANUARY 2026 SUN. 31'),fontReady('Judy Hand','January February 2026')]).catch(()=>{});await dyLoadMonth();$('#diaryDlg').showModal()}
+async function dyOpenDlg(){deselect();$('#dyPick').hidden=true;await Promise.all([fontReady('Outfit','JANUARY 2026 SUN. 31'),fontReady('Judy Hand','January February 2026'),fontReady('Great Vibes','January February')]).catch(()=>{});await dyLoadMonth();$('#diaryDlg').showModal()}
 const dyShift=n=>{dyM+=n;while(dyM<0){dyM+=12;dyY--}while(dyM>11){dyM-=12;dyY++}dyLoadMonth()};
 $('#dyPrev').onclick=()=>dyShift(-1);$('#dyNext').onclick=()=>dyShift(1);
 $('#dyTitle').onclick=()=>{const p=$('#dyPick');p.hidden=!p.hidden;if(!p.hidden)dyPickRender()};
@@ -960,6 +1031,15 @@ $('#dyYPrev').onclick=()=>{dyY--;dyLoadMonth()};$('#dyYNext').onclick=()=>{dyY++
 $('#dyMonths').addEventListener('click',e=>{const b=e.target.closest('[data-dym]');if(!b)return;dyM=+b.dataset.dym;$('#dyPick').hidden=true;dyLoadMonth()});
 calCv.addEventListener('click',e=>{const r=calCv.getBoundingClientRect(),X=(e.clientX-r.left)*CW/r.width,Y=(e.clientY-r.top)*CH/r.height,Lo=dyLayout();if(X<Lo.x0||X>Lo.x1||Y<Lo.g0||Y>Lo.g1)return;
   const k=Math.floor((Y-Lo.g0)/Lo.ch)*7+Math.floor((X-Lo.x0)/Lo.cw),d=k-Lo.first+1;if(d<1||d>Lo.days)return;dySel=d;$('#dyMsg').textContent='';drawCal(true);dyActions()});
+const DYC=['#fffdf8','#fde4e1','#f6e7b8','#e3eed6','#dcebf5','#e9e1f3','#24385a','#7b4a24','#2b1a12'];
+function dyLum(h){const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255)}
+function dySetCol(h,save){if(!/^#[0-9a-f]{6}$/i.test(h||''))h=DYC[0];CAL_PAPER=h;CAL_INK=dyLum(h)<.22?'#fff8ea':'#2b1a12';
+  if(save){try{localStorage.setItem('ae-dyc',h)}catch(e){}}
+  $$('#dyCol button').forEach(b=>b.classList.toggle('on',b.dataset.c===h.toLowerCase()));const cu=$('#dyCol .cust');if(cu)cu.classList.toggle('on',!DYC.includes(h.toLowerCase()));if(save)drawCal(true)}
+(()=>{const box=$('#dyCol');box.innerHTML=DYC.map(c=>`<button data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')+'<label class="cust" aria-label="custom"><input type="color" id="dyColIn" value="#ffd6e0"></label>';
+  box.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b)dySetCol(b.dataset.c,true)});
+  $('#dyColIn').addEventListener('input',e=>dySetCol(e.target.value.toLowerCase(),true));
+  let c0=null;try{c0=localStorage.getItem('ae-dyc')}catch(e){}dySetCol(c0||'#24385a',false)})();
 function dyPng(){drawCal(false);const u=calCv.toDataURL('image/png');drawCal(true);return u}
 $('#diaryBtn').onclick=$('#ideaDiary').onclick=dyOpenDlg;$('#dyClose').onclick=()=>$('#diaryDlg').close();
 $('#dySave').onclick=()=>{drawCal(false);calCv.toBlob(async b=>{drawCal(true);if(!b)return;const name='apple-diary-'+ymKey()+'.png';if(DL){try{await DL.save({filename:name,data:b});$('#dyMsg').textContent=t('dySavedPic');return}catch(e){if(e&&e.code==='declined')return}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();$('#dyMsg').textContent=t('dlgFallback')},'image/png')};
@@ -1008,7 +1088,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
     if(k==='pdir')$('#ptiltF').hidden=S.pdir!=='t';
     if(k==='peel'&&sel&&sel.kind==='op'&&sel.ref.t==='band'){sel.ref.p=S.peel;delete sel.ref._sc;redraw(sel.a)}
     if(k==='fin'&&sel&&sel.kind==='op'){sel.ref.fin=S.fin;redraw(sel.a)}
-    if(k==='ctool'){$$('.sub').forEach(s=>s.classList.toggle('on',s.dataset.sub===S.ctool));hint()}if(k==='count'){layout();varRows()}if(k==='cut')cutout();if(k==='ccut'||k==='cmode')cshUpdate();if(k==='outbg'){S.oshadow=S.outbg!=='green';$('#oshadow').checked=S.oshadow}if(k==='vbg'){S.vshadow=S.vbg!=='green';$('#vshadow').checked=S.vshadow}if(k==='outbg'||k==='osize')snap();return}
+    if(k==='ctool'){$$('.sub').forEach(s=>s.classList.toggle('on',s.dataset.sub===S.ctool));hint()}if(k==='count'){layout();varRows()}if(k==='cut')cutout();if(k==='ccut'||k==='cmode')cshUpdate();if(k==='sfx'){try{localStorage.setItem('ae-sfx',S.sfx)}catch(e){}sfx('pop')}if(k==='outbg'){S.oshadow=S.outbg!=='green';$('#oshadow').checked=S.oshadow}if(k==='vbg'){S.vshadow=S.vbg!=='green';$('#vshadow').checked=S.vshadow}if(k==='outbg'||k==='osize')snap();return}
   const one=(attr,key,grid,num)=>{if(b.dataset[attr]==null)return false;S[key]=num?+b.dataset[attr]:b.dataset[attr];$$(grid+' button').forEach(x=>x.classList.toggle('on',x===b));return true};
   if(b.dataset.font){S.font=b.dataset.font;$$('#fontsLat button,#fontsZh button').forEach(x=>x.classList.toggle('on',x===b));if(sel&&sel.kind==='op'&&sel.ref.t==='text'){const o=sel.ref,a=sel.a;o.font=S.font;o.weight=FW[S.font]||400;fontReady(o.font,o.text).then(()=>redraw(a))}else fontReady(S.font,S.text);return}
   if(one('nfont','nfont','#nfonts')){$('#noteTa').style.fontFamily=`"${S.nfont}","Noto Sans SC",monospace`;return}
